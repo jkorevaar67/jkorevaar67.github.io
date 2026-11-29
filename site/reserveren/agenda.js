@@ -10,8 +10,9 @@ const clock = new Intl.DateTimeFormat("nl-NL", { timeZone:zone, hour:"2-digit", 
 const dayMs = 86400000;
 const notificationEndpoint = "https://formspree.io/f/xeaazyeo";
 
-async function notifyOwner(id, slot, minutes) {
+async function notifyOwner(id, slot, minutes, replyEmail) {
   const notification = new FormData();
+  notification.set("email", replyEmail);
   notification.set("_subject", "Wiznova · Nieuwe bijlesaanvraag");
   notification.set("Aanvraagnummer", id);
   notification.set("Datum", heading.format(new Date(slot.starts)));
@@ -27,18 +28,18 @@ async function notifyOwner(id, slot, minutes) {
   if (!response.ok) throw Error("E-mailmelding niet bevestigd");
 }
 
-async function showNotification(id, slot, minutes) {
+async function showNotification(id, slot, minutes, replyEmail) {
   const message = $("mail-status");
   const retry = $("mail-retry");
   message.textContent = "E-mailmelding versturen…";
   retry.hidden = true;
   retry.disabled = true;
   try {
-    await notifyOwner(id, slot, minutes);
+    await notifyOwner(id, slot, minutes, replyEmail);
     message.textContent = "";
   } catch {
     message.textContent = "Je aanvraag is opgeslagen. De e-mailmelding is nog niet bevestigd.";
-    retry.onclick = () => showNotification(id, slot, minutes);
+    retry.onclick = () => showNotification(id, slot, minutes, replyEmail);
     retry.hidden = false;
   } finally {
     retry.disabled = false;
@@ -177,7 +178,7 @@ $("form").addEventListener("submit", async event => {
     $("form").reset();
     updateMathTrack();
     $("mail-notification").hidden = false;
-    await Promise.all([load(), showNotification(id, slot, minutes)]);
+    await Promise.all([load(), showNotification(id, slot, minutes, payload.email.trim())]);
     result.focus();
   } catch (error) {
     if (["P0001", "23P01", "23505"].includes(error.code)) {
