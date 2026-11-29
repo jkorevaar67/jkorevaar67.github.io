@@ -194,7 +194,7 @@ a.bijles-link:hover{background:#dce0f8}
 .bijles-access{background:#f3f5fc}
 .bijles-home{background:#e8eafa;border:1px solid #dcdff2;border-radius:20px;padding:25px}
 </style><link rel="stylesheet" href="/assets/site-layout.css"></head>
-<body class="site-unified"><nav class="site-nav" aria-label="Main navigation"><div class="site-nav-inner"><a class="site-brand" href="/en/"><svg aria-hidden="true" viewBox="0 0 36 36" width="34" height="34"><rect x="1" y="1" width="34" height="34" rx="10" fill="#e8eafa"/><path d="M7 24H29M18 7V29" stroke="#a3add5" stroke-width="1.5"/><path d="M8 10Q18 39 28 10" fill="none" stroke="#586ca1" stroke-width="2.8" stroke-linecap="round"/></svg><span>Mathfinity</span></a><div class="site-links"><a href="/en/" data-mnav="home" aria-current="page">Home</a><a href="/en/choose-topic.html" data-mnav="choose">Choose a Chapter</a><a href="/en/book-answers/" data-mnav="answers">Book Answers</a><a href="/en/need-help.html" data-mnav="help">Need help?</a><a href="/en/student-of-the-week.html" data-mnav="week">Student of the Week</a><a href="/bijles.html" data-mnav="bijles">Request Tutoring</a></div></div></nav>
+<body class="site-unified"><nav class="site-nav" aria-label="Main navigation"><div class="site-nav-inner"><a class="site-brand" href="/en/"><svg aria-hidden="true" viewBox="0 0 36 36" width="34" height="34"><rect x="1" y="1" width="34" height="34" rx="10" fill="#e8eafa"/><path d="M7 24H29M18 7V29" stroke="#a3add5" stroke-width="1.5"/><path d="M8 10Q18 39 28 10" fill="none" stroke="#586ca1" stroke-width="2.8" stroke-linecap="round"/></svg><span>Mathfinity</span></a><div class="site-links"><a href="/en/" data-mnav="home" aria-current="page">Home</a><a href="/en/choose-topic.html" data-mnav="choose">Choose a Chapter</a><a href="/en/book-answers/" data-mnav="answers">Book Answers</a><a href="/en/student-of-the-week.html" data-mnav="week">Student of the Week</a><a href="/bijles.html" data-mnav="bijles">Request Tutoring</a></div></div></nav>
 
 <main>
 <section class="card" id="home">
@@ -244,8 +244,7 @@ async function uploadResult(){
 const $=id=>document.getElementById(id);
 function updateLearnTopic(){const chosen=$('learnTopic').value;document.querySelectorAll('.learn-panel').forEach(panel=>panel.classList.toggle('hidden',panel.dataset.learn!==chosen));$('operationsLessonLink').classList.toggle('hidden',chosen!=='opA'&&chosen!=='opB');}
 $('learnTopic').addEventListener('change',updateLearnTopic);updateLearnTopic();
-const views=['home','learn','help','results','start','practice','finish','goodbye'];
-let previousView='start';
+const views=['home','learn','results','start','practice','finish','goodbye'];
 const explanations={factors:'A factor divides a number exactly. For example, 4 is a factor of 20 because 20 ÷ 4 = 5. The factors of 20 are 1, 2, 4, 5, 10 and 20.',prime:'A prime number has exactly two positive factors: 1 and itself. Examples: 2, 3, 5, 7, 11. The number 1 is not prime.',factorisation:'Divide by prime numbers until only primes remain. Example: 36 = 2 × 18 = 2 × 2 × 9 = 2 × 2 × 3 × 3. Type 2x2x3x3.',hcf:'Find the prime factors shared by every number. Example: 12 = 2 × 2 × 3 and 18 = 2 × 3 × 3. Shared factors are 2 and 3, so HCF = 6. If none are shared, HCF = 1.',lcm:'Use the largest number of copies of each prime needed. Example: 12 = 2 × 2 × 3 and 18 = 2 × 3 × 3. LCM = 2 × 2 × 3 × 3 = 36.'};
 const PROFILE_KEY='jkoMathLabStudentV3', PROGRESS_KEY='jkoMathLabProgressV3';
 function getStored(key){try{return JSON.parse(localStorage.getItem(key));}catch{return null;}}
@@ -260,11 +259,9 @@ function restoreProgress(){const saved=getStored(PROGRESS_KEY);if(!saved)return;
 
 function updateResults(){refreshStudent();const r=savedResults();$('sessions').textContent=r.sessions;$('totalQuestions').textContent=r.total;$('perfectQuestions').textContent=r.perfect;$('lastResult').textContent=r.last||'No completed practice sessions yet.';}
 function recordResult(){const r=savedResults();r.sessions++;r.total+=state.total;r.perfect+=state.perfect;r.last=`Last session: ${state.perfect} out of ${state.total} questions perfect on the first try.`;try{localStorage.setItem(profileKey(),JSON.stringify(r));}catch{}updateResults();}
-function navigate(view){if((view==='start'||view==='learn') && !new URLSearchParams(window.location.search).has('topic')){window.location.href='choose-topic.html';return;}if(view==='start')refreshStudent();if(view==='help'&&document.querySelector('#practice:not(.hidden)'))previousView='practice';if(view==='results')updateResults();show(view);window.scrollTo(0,0);}
+function navigate(view){if((view==='start'||view==='learn') && !new URLSearchParams(window.location.search).has('topic')){window.location.href='choose-topic.html';return;}if(view==='start')refreshStudent();if(view==='results')updateResults();show(view);window.scrollTo(0,0);}
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.view)));
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.go)));
-document.querySelectorAll('[data-help]').forEach(b=>b.addEventListener('click',()=>{$('helpDetail').textContent=explanations[b.dataset.help];}));
-$('returnToPractice').addEventListener('click',()=>navigate(previousView==='practice'?'practice':'start'));
 function guidedHelp(detailed){
  const box=$('exerciseHelpBox'), kind=currentKind();
  state.firstTry=false; // A hint means the question was not solved independently.
@@ -407,7 +404,7 @@ if(requestedTopic && Object.values(CHAPTER_SECTIONS).flat().some(([key])=>key===
 (function(){
 function openRequestedSection(){
  const view=location.hash.slice(1);
- if(view==='help'||view==='results'){
+ if(view==='results'){
    if(typeof navigate==='function')navigate(view);
  }
 }
