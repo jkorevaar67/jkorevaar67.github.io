@@ -5,7 +5,7 @@
 <title>Bijles aanvragen | Wiznova</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f7fc;color:#14233a;font:16px/1.5 "DM Sans",system-ui,sans-serif}main{max-width:960px;margin:auto;padding:28px 18px 64px}a{color:#2354a4}h1{font-size:clamp(2rem,6vw,3.35rem);line-height:1.12;margin:28px 0 12px}h2{margin:0 0 12px;font-size:1.35rem}.card{background:white;border:1px solid #dce5f2;border-radius:18px;padding:clamp(16px,4vw,30px);margin-top:18px}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.days,.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:12px}.day{border:1px solid #dce5f2;border-radius:12px;padding:12px}.day h3{margin:0 0 10px;font-size:1rem}.slots{display:grid;gap:7px}button,select,input,textarea{font:inherit}button,select{padding:8px 12px;border:1px solid #adbed4;border-radius:9px;background:white;color:inherit}button:not(:disabled){cursor:pointer}.slot{width:100%;text-align:left;font-weight:600;background:#e3f7e9;color:#145632;border-color:#81c99b}.slot:disabled{opacity:1;background:#fce8e7;color:#861e2a;border-color:#e1a2a7}.slot[aria-pressed=true]{outline:2px solid #145632;outline-offset:1px}.legend{font-size:.9rem}.legend b{padding:3px 8px;border-radius:6px}.free{background:#e3f7e9;color:#145632}.busy{background:#fce8e7;color:#861e2a}label:not(.agree){display:grid;gap:5px;font-weight:600}input:not([type=checkbox]),textarea{width:100%;padding:8px 10px;border:1px solid #adbed4;border-radius:8px}.wide{grid-column:1/-1}.terms{background:#f4f7fc;border-radius:10px;padding:12px}.primary{background:#234e9f;color:white;font-weight:700;border-color:#234e9f}.primary:disabled{opacity:.55}.agree{display:flex;align-items:flex-start;gap:8px;margin:14px 0}.agree input{margin-top:5px}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #3d70c2;outline-offset:2px}.nav{margin:12px 0}.nav span{min-width:180px;text-align:center}#status,#result{min-height:1.5em}
-.slot:disabled{background:#fbe4e7!important;color:#8a2336!important;border-color:#e8aab5!important;opacity:1}.slot:not(:disabled){background:#e0f6e9;color:#145c36;border-color:#97ccaa}.slot[aria-pressed=true]{outline:3px solid #2455aa;outline-offset:2px}.duration-card{min-width:0}.duration-card legend{font-weight:750;padding:0 .4rem}.durations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.durations label{display:flex;align-items:center;gap:10px;background:#f6f8fd;border:1px solid #ccd9ef;border-radius:12px;padding:12px;cursor:pointer}.durations label:has(input:checked){background:#e6efff;border-color:#2853a1;outline:1px solid #2853a1}.durations input{width:auto;margin:0;accent-color:#2853a1}.durations strong,.durations small{display:block}.durations small{color:#435775}[hidden]{display:none!important}</style>
+.slot:disabled{background:#fbe4e7!important;color:#8a2336!important;border-color:#e8aab5!important;opacity:1}.slot:not(:disabled){background:#e0f6e9;color:#145c36;border-color:#97ccaa}.slot[aria-pressed=true]{outline:3px solid #2455aa;outline-offset:2px}.duration-card{min-width:0}.duration-card legend{font-weight:750;padding:0 .4rem}.durations{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}.durations label{display:flex;align-items:center;gap:10px;background:#f6f8fd;border:1px solid #ccd9ef;border-radius:12px;padding:12px;cursor:pointer}.durations label:has(input:checked){background:#e6efff;border-color:#2853a1;outline:1px solid #2853a1}.durations input{width:auto;margin:0;accent-color:#2853a1}.durations strong,.durations small{display:block}.durations small{color:#435775}[hidden]{display:none!important}</style>
 <main>
 <a href="/bijles.html">← Terug naar wiskundebijles</a>
 <h1>Vraag wiskundebijles aan</h1>
@@ -14,10 +14,11 @@
 <div class="durations">
 <label><input type="radio" name="duration" value="60"><span><strong>1 uur</strong><small>€40 per les</small></span></label>
 <label><input type="radio" name="duration" value="90"><span><strong>1,5 uur</strong><small>€60 per les</small></span></label>
+<label><input type="radio" name="duration" value="120"><span><strong>2 uur</strong><small>€80 per les</small></span></label>
 </div>
 </fieldset>
 <section class="card" id="agenda" aria-labelledby="agenda-title" hidden>
-<h2 id="agenda-title">2. Kies een tijdstip</h2><p>Vraag je bijles minimaal 36 uur voor aanvang aan.</p>
+<h2 id="agenda-title">2. Kies een tijdstip</h2><p>Vraag je bijles minimaal 36 uur vooraf aan. Een avondles begint om 19.00 uur.</p>
 <div class="row">
 <div class="legend"><b class="free">Beschikbaar</b> <b class="busy">Niet beschikbaar</b></div>
 </div>
@@ -58,5 +59,5 @@
 <p class="card" id="result" role="status" tabindex="-1" hidden></p>
 <div id="mail-notification" hidden><p id="mail-status" role="status"></p><button id="mail-retry" type="button" hidden>Probeer de e-mailmelding opnieuw</button></div>
 </main>
-<script type="module" src="agenda.js?v=aanvraag-3"></script>
+<script type="module" src="agenda.js?v=lesduur-120"></script>
 </html>

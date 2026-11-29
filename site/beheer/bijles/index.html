@@ -22,9 +22,12 @@
 <button type="button" id="whole-day">Hele dag blokkeren</button><button class="primary">Toevoegen</button>
 </form><ul id="extra-list" class="listing"></ul></section>
 </div>
-<section><h2>Aanvragen</h2><p class="muted">Kies ‘Beschikbaar’ of ‘Niet beschikbaar’ om een standaardantwoord in te vullen. Je kunt het aanpassen voordat je je mailprogramma opent.</p>
-<button type="button" id="reload">Aanvragen vernieuwen</button><div id="requests"></div></section>
+<section><h2>Komende bijlessen</h2>
+<p class="muted">Bevestigde lessen op datum. Vernieuw het overzicht om nieuwe wijzigingen op te halen.</p>
+<button type="button" id="reload">Overzicht vernieuwen</button><div id="confirmed"></div></section>
+<section><h2>Open aanvragen</h2><p class="muted">Kies ‘Beschikbaar’ of ‘Niet beschikbaar’ om een standaardantwoord in te vullen. Je kunt het aanpassen voordat je je mailprogramma opent.</p>
+<div id="requests"></div></section>
 </div></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script type="module" src="beheer.js"></script>
+<script type="module" src="beheer.js?v=komende-bijlessen"></script>
 </body></html>

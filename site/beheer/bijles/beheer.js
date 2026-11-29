@@ -38,7 +38,8 @@ function range(a) {
 function writeAnswer(a, editor, subject, body, help, available) {
   const name = a.gegevens.name;
   const slot = range(a);
-  const price = Date.parse(a.eindigt) - Date.parse(a.begint) === 5400000 ? "€60" : "€40";
+  const durationHours = (Date.parse(a.eindigt) - Date.parse(a.begint)) / 3600000;
+  const price = "€" + (durationHours * 40);
   editor.hidden = false;
   subject.value = available ? "Wiznova · bevestiging wiskundebijles" : "Wiznova · je aanvraag voor wiskundebijles";
   body.value = available
@@ -52,7 +53,7 @@ function writeAnswer(a, editor, subject, body, help, available) {
 function showRequest(a) {
   const card = el("article");
   card.className = "request";
-  card.append(el("h3", a.gegevens.name + " · " + (a.status === "bevestigd" ? "Bevestigd" : "In aanvraag")),
+  card.append(el("h3", (a.gegevens.pupil || a.gegevens.name) + " · " + (a.status === "bevestigd" ? "Bevestigd" : "In aanvraag")),
     el("p",range(a)));
   const detail = el("details");
   detail.append(el("summary","Gegevens bekijken"));
@@ -97,7 +98,7 @@ function showRequest(a) {
   if (a.status === "aangevraagd") {
     editor.append(button("Markeer als bevestigd", () => run("bevestigen",{id:a.id})));
   }
-  editor.append(button("Geef tijdvak vrij", () => {
+  actions.append(button("Geef tijdvak vrij", () => {
     if (confirm("Dit tijdvak vrijgeven voor een volgende aanvraag?")) run("vrijgeven",{id:a.id});
   }));
   card.append(actions,editor);
@@ -110,8 +111,14 @@ function render(data) {
   renderList("extra-list",data.uitzonderingen,u => u.datum.split("-").reverse().join("-") + " " +
     clock(u.van) + "–" + clock(u.tot) + " · " + (u.soort === "extra" ? "Beschikbaar" : "Niet beschikbaar"),
     "uitzondering-verwijderen",u => ({id:u.id}));
-  $("requests").replaceChildren(...(data.aanvragen.length ? data.aanvragen.map(showRequest)
-    : [el("p","Geen komende aanvragen.")]));
+  const confirmed = data.aanvragen.filter(a => a.status === "bevestigd");
+  const pending = data.aanvragen.filter(a => a.status === "aangevraagd");
+  for (const [id, items, empty] of [
+    ["confirmed", confirmed, "Geen komende bevestigde bijlessen."],
+    ["requests", pending, "Geen open aanvragen."]
+  ]) {
+    $(id).replaceChildren(...(items.length ? items.map(showRequest) : [el("p", empty)]));
+  }
   $("controls").hidden = false;
 }
 async function run(action, data = {}) {

@@ -109,7 +109,7 @@ function render(slots) {
         requestId = crypto.randomUUID();
         $("form").elements.agree.checked = false;
         $("selection").textContent = heading.format(new Date(slot.starts)) + ", " + range(slot)
-          + " uur · " + (duration === 60 ? "€40" : "€60");
+          + " uur · " + ("€" + (duration * 40 / 60));
         $("result").hidden = true;
         $("form").hidden = false;
         $("form").elements.name.focus();
