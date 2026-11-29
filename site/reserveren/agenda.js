@@ -1,5 +1,7 @@
 import { rpc } from "../beheer/bijles/verbinding.js";
 const $ = id => document.getElementById(id);
+const durationOptions = [...document.querySelectorAll('input[name="duration"]')];
+let duration;
 const zone = "Europe/Amsterdam";
 const localDate = new Intl.DateTimeFormat("sv-SE", { timeZone: zone, dateStyle:"short" });
 const heading = new Intl.DateTimeFormat("nl-NL", { timeZone: zone, weekday:"long", day:"numeric", month:"long" });
@@ -58,7 +60,7 @@ function render(slots) {
         requestId = crypto.randomUUID();
         $("form").elements.agree.checked = false;
         $("selection").textContent = heading.format(new Date(slot.starts)) + ", " + range(slot)
-          + " uur · " + ($("duration").value === "60" ? "€40" : "€60");
+          + " uur · " + (duration === 60 ? "€40" : "€60");
         $("result").hidden = true;
         $("form").hidden = false;
         $("form").elements.name.focus();
@@ -80,7 +82,7 @@ async function load() {
   $("next").disabled = week === 3;
   $("status").textContent = "Beschikbaarheid ophalen…";
   try {
-    const slots = await rpc("wiznova_bijles_tijden", {p_minuten: Number($("duration").value)});
+    const slots = await rpc("wiznova_bijles_tijden", {p_minuten: duration});
     if (current === generation) render(slots);
   } catch {
     if (current === generation) $("status").textContent = "De agenda is tijdelijk onbereikbaar. Probeer Vernieuwen of gebruik het informatieformulier.";
@@ -90,14 +92,22 @@ async function load() {
 $("prev").onclick = () => { if (!submitting && week > 0) { week--; load(); } };
 $("next").onclick = () => { if (!submitting && week < 3) { week++; load(); } };
 $("refresh").onclick = () => { if (!submitting) load(); };
-$("duration").onchange = load;
+for (const option of durationOptions) {
+  option.onchange = () => {
+    duration = Number(option.value);
+    week = 0;
+    $("agenda").hidden = false;
+    $("result").hidden = true;
+    load();
+  };
+}
 
 $("form").addEventListener("submit", async event => {
   event.preventDefault();
   if (submitting || !selected) return;
   submitting = true;
   $("submit").disabled = true;
-  $("duration").disabled = true;
+  for (const option of durationOptions) option.disabled = true;
   const payload = Object.fromEntries(new FormData($("form")));
   const result = $("result");
   result.hidden = false;
@@ -106,7 +116,7 @@ $("form").addEventListener("submit", async event => {
     const id = await rpc("wiznova_bijles_aanvragen", {
       p_id: requestId,
       p_start: selected.starts,
-      p_minuten: Number($("duration").value),
+      p_minuten: duration,
       p_gegevens: payload,
       p_akkoord: payload.agree === "on"
     });
@@ -126,7 +136,6 @@ $("form").addEventListener("submit", async event => {
   } finally {
     submitting = false;
     $("submit").disabled = false;
-    $("duration").disabled = false;
+    for (const option of durationOptions) option.disabled = false;
   }
 });
-load();
