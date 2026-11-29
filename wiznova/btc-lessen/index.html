@@ -11,7 +11,9 @@ body{margin:0;background:#f3f5fc;color:#303c61;font:17px/1.6 system-ui,sans-seri
 header{background:#e8eafa}
 header div,main{max-width:900px;margin:auto;padding:24px}
 h1{margin:.5rem 0}
-h2{margin:0;font-size:1.25rem}
+h2,h3{margin:0;font-size:1.25rem}
+.chapter-heading{grid-column:1/-1;margin-top:12px}
+.published{font-size:.88rem;color:#526286}
 a{color:#35487c}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
 article{background:#fff;border:1px solid #dcdff2;border-radius:20px;padding:24px}
@@ -26,43 +28,80 @@ a:focus-visible{outline:3px solid #35487c;outline-offset:4px}
   </div>
 </header>
 <main>
+  <p><a class="button" href="vwo4-oefenen-afgeleiden-meetkunde.html">Oefenen met afgeleiden en meetkunde →</a></p>
   <div class="cards">
-    <article>
-      <h2>Bordles Goniometrie</h2>
-      <p>Hoofdstuk 3 · Oefen met de sinusregel en de cosinusregel.</p>
-      <a class="button" href="https://wiznova.nl/wiznova/btc-lessen/Bordles%20Goniometrie">Open Bordles Goniometrie →</a>
-    </article>
-    <article>
-      <h2>Wiskunde B · Hoofdstuk 3</h2>
-      <p>BTC-les voor VWO 4.</p>
-      <a class="button" href="BTC-VWO4-WiskundeB-H3.html">Open les →</a>
-    </article>
-    <article>
-      <h2>VWO 4 · VWO4-Bordles-3-4-Sinus-Cosinusregel</h2>
-      <p>Bordles over 30°, 45°, 60° en exacte goniometrische verhoudingen.</p>
-      <a class="button" href="VWO4-Bordles-3-4-Sinus-Cosinusregel.html">Open les →</a>
-    </article>
-    <article>
-      <h2>VWO 4 · Bijzondere rechthoekige driehoeken</h2>
-      <p>Bordles over 30°, 45°, 60° en exacte goniometrische verhoudingen.</p>
-      <a class="button" href="vwo4-bijzondere-driehoeken.html">Open les →</a>
-    </article>
-    <article>
-      <h2>VWO 4 · Vergelijkingen in de meetkunde (§3.3)</h2>
-      <p>Bordles met exacte wortelvergelijkingen, bijzondere driehoeken en oppervlakte.</p>
-      <a class="button" href="vwo4-denkstarter-3-3-meetkunde.html">Open les →</a>
-    </article>
-    <article>
-      <h2>Raaklijnen en snelheid</h2>
+    <h2 class="chapter-heading">Hoofdstuk 2</h2>
+    <article data-chapter="2">
+      <h3>Raaklijnen en snelheid</h3>
       <p>§ 2.5 · Bereken raaklijnen met een gegeven helling en bepaal snelheid met de afgeleide.</p>
+      <p class="published">Gepubliceerd op <time datetime="2026-11-11">11 november 2026</time></p>
       <a class="button" href="WISB2.5BC.html">Open Raaklijnen en snelheid →</a>
     </article>
-    <article>
-      <h2>Goniometrie in rechthoekige driehoeken</h2>
+    <h2 class="chapter-heading">Hoofdstuk 3</h2>
+    <article data-chapter="3">
+      <h3>Bordles Goniometrie</h3>
+      <p>Hoofdstuk 3 · Oefen met de sinusregel en de cosinusregel.</p>
+      <p class="published">Gepubliceerd op <time datetime="2026-11-25">25 november 2026</time></p>
+      <a class="button" href="Bordles%20Goniometrie.html">Open Bordles Goniometrie →</a>
+    </article>
+    <article data-chapter="3">
+      <h3>VWO 4 · VWO4-Bordles-3-4-Sinus-Cosinusregel</h3>
+      <p>Bordles over 30°, 45°, 60° en exacte goniometrische verhoudingen.</p>
+      <p class="published">Gepubliceerd op <time datetime="2026-11-21">21 november 2026</time></p>
+      <a class="button" href="VWO4-Bordles-3-4-Sinus-Cosinusregel.html">Open les →</a>
+    </article>
+    <article data-chapter="3">
+      <h3>VWO 4 · Bijzondere rechthoekige driehoeken</h3>
+      <p>Bordles over 30°, 45°, 60° en exacte goniometrische verhoudingen.</p>
+      <p class="published">Gepubliceerd op <time datetime="2026-11-19">19 november 2026</time></p>
+      <a class="button" href="vwo4-bijzondere-driehoeken.html">Open les →</a>
+    </article>
+    <article data-chapter="3">
+      <h3>VWO 4 · Vergelijkingen in de meetkunde (§3.3)</h3>
+      <p>Bordles met exacte wortelvergelijkingen, bijzondere driehoeken en oppervlakte.</p>
+      <p class="published">Gepubliceerd op <time datetime="2026-11-19">19 november 2026</time></p>
+      <a class="button" href="vwo4-denkstarter-3-3-meetkunde.html">Open les →</a>
+    </article>
+    <article data-chapter="3">
+      <h3>Wiskunde B · Hoofdstuk 3</h3>
+      <p>BTC-les voor VWO 4.</p>
+      <p class="published">Gepubliceerd op <time datetime="2026-11-16">16 november 2026</time></p>
+      <a class="button" href="BTC-VWO4-WiskundeB-H3.html">Open les →</a>
+    </article>
+    <article data-chapter="3">
+      <h3>Goniometrie in rechthoekige driehoeken</h3>
       <p>§ 3.1A · Vergelijk hellingen en bereken hoeken met sinus, cosinus en tangens.</p>
+      <p class="published">Gepubliceerd op <time datetime="2026-11-11">11 november 2026</time></p>
       <a class="button" href="VWO4-BTC-Gonio.html">Open Goniometrie →</a>
     </article>
   </div>
 </main>
+<script>
+const overview = document.querySelector('.cards');
+const lessons = [...overview.querySelectorAll('article')].map(card => {
+  const text = card.textContent;
+  const href = card.querySelector('a').getAttribute('href');
+  const chapter = card.dataset.chapter
+    || text.match(/(?:hoofdstuk|§|paragraaf)\s*(\d+)/i)?.[1]
+    || href.match(/(?:^|[-_])h(\d+)(?:[-_.]|$)/i)?.[1];
+  const published = card.querySelector('time[datetime]')?.dateTime || '';
+  return { card, chapter: chapter ? Number(chapter) : Infinity, published };
+});
+lessons.sort((a, b) => a.chapter - b.chapter || b.published.localeCompare(a.published));
+
+const ordered = document.createDocumentFragment();
+let previousChapter = null;
+for (const { card, chapter } of lessons) {
+  if (chapter !== previousChapter) {
+    const heading = document.createElement('h2');
+    heading.className = 'chapter-heading';
+    heading.textContent = Number.isFinite(chapter) ? 'Hoofdstuk ' + chapter : 'Overige lessen';
+    ordered.append(heading);
+    previousChapter = chapter;
+  }
+  ordered.append(card);
+}
+overview.replaceChildren(ordered);
+</script>
 </body>
 </html>
