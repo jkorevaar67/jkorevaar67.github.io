@@ -230,13 +230,13 @@ window.WIZNOVA_CATALOG = [
   {
     "group": "mathfinity",
     "chapter": 4,
-    "section": 3,
+    "section": 4,
     "chapterTitle": "Maths in practice",
-    "title": "Maths in practical situations",
+    "title": "Percentages",
     "pages": {
-      "learn": "chapter-4-3.html",
-      "exercise": "chapter-4-3-exercise.html",
-      "test": "chapter-4-3-test.html"
+      "learn": "chapter-4-4.html",
+      "exercise": "chapter-4-4-exercise.html",
+      "test": "chapter-4-4-test.html"
     }
   },
   {
