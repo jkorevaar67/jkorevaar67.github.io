@@ -204,6 +204,18 @@ window.WIZNOVA_CATALOG = [
     }
   },
   {
+    "group": "mathfinity",
+    "chapter": 4,
+    "section": 1,
+    "chapterTitle": "Maths in practice",
+    "title": "Decimal numbers",
+    "pages": {
+      "learn": "chapter-4-1.html",
+      "exercise": "chapter-4-1-exercise.html",
+      "test": "chapter-4-1-test.html"
+    }
+  },
+  {
     "group": "vwo5wisb",
     "chapter": 8,
     "section": 1,
