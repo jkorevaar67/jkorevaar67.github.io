@@ -230,13 +230,13 @@ window.WIZNOVA_CATALOG = [
   {
     "group": "mathfinity",
     "chapter": 4,
-    "section": 4,
+    "section": 5,
     "chapterTitle": "Maths in practice",
-    "title": "Percentages",
+    "title": "Direct and inverse proportion",
     "pages": {
-      "learn": "chapter-4-4.html",
-      "exercise": "chapter-4-4-exercise.html",
-      "test": "chapter-4-4-test.html"
+      "learn": "chapter-4-5.html",
+      "exercise": "chapter-4-5-exercise.html",
+      "test": "chapter-4-5-test.html"
     }
   },
   {
