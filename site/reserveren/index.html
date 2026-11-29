@@ -17,7 +17,7 @@
 </div>
 </fieldset>
 <section class="card" id="agenda" aria-labelledby="agenda-title" hidden>
-<h2 id="agenda-title">2. Kies een tijdstip</h2>
+<h2 id="agenda-title">2. Kies een tijdstip</h2><p>Vraag je bijles minimaal 36 uur voor aanvang aan.</p>
 <div class="row">
 <div class="legend"><b class="free">Beschikbaar</b> <b class="busy">Niet beschikbaar</b></div>
 </div>
@@ -45,6 +45,7 @@
 <button class="primary" id="submit">Verstuur aanvraag</button>
 </form>
 <p class="card" id="result" role="status" tabindex="-1" hidden></p>
+<div id="mail-notification" hidden><p id="mail-status" role="status"></p><button id="mail-retry" type="button" hidden>Probeer de e-mailmelding opnieuw</button></div>
 </main>
-<script type="module" src="agenda.js?v=lesduur-1"></script>
+<script type="module" src="agenda.js?v=mail-1"></script>
 </html>

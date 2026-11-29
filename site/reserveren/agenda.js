@@ -8,6 +8,42 @@ const heading = new Intl.DateTimeFormat("nl-NL", { timeZone: zone, weekday:"long
 const shortDate = new Intl.DateTimeFormat("nl-NL", { timeZone: "UTC", day:"numeric", month:"short" });
 const clock = new Intl.DateTimeFormat("nl-NL", { timeZone:zone, hour:"2-digit", minute:"2-digit" });
 const dayMs = 86400000;
+const notificationEndpoint = "https://formspree.io/f/xeaazyeo";
+
+async function notifyOwner(id, slot, minutes) {
+  const notification = new FormData();
+  notification.set("_subject", "Wiznova · Nieuwe bijlesaanvraag");
+  notification.set("Aanvraagnummer", id);
+  notification.set("Datum", heading.format(new Date(slot.starts)));
+  notification.set("Tijd", range(slot));
+  notification.set("Lesduur", minutes + " minuten");
+  notification.set("Aanvraag bekijken", "https://wiznova.nl/site/beheer/bijles/");
+  const response = await fetch(notificationEndpoint, {
+    method: "POST",
+    body: notification,
+    headers: {Accept: "application/json"},
+    signal: AbortSignal.timeout(10000)
+  });
+  if (!response.ok) throw Error("E-mailmelding niet bevestigd");
+}
+
+async function showNotification(id, slot, minutes) {
+  const message = $("mail-status");
+  const retry = $("mail-retry");
+  message.textContent = "E-mailmelding versturen…";
+  retry.hidden = true;
+  retry.disabled = true;
+  try {
+    await notifyOwner(id, slot, minutes);
+    message.textContent = "";
+  } catch {
+    message.textContent = "Je aanvraag is opgeslagen. De e-mailmelding is nog niet bevestigd.";
+    retry.onclick = () => showNotification(id, slot, minutes);
+    retry.hidden = false;
+  } finally {
+    retry.disabled = false;
+  }
+}
 const today = Date.parse(localDate.format(new Date()));
 let week = 0;
 let selected;
@@ -49,9 +85,9 @@ function render(slots) {
       const button = document.createElement("button");
       button.type = "button";
       button.className = "slot";
-      button.disabled = slot.busy;
+      button.disabled = slot.busy || Date.parse(slot.starts) - Date.now() < 36 * 3600000;
       button.setAttribute("aria-pressed","false");
-      button.textContent = range(slot) + (slot.busy ? " · Niet beschikbaar" : " · Beschikbaar");
+      button.textContent = range(slot) + (button.disabled ? " · Niet beschikbaar" : " · Beschikbaar");
       button.addEventListener("click", () => {
         if (submitting) return;
         document.querySelector('.slot[aria-pressed="true"]')?.setAttribute("aria-pressed","false");
@@ -98,6 +134,7 @@ for (const option of durationOptions) {
     week = 0;
     $("agenda").hidden = false;
     $("result").hidden = true;
+    $("mail-notification").hidden = true;
     load();
   };
 }
@@ -110,6 +147,7 @@ $("form").addEventListener("submit", async event => {
   for (const option of durationOptions) option.disabled = true;
   const payload = Object.fromEntries(new FormData($("form")));
   const result = $("result");
+  $("mail-notification").hidden = true;
   result.hidden = false;
   result.textContent = "Aanvraag opslaan…";
   try {
@@ -121,8 +159,11 @@ $("form").addEventListener("submit", async event => {
       p_akkoord: payload.agree === "on"
     });
     result.textContent = "Je aanvraag is ontvangen. Het tijdvak wordt tijdelijk vastgehouden. Je ontvangt apart bericht over de beschikbaarheid. Aanvraagnummer: " + id;
+    const slot = selected;
+    const minutes = duration;
     $("form").reset();
-    await load();
+    $("mail-notification").hidden = false;
+    await Promise.all([load(), showNotification(id, slot, minutes)]);
     result.focus();
   } catch (error) {
     if (["P0001", "23P01", "23505"].includes(error.code)) {
