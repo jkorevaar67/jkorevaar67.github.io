@@ -19,6 +19,17 @@ a{color:#35487c}
 article{background:#fff;border:1px solid #dcdff2;border-radius:20px;padding:24px}
 .button{display:inline-block;background:#e8eafa;border-radius:12px;padding:10px 16px;text-decoration:none;font-weight:700}
 a:focus-visible{outline:3px solid #35487c;outline-offset:4px}
+
+.btc-training{margin-bottom:26px}.btc-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:15px;margin-top:14px}
+.btc-tile{display:flex;flex-direction:column;background:white;border-radius:17px;overflow:hidden;border:1px solid #ddd7ef;box-shadow:0 4px 16px #24134312;text-decoration:none;color:#27223f}
+.btc-tile:hover{box-shadow:0 6px 20px #2413432e}.btc-tile-visual{display:grid;place-items:center;height:95px;background:var(--tile);font-size:2.8rem}
+.btc-tile-copy{padding:14px;display:flex;flex-direction:column;gap:5px;flex:1}.btc-topic{font-size:.82rem;color:var(--ink);font-weight:750}.btc-tile strong{font-size:1.12rem;line-height:1.2}.btc-open{font-weight:750;color:var(--ink);margin-top:auto;padding-top:4px}
+
+body{background:#f8f6fc}header{color:white;background:radial-gradient(ellipse at 90% 0%,#69439b,transparent 62%),#29234b;border-bottom:6px solid #c8b8ff}header a{color:white}header h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.1}header div,main{max-width:1050px}
+.btc-training>h2,.chapter-heading{font-size:1.45rem}.btc-training{margin-top:7px}.practice-link{margin:18px 0 24px}
+.cards article{display:flex;flex-direction:column;align-items:flex-start;overflow:hidden;border-radius:17px;box-shadow:0 4px 16px #24134312}
+.cards article .btc-tile-visual{margin:-24px -24px 16px;width:calc(100% + 48px);align-self:stretch}
+.cards article .button{margin-top:auto;background:var(--tile);color:var(--ink)}.cards article .published{margin-top:auto}
 </style>
 </head>
 <body>
@@ -28,47 +39,52 @@ a:focus-visible{outline:3px solid #35487c;outline-offset:4px}
   </div>
 </header>
 <main>
-  <p><a class="button" href="vwo4-oefenen-afgeleiden-meetkunde.html">Oefenen met afgeleiden en meetkunde →</a></p>
+<section class="btc-training" id="toetstraining" aria-labelledby="btc-training-title"><h2 id="btc-training-title">Toetstraining hoofdstuk 2 en 3</h2><div class="btc-tiles"><a class="btc-tile" href="vwo4-btc-gonio-exact.html" style="--tile:#c8b8ff;--ink:#432479"><span class="btc-tile-visual" aria-hidden="true">📐</span><span class="btc-tile-copy"><span class="btc-topic">H3 · Goniometrie</span><strong>Exacte driehoeken</strong><span>Van bijzondere hoeken naar exacte oppervlakten.</span><span class="btc-open">Open bordles →</span></span></a>
+<a class="btc-tile" href="vwo4-btc-gonio-regels.html" style="--tile:#ade9d9;--ink:#124f48"><span class="btc-tile-visual" aria-hidden="true">🧭</span><span class="btc-tile-copy"><span class="btc-topic">H3 · Goniometrie</span><strong>Welke gonio-regel kies je?</strong><span>Kies tussen sinusregel, cosinusregel en rechthoekige gonio.</span><span class="btc-open">Open bordles →</span></span></a>
+<a class="btc-tile" href="vwo4-btc-mix-snijlijnen.html" style="--tile:#ffd188;--ink:#663c14"><span class="btc-tile-visual" aria-hidden="true">🔦</span><span class="btc-tile-copy"><span class="btc-topic">H2 + H3 · Gemengd</span><strong>Snijpunten en schaduwen</strong><span>Combineer raaklijnen, hellingen en gelijkvormigheid.</span><span class="btc-open">Open bordles →</span></span></a>
+<a class="btc-tile" href="vwo4-btc-mix-tempo.html" style="--tile:#ffc1cd;--ink:#702f46"><span class="btc-tile-visual" aria-hidden="true">⏱️</span><span class="btc-tile-copy"><span class="btc-topic">H2 + H3 · Gemengd</span><strong>Tempo en driehoeken</strong><span>Bepaal snelheid, werk met een exacte verhouding en differentieer een product.</span><span class="btc-open">Open bordles →</span></span></a>
+<a class="btc-tile" href="vwo4-btc-mix-foutenspeurders.html" style="--tile:#b7dcff;--ink:#214b73"><span class="btc-tile-visual" aria-hidden="true">🔍</span><span class="btc-tile-copy"><span class="btc-topic">H2 + H3 · Gemengd</span><strong>Foutenspeurders</strong><span>Beoordeel uitwerkingen en herstel denkfouten op toetsniveau.</span><span class="btc-open">Open bordles →</span></span></a></div></section>
+  <p class="practice-link"><a class="button" href="vwo4-oefenen-afgeleiden-meetkunde.html">✏️ Zelf oefenen met afgeleiden en meetkunde →</a></p>
   <div class="cards">
     <h2 class="chapter-heading">Hoofdstuk 2</h2>
-    <article data-chapter="2">
+    <article data-chapter="2" style="--tile:#baddff;--ink:#254d71"><div class="btc-tile-visual" aria-hidden="true">📈</div>
       <h3>Raaklijnen en snelheid</h3>
       <p>§ 2.5 · Bereken raaklijnen met een gegeven helling en bepaal snelheid met de afgeleide.</p>
       <p class="published">Gepubliceerd op <time datetime="2026-11-11">11 november 2026</time></p>
       <a class="button" href="WISB2.5BC.html">Open Raaklijnen en snelheid →</a>
     </article>
     <h2 class="chapter-heading">Hoofdstuk 3</h2>
-    <article data-chapter="3">
+    <article data-chapter="3" style="--tile:#d9c9ff;--ink:#493378"><div class="btc-tile-visual" aria-hidden="true">📐</div>
       <h3>Bordles Goniometrie</h3>
       <p>Hoofdstuk 3 · Oefen met de sinusregel en de cosinusregel.</p>
       <p class="published">Gepubliceerd op <time datetime="2026-11-25">25 november 2026</time></p>
       <a class="button" href="Bordles%20Goniometrie.html">Open Bordles Goniometrie →</a>
     </article>
-    <article data-chapter="3">
+    <article data-chapter="3" style="--tile:#b5eadd;--ink:#215d51"><div class="btc-tile-visual" aria-hidden="true">🧭</div>
       <h3>VWO 4 · VWO4-Bordles-3-4-Sinus-Cosinusregel</h3>
       <p>Bordles over 30°, 45°, 60° en exacte goniometrische verhoudingen.</p>
       <p class="published">Gepubliceerd op <time datetime="2026-11-21">21 november 2026</time></p>
       <a class="button" href="VWO4-Bordles-3-4-Sinus-Cosinusregel.html">Open les →</a>
     </article>
-    <article data-chapter="3">
+    <article data-chapter="3" style="--tile:#ffd6a1;--ink:#68451e"><div class="btc-tile-visual" aria-hidden="true">🔺</div>
       <h3>VWO 4 · Bijzondere rechthoekige driehoeken</h3>
       <p>Bordles over 30°, 45°, 60° en exacte goniometrische verhoudingen.</p>
       <p class="published">Gepubliceerd op <time datetime="2026-11-19">19 november 2026</time></p>
       <a class="button" href="vwo4-bijzondere-driehoeken.html">Open les →</a>
     </article>
-    <article data-chapter="3">
+    <article data-chapter="3" style="--tile:#f9cad4;--ink:#773449"><div class="btc-tile-visual" aria-hidden="true">📏</div>
       <h3>VWO 4 · Vergelijkingen in de meetkunde (§3.3)</h3>
       <p>Bordles met exacte wortelvergelijkingen, bijzondere driehoeken en oppervlakte.</p>
       <p class="published">Gepubliceerd op <time datetime="2026-11-19">19 november 2026</time></p>
       <a class="button" href="vwo4-denkstarter-3-3-meetkunde.html">Open les →</a>
     </article>
-    <article data-chapter="3">
+    <article data-chapter="3" style="--tile:#cbdcff;--ink:#304871"><div class="btc-tile-visual" aria-hidden="true">📚</div>
       <h3>Wiskunde B · Hoofdstuk 3</h3>
       <p>BTC-les voor VWO 4.</p>
       <p class="published">Gepubliceerd op <time datetime="2026-11-16">16 november 2026</time></p>
       <a class="button" href="BTC-VWO4-WiskundeB-H3.html">Open les →</a>
     </article>
-    <article data-chapter="3">
+    <article data-chapter="3" style="--tile:#c2ebec;--ink:#21565f"><div class="btc-tile-visual" aria-hidden="true">📐</div>
       <h3>Goniometrie in rechthoekige driehoeken</h3>
       <p>§ 3.1A · Vergelijk hellingen en bereken hoeken met sinus, cosinus en tangens.</p>
       <p class="published">Gepubliceerd op <time datetime="2026-11-11">11 november 2026</time></p>
