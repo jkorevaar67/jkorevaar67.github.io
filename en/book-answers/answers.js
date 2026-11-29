@@ -103,7 +103,11 @@ async function initialise() {
     importFailed = true;
   }
   const numbers = [...new Set(['3', ...Object.keys(imports)])].sort((a, b) => Number(a) - Number(b));
-  options(chapter, numbers.map(number => [number, number === '3' ? '3 · Graphs and formulas' : number]), 'Choose a chapter');
+  const chapterLabels = {
+    '3': '3 · Graphs and formulas',
+    '4': '4 · Maths in practise'
+  };
+  options(chapter, numbers.map(number => [number, chapterLabels[number] || number]), 'Choose a chapter');
   chapter.value = '3';
   chapter.dispatchEvent(new Event('change'));
   if (importFailed) {
