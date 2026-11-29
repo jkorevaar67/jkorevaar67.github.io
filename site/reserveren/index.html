@@ -35,9 +35,20 @@
 <label>Telefoonnummer<input type="tel" name="phone" autocomplete="tel" required maxlength="160"></label>
 <label>E-mailadres<input type="email" name="email" autocomplete="email" required maxlength="160"></label>
 <label>School<input name="school" required maxlength="160"></label>
-<label>Niveau en leerjaar<input name="level" placeholder="Bijvoorbeeld 4 havo" required maxlength="160"></label>
-<label>Wiskundeboek<input name="book" required maxlength="160"></label>
-<label>Hoofdstuk of paragraaf<input name="chapter" required maxlength="160"></label>
+<label>Niveau<input name="level" placeholder="Bijvoorbeeld havo of vwo" required maxlength="120"></label>
+<label>Leerjaar<select name="year" id="school-year" required>
+<option value="">Kies je leerjaar</option>
+<option value="1">Klas 1</option><option value="2">Klas 2</option><option value="3">Klas 3</option>
+<option value="4">Klas 4</option><option value="5">Klas 5</option><option value="6">Klas 6</option>
+</select></label>
+<label id="math-track-field" hidden>Welke wiskunde volg je?<select name="track" id="math-track" disabled>
+<option value="">Kies Wiskunde A of B</option>
+<option value="Wiskunde A">Wiskunde A</option><option value="Wiskunde B">Wiskunde B</option>
+</select></label>
+<label>Methode<select name="book" required>
+<option value="">Kies je methode</option><option>Getal en Ruimte</option><option>Moderne Wiskunde</option>
+</select></label>
+<label>Titel van het hoofdstuk<input name="chapter" placeholder="Bijvoorbeeld: Lineaire verbanden" required maxlength="160"></label>
 <label class="wide">Waar loop je tegenaan en wat wil je oefenen?<textarea name="problem" rows="4" required maxlength="2000"></textarea></label>
 </div>
 <p class="terms"><strong>Let op! Bij bevestiging gelden de getoonde lesprijs en voorwaarden.</strong> Je betaalt achteraf. Je kunt kosteloos per e-mail annuleren tot uiterlijk 48 uur vóór aanvang. Het verzendtijdstip van je e-mail telt. Annuleer je later of kom je niet opdagen? Dan brengen we bij je volgende les 50% van de gemiste les in rekening.</p>
@@ -47,5 +58,5 @@
 <p class="card" id="result" role="status" tabindex="-1" hidden></p>
 <div id="mail-notification" hidden><p id="mail-status" role="status"></p><button id="mail-retry" type="button" hidden>Probeer de e-mailmelding opnieuw</button></div>
 </main>
-<script type="module" src="agenda.js?v=mail-1"></script>
+<script type="module" src="agenda.js?v=aanvraag-2"></script>
 </html>

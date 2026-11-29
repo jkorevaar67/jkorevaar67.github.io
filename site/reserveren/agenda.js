@@ -51,6 +51,18 @@ let requestId;
 let submitting = false;
 let generation = 0;
 
+function updateMathTrack() {
+  const upperYear = Number($("school-year").value) > 3;
+  const track = $("math-track");
+  $("math-track-field").hidden = !upperYear;
+  track.disabled = !upperYear;
+  track.required = upperYear;
+  if (!upperYear) track.value = "";
+}
+
+$("school-year").addEventListener("change", updateMathTrack);
+updateMathTrack();
+
 function range(slot) {
   return clock.format(new Date(slot.starts)) + "–" + clock.format(new Date(slot.ends));
 }
@@ -145,7 +157,8 @@ $("form").addEventListener("submit", async event => {
   submitting = true;
   $("submit").disabled = true;
   for (const option of durationOptions) option.disabled = true;
-  const payload = Object.fromEntries(new FormData($("form")));
+  const {year, track, ...payload} = Object.fromEntries(new FormData($("form")));
+  payload.level = year + " " + payload.level.trim() + (track ? " · " + track : "");
   const result = $("result");
   $("mail-notification").hidden = true;
   result.hidden = false;
@@ -162,6 +175,7 @@ $("form").addEventListener("submit", async event => {
     const slot = selected;
     const minutes = duration;
     $("form").reset();
+    updateMathTrack();
     $("mail-notification").hidden = false;
     await Promise.all([load(), showNotification(id, slot, minutes)]);
     result.focus();
