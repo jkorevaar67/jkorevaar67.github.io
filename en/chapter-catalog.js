@@ -216,6 +216,18 @@ window.WIZNOVA_CATALOG = [
     }
   },
   {
+    "group": "mathfinity",
+    "chapter": 4,
+    "section": 2,
+    "chapterTitle": "Maths in practice",
+    "title": "The calculator",
+    "pages": {
+      "learn": "chapter-4-2.html",
+      "exercise": "chapter-4-2-exercise.html",
+      "test": "chapter-4-2-test.html"
+    }
+  },
+  {
     "group": "vwo5wisb",
     "chapter": 8,
     "section": 1,
