@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="nl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bijles beheren · Wiznova</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fc;color:#182747;font:1rem/1.55 system-ui,sans-serif}main{width:min(1060px,calc(100% - 32px));margin:28px auto 60px}h1{font-size:clamp(2rem,5vw,3.3rem);letter-spacing:-.05em;margin:.3em 0}h2{margin:0 0 .5em}h3{margin:.4em 0}a{color:#244890}button,input,select,textarea{font:inherit}button,.mail{border:1px solid #cbd6eb;border-radius:10px;background:white;color:#244890;padding:.48rem .75rem;cursor:pointer}.primary{background:#2853a1;color:white}.mail{display:inline-block;text-decoration:none}input,select,textarea{padding:.48rem;border:1px solid #aab9d3;border-radius:8px;background:white;color:inherit;max-width:100%}button:disabled{opacity:.5;cursor:default}label{display:grid;gap:.2rem}textarea{width:100%;min-height:11rem}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}section,.request{padding:clamp(14px,3vw,24px);background:white;border-radius:15px;border:1px solid #dce4f2;margin:0 0 16px}.row{display:flex;align-items:end;gap:8px;flex-wrap:wrap}.listing{padding:0;list-style:none}.listing li{margin:.3em 0;padding:.5rem;background:#f3f6fc;display:flex;gap:8px;justify-content:space-between;align-items:center}.request{background:#f6f8fd}.answers{margin-top:10px}.muted{color:#4c5c79}.request dl{display:grid;grid-template-columns:minmax(100px,auto) 1fr;gap:.25rem .8rem}.request dd{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}.request dt{font-weight:700}.available{color:#176040}.not-available{color:#8a2336}#manage-status{min-height:1.55em}.preview{display:inline-block;margin-bottom:12px}[hidden]{display:none!important}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<a href="../">Terug naar Beheer</a><h1>Bijles beheren</h1>
+<a class="preview" href="../../reserveren/" target="_blank" rel="noopener">Bekijk de agenda voor bezoekers</a>
+<p id="manage-status" role="status">Beheer laden…</p>
+<div id="controls" hidden>
+<div class="grid">
+<section><h2>Vaste weektijden</h2><form class="row" id="week-form">
+<label>Dag<select name="dag"><option value="1">Maandag</option><option value="2">Dinsdag</option><option value="3">Woensdag</option><option value="4">Donderdag</option><option value="5">Vrijdag</option><option value="6">Zaterdag</option><option value="7">Zondag</option></select></label>
+<label>Van<input name="van" type="time" required></label><label>Tot<input name="tot" type="time" required></label><button class="primary">Toevoegen</button>
+</form><ul id="week-list" class="listing"></ul></section>
+<section><h2>Eenmalige wijziging</h2><form class="row" id="extra-form">
+<label>Datum<input name="datum" type="date" required></label>
+<label>Beschikbaarheid<select name="soort"><option value="bezet">Niet beschikbaar</option><option value="extra">Beschikbaar</option></select></label>
+<label>Van<input name="van" type="time" required></label><label>Tot<input name="tot" type="time" required></label>
+<button type="button" id="whole-day">Hele dag blokkeren</button><button class="primary">Toevoegen</button>
+</form><ul id="extra-list" class="listing"></ul></section>
+</div>
+<section><h2>Aanvragen</h2><p class="muted">Kies ‘Beschikbaar’ of ‘Niet beschikbaar’ om een standaardantwoord in te vullen. Je kunt het aanpassen voordat je je mailprogramma opent.</p>
+<button type="button" id="reload">Aanvragen vernieuwen</button><div id="requests"></div></section>
+</div></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script type="module" src="beheer.js"></script>
+</body></html>

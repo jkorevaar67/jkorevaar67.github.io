@@ -1,0 +1,132 @@
+import { rpc } from "../beheer/bijles/verbinding.js";
+const $ = id => document.getElementById(id);
+const zone = "Europe/Amsterdam";
+const localDate = new Intl.DateTimeFormat("sv-SE", { timeZone: zone, dateStyle:"short" });
+const heading = new Intl.DateTimeFormat("nl-NL", { timeZone: zone, weekday:"long", day:"numeric", month:"long" });
+const shortDate = new Intl.DateTimeFormat("nl-NL", { timeZone: "UTC", day:"numeric", month:"short" });
+const clock = new Intl.DateTimeFormat("nl-NL", { timeZone:zone, hour:"2-digit", minute:"2-digit" });
+const dayMs = 86400000;
+const today = Date.parse(localDate.format(new Date()));
+let week = 0;
+let selected;
+let requestId;
+let submitting = false;
+let generation = 0;
+
+function range(slot) {
+  return clock.format(new Date(slot.starts)) + "–" + clock.format(new Date(slot.ends));
+}
+
+function resetSelection() {
+  selected = undefined;
+  requestId = undefined;
+  $("form").hidden = true;
+  $("form").elements.agree.checked = false;
+}
+
+function render(slots) {
+  const start = today + week * 7 * dayMs;
+  const end = start + 7 * dayMs;
+  const groups = new Map();
+  for (const slot of slots) {
+    const key = localDate.format(new Date(slot.starts));
+    const day = Date.parse(key);
+    if (day < start || day >= end) continue;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(slot);
+  }
+  $("status").textContent = groups.size ? "" : "Geen tijdvakken in deze week.";
+  for (const day of groups.values()) {
+    const section = document.createElement("section");
+    section.className = "day";
+    const title = document.createElement("h3");
+    title.textContent = heading.format(new Date(day[0].starts));
+    const list = document.createElement("div");
+    list.className = "slots";
+    for (const slot of day) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "slot";
+      button.disabled = slot.busy;
+      button.setAttribute("aria-pressed","false");
+      button.textContent = range(slot) + (slot.busy ? " · Niet beschikbaar" : " · Beschikbaar");
+      button.addEventListener("click", () => {
+        if (submitting) return;
+        document.querySelector('.slot[aria-pressed="true"]')?.setAttribute("aria-pressed","false");
+        button.setAttribute("aria-pressed","true");
+        selected = slot;
+        requestId = crypto.randomUUID();
+        $("form").elements.agree.checked = false;
+        $("selection").textContent = heading.format(new Date(slot.starts)) + ", " + range(slot)
+          + " uur · " + ($("duration").value === "60" ? "€40" : "€60");
+        $("result").hidden = true;
+        $("form").hidden = false;
+        $("form").elements.name.focus();
+      });
+      list.append(button);
+    }
+    section.append(title, list);
+    $("days").append(section);
+  }
+}
+
+async function load() {
+  const current = ++generation;
+  resetSelection();
+  $("days").replaceChildren();
+  const first = today + week * 7 * dayMs;
+  $("week").textContent = shortDate.format(first) + " t/m " + shortDate.format(first + 6 * dayMs);
+  $("prev").disabled = week === 0;
+  $("next").disabled = week === 3;
+  $("status").textContent = "Beschikbaarheid ophalen…";
+  try {
+    const slots = await rpc("wiznova_bijles_tijden", {p_minuten: Number($("duration").value)});
+    if (current === generation) render(slots);
+  } catch {
+    if (current === generation) $("status").textContent = "De agenda is tijdelijk onbereikbaar. Probeer Vernieuwen of gebruik het informatieformulier.";
+  }
+}
+
+$("prev").onclick = () => { if (!submitting && week > 0) { week--; load(); } };
+$("next").onclick = () => { if (!submitting && week < 3) { week++; load(); } };
+$("refresh").onclick = () => { if (!submitting) load(); };
+$("duration").onchange = load;
+
+$("form").addEventListener("submit", async event => {
+  event.preventDefault();
+  if (submitting || !selected) return;
+  submitting = true;
+  $("submit").disabled = true;
+  $("duration").disabled = true;
+  const payload = Object.fromEntries(new FormData($("form")));
+  const result = $("result");
+  result.hidden = false;
+  result.textContent = "Aanvraag opslaan…";
+  try {
+    const id = await rpc("wiznova_bijles_aanvragen", {
+      p_id: requestId,
+      p_start: selected.starts,
+      p_minuten: Number($("duration").value),
+      p_gegevens: payload,
+      p_akkoord: payload.agree === "on"
+    });
+    result.textContent = "Je aanvraag is ontvangen. Het tijdvak wordt tijdelijk vastgehouden. Je ontvangt apart bericht over de beschikbaarheid. Aanvraagnummer: " + id;
+    $("form").reset();
+    await load();
+    result.focus();
+  } catch (error) {
+    if (["P0001", "23P01", "23505"].includes(error.code)) {
+      result.textContent = "Dit tijdvak is niet meer beschikbaar. Kies een ander moment.";
+      await load();
+    } else {
+      result.textContent = error.code === "22023" ? error.message
+        : "Opslaan is niet bevestigd. Probeer hetzelfde formulier opnieuw.";
+    }
+    result.focus();
+  } finally {
+    submitting = false;
+    $("submit").disabled = false;
+    $("duration").disabled = false;
+  }
+});
+load();
