@@ -40,6 +40,11 @@ th,td{text-align:left;padding:.4rem;border-bottom:1px solid var(--line)}
 caption{text-align:left;font-weight:750}
 summary{cursor:pointer;color:var(--accent);font-weight:700}
 details{margin:.8rem 0}
+.groep-keuze{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1rem;max-width:38rem;margin-top:1rem}
+.groep-keuze label{font-weight:750}
+.groep-keuze select{display:block;width:100%;margin-top:.35rem;padding:.65rem;border:1px solid #82739f;border-radius:.65rem;background:white;color:var(--ink);font:inherit}
+#won-lessen{margin-top:1rem}
+#won-lijst li{margin:.5rem 0}
 footer{padding:2rem 0;margin-top:2rem;background:var(--tint)}
 @media(max-width:680px){.grid{grid-template-columns:1fr}}
 </style>
@@ -47,15 +52,41 @@ footer{padding:2rem 0;margin-top:2rem;background:var(--tint)}
 <body>
 <header><nav class="wrap" aria-label="Hoofdnavigatie">
 <a class="brand" href="/"><img src="/wiznova-icon-v3.png" width="36" height="36" alt="">Wiznova</a>
-<a href="/#klassen">Kies je klas</a><a href="/won/" aria-current="page">WON</a>
+<a href="#groepen">Kies je klas</a><a href="/won/" aria-current="page">WON</a>
 </nav></header>
 <main>
 <div class="hero"><div class="wrap">
 <p class="label">WON · Wetenschapsoriëntatie</p>
 <h1>Wat gebeurt er als je het test?</h1>
 <p>Bij onderzoekend leren begin je met een vraag. Je voorspelt wat er gebeurt, verzamelt gegevens en gebruikt die om je antwoord te onderbouwen.</p>
-<a class="button" href="#schooltuin">Onderzoek de schooltuin ↓</a>
+<a class="button" href="#groepen">Kies je groep ↓</a>
 </div></div>
+<section class="wrap" id="groepen" aria-labelledby="groep-titel">
+<h2 id="groep-titel">Kies je groep</h2>
+<div class="groep-keuze">
+<label for="won-niveau">Niveau
+<select id="won-niveau">
+<option value="">Kies je niveau</option>
+<option value="mavo">MAVO</option>
+<option value="havo">HAVO</option>
+<option value="vwo">VWO</option>
+</select>
+</label>
+<label id="won-jaar-veld" for="won-jaar" hidden>Leerjaar
+<select id="won-jaar">
+<option value="">Kies je leerjaar</option>
+<option value="1">Leerjaar 1</option>
+<option value="2">Leerjaar 2</option>
+<option value="3">Leerjaar 3</option>
+</select>
+</label>
+</div>
+<section id="won-lessen" class="card" hidden aria-labelledby="won-les-titel">
+<h3 id="won-les-titel"></h3>
+<p id="won-melding" role="status"></p>
+<ul id="won-lijst" hidden></ul>
+</section>
+</section>
 <section class="wrap" id="schooltuin" aria-labelledby="tuin">
 <p class="label">Wiskunde · Voorspellen, registreren en vergelijken</p>
 <h2 id="tuin">Hoe groot kan je schooltuin worden?</h2>
@@ -163,5 +194,6 @@ noteer.addEventListener('click', () => {
 
 toonTuin();
 </script>
+<script src="/won/groepen.js?v=2" defer></script>
 </body>
 </html>
