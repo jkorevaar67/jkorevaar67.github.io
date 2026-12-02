@@ -26,7 +26,12 @@ let weergave = 0;
 function laadCatalogus() {
   catalogus ??= fetch('/won/lessen.json', {cache: 'no-cache'}).then(response => {
     if (!response.ok) throw Error('Leslijst niet bereikbaar.');
-    return response.json();
+    return response.json().then(data => {
+      if (!data || typeof data !== 'object' || Array.isArray(data)) {
+        throw Error('Ongeldige leslijst.');
+      }
+      return data;
+    });
   }).catch(error => {
     catalogus = undefined;
     throw error;
@@ -51,18 +56,21 @@ async function toonGroep() {
     reeksLink.textContent = groep === 'vwo1' ? 'Open Onderzoek in actie →' : 'Open de lessenreeks Kritisch bronnenonderzoek →';
   }
   titel.textContent = niveau.toUpperCase() + ' · Leerjaar ' + jaar;
-  melding.textContent = 'Lessen laden…';
+  melding.textContent = heeftReeks ? '' : 'Lessen laden…';
   let lessen;
   try {
     lessen = (await laadCatalogus())[groep] ?? [];
+    if (!Array.isArray(lessen)) throw Error('Ongeldige leslijst voor deze groep.');
   } catch {
-    if (aanvraag === weergave) melding.textContent = 'De leslijst kon niet laden. Kies het leerjaar opnieuw om het nog eens te proberen.';
+    if (aanvraag === weergave && !heeftReeks) {
+      melding.textContent = 'De leslijst kon niet laden. Vernieuw de pagina om het opnieuw te proberen.';
+    }
     return;
   }
   if (aanvraag !== weergave) return;
 
   for (const les of lessen) {
-    if (!/^[a-z0-9-]+\.html$/.test(les.bestand)) continue;
+    if (!les || !/^[a-z0-9-]+\.html$/.test(les.bestand)) continue;
     const link = document.createElement('a');
     link.href = '/won/lessen/' + groep + '/' + les.bestand;
     link.textContent = les.titel;
