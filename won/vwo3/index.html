@@ -5,31 +5,100 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WON VWO 3 · Kritisch bronnenonderzoek | Wiznova</title>
 <link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{margin:0;color:#26223d;background:#faf9ff;font:17px/1.6 system-ui,sans-serif}
-main,nav{width:min(44rem,calc(100% - 2rem));margin:auto}
-header{background:#eee8ff;padding:1rem 0}
-main{padding:2rem 0 3rem}
-h1{font-size:clamp(2rem,7vw,3.8rem);line-height:1.05;margin:.2em 0;letter-spacing:-.04em}
-a{color:#5031ad;text-underline-offset:.2em;font-weight:700}
-a:focus-visible{outline:3px solid #633ed7;outline-offset:3px}
-ol{padding:0;list-style-position:inside}
-li{background:white;border:1px solid #ded7ef;border-radius:.75rem;margin:.5rem 0;padding:.1rem 1rem}
-li a{display:inline-block;padding:.65rem .3rem}
+:root{
+  --ink:#231a45;--soft:#5a5078;--bg:#fbf9ff;--line:#e2dbf4;
+  --violet:#5b3fd0;--violet-d:#3f26ab;--violet-t:#efe9ff;
+  --coral:#ff7a59;--coral-t:#ffe9e1;--sun:#ffc83d;--sun-t:#fff3cc;
+  --mint:#2fbf9b;--mint-t:#ddf6ee;--sky:#4fb3f6;--sky-t:#e0f1ff;
+  --head:"Fredoka","Nunito",system-ui,sans-serif;
+  color:var(--ink);background:var(--bg);font:17px/1.6 "Nunito",system-ui,sans-serif
+}
+body{margin:0;background:
+  radial-gradient(circle at 6% 0%,#fff0e6 0,transparent 28rem),
+  radial-gradient(circle at 100% 14rem,#e6f4ff 0,transparent 26rem),var(--bg)}
+.wrap{width:min(60rem,calc(100% - 2rem));margin:auto}
+a{color:var(--violet-d);text-underline-offset:.2em;font-weight:800}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:.5rem}
+header{background:#ffffffd9;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav{padding:.7rem 0}
+.terug{display:inline-block;text-decoration:none;color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:.4rem 1rem}
+.terug:hover{background:var(--violet-t);border-color:var(--violet)}
+.hero{position:relative;overflow:hidden;padding:clamp(1.8rem,5vw,3.6rem) 0 clamp(1.6rem,4vw,2.6rem)}
+.hero::before{content:"";position:absolute;width:20rem;height:20rem;border-radius:50%;left:-8rem;top:-7rem;background:var(--sun-t)}
+.hero::after{content:"";position:absolute;width:22rem;height:22rem;border-radius:50%;right:-9rem;bottom:-11rem;background:var(--mint-t)}
+.hero-layout{position:relative;z-index:1;display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(1.5rem,4vw,3rem);align-items:center}
+.label{display:inline-block;font-weight:800;color:var(--violet-d);background:var(--violet-t);padding:.3rem .85rem;border-radius:999px;font-size:.95rem;margin:0}
+h1{font-family:var(--head);font-weight:600;font-size:clamp(2.3rem,6.2vw,4.3rem);line-height:1;letter-spacing:-.015em;margin:.3em 0 .3em;text-wrap:balance}
+.lead{font-size:1.15rem;color:var(--soft);max-width:44ch;margin:.5em 0}
+.hero-art{width:100%;max-width:19rem;justify-self:center;transform:rotate(2deg)}
+.hero-art svg{display:block;width:100%;height:auto}
+h2{font-family:var(--head);font-weight:600;font-size:clamp(1.5rem,3.5vw,2rem);margin:0 0 .3em}
+main{padding-bottom:3rem}
+.reeks{padding-top:.6rem}
+.reeks>p{color:var(--soft);margin:0 0 1rem}
+ol{list-style:none;padding:0;margin:0;counter-reset:les;display:grid;gap:.9rem}
+li{counter-increment:les;position:relative;display:flex;gap:1rem;align-items:center;border-radius:1.5rem;padding:1rem 1.2rem;border:2px solid #fff;box-shadow:0 .5rem 1.4rem #3922750d;transition:transform .12s}
+li:hover{transform:translateY(-2px)}
+li::before{content:counter(les);flex:none;width:3rem;height:3rem;border-radius:50%;display:grid;place-items:center;background:#fff;font-family:var(--head);font-weight:700;font-size:1.4rem}
+li svg{flex:none;width:3.2rem;height:3.2rem}
+li .tekst{min-width:0;flex:1}
+li a{font-family:var(--head);font-size:1.3rem;font-weight:600;color:var(--ink);text-decoration:none;line-height:1.2}
+li a::after{content:"";position:absolute;inset:0;border-radius:1.5rem}
+li a:focus-visible{outline:none}
+li:has(a:focus-visible){outline:3px solid var(--violet);outline-offset:3px}
+li:hover a{text-decoration:underline;text-underline-offset:.25em}
+li p{margin:.15em 0 0;font-size:.97rem;color:var(--soft)}
+.go{flex:none;font-weight:800;font-size:1.4rem;color:var(--ink)}
+.l1{background:var(--sun-t)}.l2{background:var(--mint-t)}.l3{background:var(--sky-t)}.l4{background:var(--coral-t)}.l5{background:var(--violet-t)}
+.l1::before{color:#8a6200}.l2::before{color:#0c6b53}.l3::before{color:#1c5f93}.l4::before{color:#a8391a}.l5::before{color:var(--violet-d)}
+footer{background:var(--violet-t);border-radius:2rem 2rem 0 0;padding:1.6rem 0}
+@media(max-width:700px){.hero-layout{grid-template-columns:1fr}.hero-art{max-width:12rem;justify-self:start;order:-1}}
+@media(max-width:480px){li{flex-wrap:wrap;padding:.9rem}li svg{display:none}.go{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header><nav aria-label="WON-navigatie"><a href="../?niveau=vwo&amp;jaar=3#groepen">← Terug naar WON</a></nav></header>
+<header><nav class="wrap" aria-label="WON-navigatie"><a class="terug" href="../?niveau=vwo&amp;jaar=3#groepen">← Terug naar WON</a></nav></header>
 <main>
-<p>WON · VWO 3</p>
+<div class="hero"><div class="wrap hero-layout">
+<div>
+<p class="label">WON · VWO 3</p>
 <h1>Kritisch bronnenonderzoek</h1>
-<p>Beoordeel bronnen, verwijs volgens APA en gebruik wat je hebt geleerd om een deelvraag van je PWS te beantwoorden.</p>
-<ol><li><a href="../bronnenonderzoek/1-kritisch-bronnenonderzoek.html">Kritisch bronnenonderzoek</a></li>
-<li><a href="../bronnenonderzoek/2-bronnencheck.html">De bronnencheck</a></li>
-<li><a href="../bronnenonderzoek/3-apa-bronnenlijst.html">De APA-bronnenlijst</a></li>
-<li><a href="../bronnenonderzoek/4-citeren-en-parafraseren.html">Citeren en parafraseren</a></li>
-<li><a href="../bronnenonderzoek/5-pws-opdracht.html">Jouw PWS in de maak</a></li></ol>
+<p class="lead">Beoordeel bronnen, verwijs volgens APA en gebruik wat je hebt geleerd om een deelvraag van je PWS te beantwoorden.</p>
+</div>
+<div class="hero-art" aria-hidden="true">
+<svg viewBox="0 0 240 220"><rect x="30" y="22" width="130" height="168" rx="16" fill="#fff" stroke="#231a45" stroke-width="5"/><rect x="50" y="46" width="64" height="9" rx="4.5" fill="#ffc83d"/><rect x="50" y="68" width="90" height="8" rx="4" fill="#e2dbf4"/><rect x="50" y="86" width="78" height="8" rx="4" fill="#e2dbf4"/><rect x="50" y="104" width="90" height="8" rx="4" fill="#e2dbf4"/><rect x="50" y="122" width="52" height="8" rx="4" fill="#2fbf9b"/><circle cx="150" cy="140" r="42" fill="#e0f1ff" fill-opacity=".85" stroke="#5b3fd0" stroke-width="9"/><path d="m181 172 38 38" stroke="#5b3fd0" stroke-width="13" stroke-linecap="round"/><path d="m134 140 12 12 20-24" stroke="#ff7a59" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</div>
+</div></div>
+ 
+<section class="wrap reeks" aria-labelledby="les-titel">
+<h2 id="les-titel">De lessenreeks</h2>
+<p>Werk de vijf lessen in volgorde door.</p>
+<ol>
+<li class="l1">
+<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="21" cy="21" r="13" fill="#fff" stroke="#231a45" stroke-width="3.5"/><path d="m31 31 12 12" stroke="#231a45" stroke-width="5" stroke-linecap="round"/><path d="M15 21h12M21 15v12" stroke="#ffc83d" stroke-width="4" stroke-linecap="round"/></svg>
+<div class="tekst"><a href="../bronnenonderzoek/1-kritisch-bronnenonderzoek.html">Kritisch bronnenonderzoek</a></div><span class="go" aria-hidden="true">→</span></li>
+<li class="l2">
+<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="5" width="32" height="38" rx="6" fill="#fff" stroke="#231a45" stroke-width="3.5"/><path d="m15 17 4 4 7-8M15 31l4 4 7-8" stroke="#2fbf9b" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 18h5M30 32h5" stroke="#231a45" stroke-width="3.5" stroke-linecap="round"/></svg>
+<div class="tekst"><a href="../bronnenonderzoek/2-bronnencheck.html">De bronnencheck</a></div><span class="go" aria-hidden="true">→</span></li>
+<li class="l3">
+<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 6h20l8 8v28H10z" fill="#fff" stroke="#231a45" stroke-width="3.5" stroke-linejoin="round"/><path d="M30 6v8h8" fill="none" stroke="#231a45" stroke-width="3.5" stroke-linejoin="round"/><path d="M16 22h16M16 29h16M16 36h9" stroke="#4fb3f6" stroke-width="4" stroke-linecap="round"/></svg>
+<div class="tekst"><a href="../bronnenonderzoek/3-apa-bronnenlijst.html">De APA-bronnenlijst</a></div><span class="go" aria-hidden="true">→</span></li>
+<li class="l4">
+<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 12h14v12a12 12 0 0 1-10 12l-2-4c4-1 5-4 5-6H6zm22 0h14v12a12 12 0 0 1-10 12l-2-4c4-1 5-4 5-6H28z" fill="#ff7a59" stroke="#231a45" stroke-width="3" stroke-linejoin="round"/></svg>
+<div class="tekst"><a href="../bronnenonderzoek/4-citeren-en-parafraseren.html">Citeren en parafraseren</a></div><span class="go" aria-hidden="true">→</span></li>
+<li class="l5">
+<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 41 9 31 33 7l8 8L17 39z" fill="#fff" stroke="#231a45" stroke-width="3.5" stroke-linejoin="round"/><path d="m28 12 8 8" stroke="#5b3fd0" stroke-width="4"/><path d="M9 31l8 8" stroke="#231a45" stroke-width="3.5"/></svg>
+<div class="tekst"><a href="../bronnenonderzoek/5-pws-opdracht.html">Jouw PWS in de maak</a></div><span class="go" aria-hidden="true">→</span></li>
+</ol>
+</section>
 </main>
+<footer><div class="wrap"><a href="../?niveau=vwo&amp;jaar=3#groepen">← Terug naar WON</a></div></footer>
 </body>
 </html>
+ 
