@@ -32,7 +32,7 @@ h1,h2,h3{font-family:var(--head);line-height:1.1;text-wrap:balance;font-weight:6
 h2{font-size:clamp(1.8rem,4vw,2.7rem);letter-spacing:-.01em;margin:.2em 0 .3em}
 h3{font-size:1.3rem;margin:.4em 0}
 p{margin:.65em 0}
- 
+
 /* header */
 body>header{background:#ffffffd9;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 nav{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;padding:.7rem 0}
@@ -42,7 +42,7 @@ nav .class-link{background:var(--sun-t);color:var(--ink)}
 nav .class-link:hover{background:var(--sun)}
 .home-link{border:2px solid var(--line);color:var(--ink)}
 .home-link:hover{background:var(--violet-t);border-color:var(--violet)}
- 
+
 /* hero */
 .hero{padding:clamp(1.8rem,5vw,4rem) 0 clamp(2.2rem,5vw,4rem);position:relative;overflow:hidden}
 .hero::before,.hero::after{content:"";position:absolute;border-radius:50%;z-index:0}
@@ -65,7 +65,7 @@ button:disabled{opacity:.6;cursor:default;box-shadow:none}
 .s1{left:-.6rem;top:8%;background:var(--sun);transform:rotate(-6deg)}
 .s2{right:-.4rem;top:42%;background:var(--mint);transform:rotate(5deg)}
 .s3{left:6%;bottom:0;background:var(--coral);transform:rotate(-3deg)}
- 
+
 /* stappen */
 .stappen{padding:1.2rem 0 .5rem}
 .stappen>.wrap>p{max-width:56ch;color:var(--soft)}
@@ -76,7 +76,7 @@ button:disabled{opacity:.6;cursor:default;box-shadow:none}
 .stap h3{margin:.2em 0}
 .stap p{margin:.3em 0 0;font-size:.97rem}
 .st1{background:var(--sun-t)}.st2{background:var(--mint-t)}.st3{background:var(--sky-t)}.st4{background:var(--coral-t)}
- 
+
 /* klaskeuze */
 section.wrap{padding:2.5rem 0 0}
 #groepen{margin-top:clamp(1.5rem,4vw,2.5rem);padding:clamp(1.3rem,3.5vw,2.4rem);border-radius:2rem;background:var(--violet-t);position:relative;overflow:hidden}
@@ -94,11 +94,11 @@ section.wrap{padding:2.5rem 0 0}
 #won-lijst li{margin:.55rem 0;background:var(--bg);border:2px solid var(--line);border-radius:1rem;padding:.6rem .9rem}
 #won-lijst li:hover{border-color:var(--violet)}
 #won-lijst a{font-weight:800}
- 
+
 /* kaarten */
 .card{background:var(--paper);border:2px solid var(--line);border-radius:1.6rem;padding:clamp(1.1rem,3vw,1.7rem);min-width:0;box-shadow:0 .6rem 1.8rem #3922750c}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem;margin-top:1.1rem}
- 
+
 /* schooltuin */
 #schooltuin{padding-top:3rem}
 .tuin-paneel{background:var(--mint-t);border-radius:2rem;padding:clamp(1.2rem,3.5vw,2.4rem)}
@@ -124,7 +124,7 @@ details{margin:.8rem 0;background:var(--sun-t);border-radius:1rem;padding:.6rem 
 summary{cursor:pointer;color:var(--ink);font-weight:800}
 details p{margin:.5em 0 .2em}
 .denk{background:var(--coral-t);border-radius:1rem;padding:.7rem .9rem}
- 
+
 /* vervolg */
 #vervolg .grid{align-items:start}
 .brug{background:var(--sky-t);border-color:#fff}
@@ -140,10 +140,10 @@ details p{margin:.5em 0 .2em}
 .route li:nth-child(3)::before{background:var(--sky)}
 .route li:nth-child(4)::before{background:var(--coral)}
 .route li:nth-child(5)::before{background:#c9b8ff}
- 
+
 footer{padding:2rem 0;margin-top:3rem;background:var(--violet-t);border-radius:2rem 2rem 0 0}
 footer a{font-weight:800}
- 
+
 @media(max-width:860px){.stap-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:730px){.hero-layout{grid-template-columns:1fr}.hero-photo{max-width:33rem;margin:0 .6rem}.hero h1{max-width:14ch}.grid{grid-template-columns:1fr}.tuin-kop .badge{width:4rem;height:4rem}}
 @media(max-width:480px){.stap-grid{grid-template-columns:1fr}.bruggen{gap:.4rem}}
@@ -171,7 +171,7 @@ footer a{font-weight:800}
 <span class="sticker s3" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>Concludeer</span>
 </figure>
 </div></div>
- 
+
 <section class="stappen" aria-labelledby="stappen-titel">
 <div class="wrap">
 <h2 id="stappen-titel">Zo werkt een onderzoek</h2>
@@ -192,7 +192,7 @@ footer a{font-weight:800}
 </ol>
 </div>
 </section>
- 
+
 <section class="wrap" id="groepen" aria-labelledby="groep-titel">
 <h2 id="groep-titel">Kies je klas</h2>
 <div class="reeksen"><a href="/won/havo3/">HAVO 3 · Bronnenonderzoek →</a><a href="/won/vwo3/">VWO 3 · Bronnenonderzoek →</a></div>
@@ -221,7 +221,7 @@ footer a{font-weight:800}
 <ul id="won-lijst" hidden></ul>
 </section>
 </section>
- 
+
 <section class="wrap" id="schooltuin" aria-labelledby="tuin">
 <div class="tuin-paneel">
 <div class="tuin-kop">
@@ -267,7 +267,7 @@ footer a{font-weight:800}
 </div>
 </div>
 </section>
- 
+
 <section class="wrap" id="vervolg" aria-labelledby="zelf">
 <h2 id="zelf">Onderzoek iets in je eigen omgeving</h2>
 <div class="grid">
@@ -301,13 +301,13 @@ const tabel = document.querySelector('#metingen');
 const noteer = document.querySelector('#noteer');
 const status = document.querySelector('#status');
 const gemeten = new Map();
- 
+
 function afmetingen() {
   const kort = schuif.valueAsNumber;
   const lang = 12 - kort;
   return { kort, lang, oppervlakte: kort * lang };
 }
- 
+
 function toonTuin() {
   const { kort, lang, oppervlakte } = afmetingen();
   const x = 120 - lang * 9;
@@ -323,7 +323,7 @@ function toonTuin() {
   noteer.disabled = gemeten.has(kort);
   status.textContent = gemeten.has(kort) ? 'Deze meting staat al in je tabel.' : '';
 }
- 
+
 schuif.addEventListener('input', toonTuin);
 noteer.addEventListener('click', () => {
   const { kort, lang, oppervlakte } = afmetingen();
@@ -339,10 +339,9 @@ noteer.addEventListener('click', () => {
   schuif.focus();
   noteer.disabled = true;
 });
- 
+
 toonTuin();
 </script>
 <script src="/won/groepen.js?v=3" defer></script>
 </body>
 </html>
- 
