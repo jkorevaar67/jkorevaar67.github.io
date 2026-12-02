@@ -4,24 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Van parkeerplaats naar grafiek | Wiznova</title>
-<link rel="stylesheet" href="stijl.css">
-<script src="lessen.js" defer></script>
+<link rel="stylesheet" href="stijl.css?v=3">
+<script src="lessen.js?v=3" defer></script>
 <script src="pdf.js" defer></script>
-<script src="les.js" defer></script>
+<script src="les.js?v=3" defer></script>
 </head>
-<body data-les="2">
+<body style="--accentfoto:#e89824" data-les="2">
 
 <header><nav class="wrap" aria-label="Navigatie"><a href="/">Wiznova home</a><a href="index.html">WON VWO 1 · Alle lessen</a></nav></header>
 <main>
 <div class="hero"><div class="wrap"><div><p class="kader" id="vaardigheid"></p><h1 id="titel"></h1><p class="hero-vraag" id="vraag"></p>
-<a class="button" href="#opdracht">Start de opdracht ↓</a></div><div id="beeld" class="beeld" aria-hidden="true"></div></div></div>
+<a class="button" href="#lesroute">Bekijk je lesroute ↓</a></div><figure class="fotokaart">
+<img src="beelden/les-02.webp" width="510" height="510" alt="Auto’s op een parkeerplaats, van bovenaf gefotografeerd." fetchpriority="high">
+<figcaption><details><summary>Kijkvraag bij de foto</summary><p>Wijs een rij aan. Welke route langs de vakken voorkomt dat je een auto twee keer telt?</p></details></figcaption>
+</figure></div></div>
 <noscript><p class="wrap">Zet JavaScript aan om de opdracht te openen en je antwoorden als PDF te downloaden.</p></noscript>
-<section class="wrap" id="opdracht"><h2>Jouw onderzoek</h2><p id="materiaal" hidden></p><ol id="stappen"></ol></section>
+<section class="wrap" id="lesroute"><div class="card routekaart">
+<h2>Jouw route van 45 minuten</h2><ol class="lesroute"><li><span>0–5 min</span><p>Baken het telgebied af. Spreek een route en een regel voor onbekende merken af.</p></li><li><span>5–15 min</span><p>Turven op de afgesproken plek. Bij gebrek aan toegang gebruik je de oefentelling hieronder.</p></li><li><span>15–27 min</span><p>Voer de telling in Excel in en maak een kolomdiagram. Gebruik de ingebouwde turflijst als Excel niet beschikbaar is.</p></li><li><span>27–36 min</span><p>Controleer de totalen en grafiek. Vergelijk twee merken en schrijf op waar je conclusie voor geldt.</p></li><li><span>36–45 min</span><p>Doe de check, vul je reflectie in en download de PDF. Voeg je Excel-bestand apart toe als je dat gebruikt hebt.</p></li></ol>
+<p><strong>Klaar als:</strong> Een tabel, een leesbare grafiek en een conclusie die twee aantallen noemt.</p>
+<details open><summary>Zo pak je het digitaal aan</summary><p>Oefentelling als je niet buiten kunt tellen: Toyota 8, Volvo 5, Volkswagen 7 en onbekend 2. Vermeld dan dat je oefengegevens gebruikt.</p><p><a href="digitaal-excel.html">Excel oefenen ↗</a></p></details>
+<details><summary>Eerder klaar? Onderzoek verder</summary><p>Bereken welk deel van de getelde auto’s tot het meest voorkomende merk behoort. Leg uit waarom een tweede telling op een ander tijdstip anders kan uitvallen.</p></details>
+</div></section>
+<section class="wrap" id="opdracht"><div class="onderzoek-kaart"><h2>Jouw onderzoek</h2><p id="materiaal" hidden></p><ol id="stappen"></ol></div></section>
 <form id="lesformulier">
-<section class="wrap"><div class="card"><h2>Snelle check</h2><fieldset><legend id="check-vraag"></legend><div id="check-opties"></div></fieldset>
+<section class="wrap"><div class="card checkkaart"><h2>Snelle check</h2><fieldset><legend id="check-vraag"></legend><div id="check-opties"></div></fieldset>
 <div class="actions"><button type="button" class="secondary" id="check-knop">Bekijk feedback</button><span id="check-feedback" role="status"></span></div></div></section>
 <section class="wrap" id="extra" hidden><div class="card"><h2 id="extra-titel"></h2><p id="extra-uitleg"></p><div id="extra-inhoud"></div></div></section>
-<section class="wrap" id="antwoordblad"><div class="card"><h2>Jouw antwoordblad</h2>
+<section class="wrap" id="antwoordblad"><div class="card antwoordkaart"><h2>Jouw antwoordblad</h2>
 <p>Typ je antwoorden hieronder. Download je ingevulde antwoordblad als PDF en upload dat bestand zelf naar je portfolio. Voeg foto’s, filmpjes of je ontwerp daar apart toe.</p>
 <div class="notities" id="gegevens"></div><div id="antwoorden"></div>
 <div class="actions"><button type="submit">Download mijn antwoorden als PDF</button><small id="concept-status"></small></div>

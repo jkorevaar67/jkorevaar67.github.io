@@ -9,9 +9,8 @@ try { concept = JSON.parse(localStorage.getItem(opslag)) ?? {}; } catch {}
 
 document.documentElement.style.setProperty('--les', les.kleur);
 $('titel').textContent = les.titel;
-$('vaardigheid').textContent = 'Les ' + nummer + ' · ' + les.vaardigheid;
+$('vaardigheid').textContent = les.kop ? les.vaardigheid : 'Les ' + nummer + ' · ' + les.vaardigheid;
 $('vraag').textContent = les.vraag;
-$('beeld').textContent = les.beeld;
 if (les.materiaal) {
   $('materiaal').hidden = false;
   $('materiaal').textContent = 'Nodig: ' + les.materiaal;
@@ -211,13 +210,14 @@ $('lesformulier').addEventListener('submit', event => {
     const gegevens = [['Naam / namen', naam.value], ['Klas', klas.value],
       ...velden.map(([vraag, invoer]) => [vraag, invoer.value]), ...meetgegevens(),
       ['Snelle check · ' + checkvraag, gekozen ? check[Number(gekozen.value)] : '']];
-    const pdf = maakAntwoordPdf('Les ' + nummer + ' · ' + les.titel, gegevens);
+    const pdf = maakAntwoordPdf((les.kop ?? ('Les ' + nummer)) + ' · ' + les.titel, gegevens);
     const url = URL.createObjectURL(pdf);
     const link = document.createElement('a');
     link.href = url;
     const slug = naam.value.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
       .replace(/[^a-z0-9]+/gi, '-').replace(/^-+|-+$/g, '').slice(0, 65);
-    link.download = 'WON-VWO1-Les-' + String(nummer).padStart(2,'0') + (slug ? '-' + slug : '') + '.pdf';
+    const label = les.kop ? les.kop.replace('Digitale hulp · ', 'Digitaal-') : 'Les-' + String(nummer).padStart(2,'0');
+    link.download = 'WON-VWO1-' + label + (slug ? '-' + slug : '') + '.pdf';
     document.body.append(link);
     link.click();
     link.remove();

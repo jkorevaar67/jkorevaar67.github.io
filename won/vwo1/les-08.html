@@ -4,24 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mozart krijgt een studio | Wiznova</title>
-<link rel="stylesheet" href="stijl.css">
-<script src="lessen.js" defer></script>
+<link rel="stylesheet" href="stijl.css?v=3">
+<script src="lessen.js?v=3" defer></script>
 <script src="pdf.js" defer></script>
-<script src="les.js" defer></script>
+<script src="les.js?v=3" defer></script>
 </head>
-<body data-les="8">
+<body style="--accentfoto:#c85366" data-les="8">
 
 <header><nav class="wrap" aria-label="Navigatie"><a href="/">Wiznova home</a><a href="index.html">WON VWO 1 · Alle lessen</a></nav></header>
 <main>
 <div class="hero"><div class="wrap"><div><p class="kader" id="vaardigheid"></p><h1 id="titel"></h1><p class="hero-vraag" id="vraag"></p>
-<a class="button" href="#opdracht">Start de opdracht ↓</a></div><div id="beeld" class="beeld" aria-hidden="true"></div></div></div>
+<a class="button" href="#lesroute">Bekijk je lesroute ↓</a></div><figure class="fotokaart">
+<img src="beelden/les-08.webp" width="510" height="510" alt="Een viool en bladmuziek naast een midi-keyboard en mengpaneel." fetchpriority="high">
+<figcaption><details><summary>Kijkvraag bij de foto</summary><p>Kies iets ouds en iets nieuws in de foto. Hoe zouden de twee samen kunnen klinken?</p></details></figcaption>
+</figure></div></div>
 <noscript><p class="wrap">Zet JavaScript aan om de opdracht te openen en je antwoorden als PDF te downloaden.</p></noscript>
-<section class="wrap" id="opdracht"><h2>Jouw onderzoek</h2><p id="materiaal" hidden></p><ol id="stappen"></ol></section>
+<section class="wrap" id="lesroute"><div class="card routekaart">
+<h2>Jouw route van 45 minuten</h2><ol class="lesroute"><li><span>0–5 min</span><p>Beluister een kort fragment van Mozart. Noteer twee hoorbare kenmerken.</p></li><li><span>5–14 min</span><p>Zoek uit hoe één modern instrument of digitaal hulpmiddel werkt. Noteer de bron.</p></li><li><span>14–30 min</span><p>Maak een infographic met drie blokken: wat hoor ik, welk hulpmiddel kies ik, welk verschil verwacht ik? Gebruik de Canva-stappen indien nodig.</p></li><li><span>30–37 min</span><p>Laat een klasgenoot bronfeit en ontwerpidee aanwijzen. Pas één onduidelijk blok aan.</p></li><li><span>37–45 min</span><p>Exporteer je infographic, vul de reflectie in en download je afzonderlijke antwoordblad.</p></li></ol>
+<p><strong>Klaar als:</strong> Een infographic met een bron, een hoorbaar kenmerk en een onderbouwde ontwerpkeuze.</p>
+<details open><summary>Zo pak je het digitaal aan</summary><p>Gebruik Canva, Word of papier. In Canva kies je een leeg A4 of infographic, voegt drie tekstblokken en een beeld toe en downloadt een PDF. Voor beeld of muziek gebruik je eigen of door je docent toegestane bronnen.</p><p><a href="digitaal-canva.html">Canva oefenen ↗</a> · <a href="digitaal-word.html">Word oefenen ↗</a></p></details>
+<details><summary>Eerder klaar? Onderzoek verder</summary><p>Bedenk een tweede modern arrangement van hetzelfde fragment. Leg uit welke van beide het originele karakter beter bewaart.</p></details>
+</div></section>
+<section class="wrap" id="opdracht"><div class="onderzoek-kaart"><h2>Jouw onderzoek</h2><p id="materiaal" hidden></p><ol id="stappen"></ol></div></section>
 <form id="lesformulier">
-<section class="wrap"><div class="card"><h2>Snelle check</h2><fieldset><legend id="check-vraag"></legend><div id="check-opties"></div></fieldset>
+<section class="wrap"><div class="card checkkaart"><h2>Snelle check</h2><fieldset><legend id="check-vraag"></legend><div id="check-opties"></div></fieldset>
 <div class="actions"><button type="button" class="secondary" id="check-knop">Bekijk feedback</button><span id="check-feedback" role="status"></span></div></div></section>
 <section class="wrap" id="extra" hidden><div class="card"><h2 id="extra-titel"></h2><p id="extra-uitleg"></p><div id="extra-inhoud"></div></div></section>
-<section class="wrap" id="antwoordblad"><div class="card"><h2>Jouw antwoordblad</h2>
+<section class="wrap" id="antwoordblad"><div class="card antwoordkaart"><h2>Jouw antwoordblad</h2>
 <p>Typ je antwoorden hieronder. Download je ingevulde antwoordblad als PDF en upload dat bestand zelf naar je portfolio. Voeg foto’s, filmpjes of je ontwerp daar apart toe.</p>
 <div class="notities" id="gegevens"></div><div id="antwoorden"></div>
 <div class="actions"><button type="submit">Download mijn antwoorden als PDF</button><small id="concept-status"></small></div>

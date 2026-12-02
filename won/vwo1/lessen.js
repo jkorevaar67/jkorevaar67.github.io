@@ -12,10 +12,10 @@ velden:['Welke actie heb je gefilmd?','Beschrijf minstens drie momenten. Noteer 
 {
 titel:'Van parkeerplaats naar grafiek', vaardigheid:'Registreren, vergelijken en analyseren', beeld:'▂▅▇', kleur:'#ffe3aa',
 vraag:'Welk automerk komt het vaakst voor op één meetmoment?',
-materiaal:'Turflijst of dit scherm. Excel kan voor de extra opdracht.',
+materiaal:'Turflijst en Excel of de digitale turflijst op deze pagina.',
 stappen:['Spreek met je docent af welk deel van de parkeerplaats je vanaf een veilige plek kunt tellen. Teken de grens en noteer het tijdstip.',
 'Tel tien minuten alleen geparkeerde auto’s in dat gebied. Loop denkbeeldig dezelfde richting op en tel elke auto één keer. Noteer onbekende merken als Onbekend. Gebruik alleen aantallen per merk.',
-'Voer je aantallen hieronder in en vergelijk de balken. Maak als extra opdracht dezelfde grafiek in Excel en controleer of beide grafieken dezelfde aantallen tonen.'],
+'Voer je aantallen ook hieronder in zodat ze op je Wiznova-antwoordblad staan. Vergelijk de grafiek op deze pagina met je Excel-grafiek als je Excel gebruikt.'],
 check:['Wat mag je concluderen als één merk op school het vaakst voorkomt?','Dat merk is landelijk het populairst.','Dat merk stond op dit meetmoment het vaakst in ons getelde gebied.','Dat merk is het betrouwbaarst.',1,'Je conclusie gaat over de plek en het tijdstip waarop je hebt geteld.'],
 velden:['Waar, wanneer en volgens welke telafspraak heb je geteld?','Welk merk kwam het vaakst voor? Gebruik twee aantallen in je antwoord.','Welke extra eigenschap zou je kunnen registreren? Leg uit hoe.','Bedenk wie iets aan zo’n telling kan hebben en welke extra gegevens die persoon nodig heeft.'], extra:'grafiek'
 },

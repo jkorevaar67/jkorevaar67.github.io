@@ -4,24 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zou jij hierheen reizen? | Wiznova</title>
-<link rel="stylesheet" href="stijl.css">
-<script src="lessen.js" defer></script>
+<link rel="stylesheet" href="stijl.css?v=3">
+<script src="lessen.js?v=3" defer></script>
 <script src="pdf.js" defer></script>
-<script src="les.js" defer></script>
+<script src="les.js?v=3" defer></script>
 </head>
-<body data-les="10">
+<body style="--accentfoto:#bc741c" data-les="10">
 
 <header><nav class="wrap" aria-label="Navigatie"><a href="/">Wiznova home</a><a href="index.html">WON VWO 1 · Alle lessen</a></nav></header>
 <main>
 <div class="hero"><div class="wrap"><div><p class="kader" id="vaardigheid"></p><h1 id="titel"></h1><p class="hero-vraag" id="vraag"></p>
-<a class="button" href="#opdracht">Start de opdracht ↓</a></div><div id="beeld" class="beeld" aria-hidden="true"></div></div></div>
+<a class="button" href="#lesroute">Bekijk je lesroute ↓</a></div><figure class="fotokaart">
+<img src="beelden/les-10.webp" width="510" height="510" alt="Twee leerlingen bekijken een reisfolder met een landschapsfoto." fetchpriority="high">
+<figcaption><details><summary>Kijkvraag bij de foto</summary><p>Waar zou jij in één oogopslag de beste reistijd zoeken op je eigen flyer?</p></details></figcaption>
+</figure></div></div>
 <noscript><p class="wrap">Zet JavaScript aan om de opdracht te openen en je antwoorden als PDF te downloaden.</p></noscript>
-<section class="wrap" id="opdracht"><h2>Jouw onderzoek</h2><p id="materiaal" hidden></p><ol id="stappen"></ol></section>
+<section class="wrap" id="lesroute"><div class="card routekaart">
+<h2>Jouw route van 45 minuten</h2><ol class="lesroute"><li><span>0–5 min</span><p>Pak je ontwerp uit les 9 erbij en kies eerst de belangrijkste tip voor je doelgroep.</p></li><li><span>5–22 min</span><p>Maak de flyer op één A4 af. Gebruik drie concrete adviezen en maak duidelijk dat het land verzonnen is.</p></li><li><span>22–30 min</span><p>Laat iemand drie dingen in maximaal één minuut terugvinden. Noteer één succes en één knelpunt.</p></li><li><span>30–38 min</span><p>Pas je flyer aan en controleer de leesbaarheid. Exporteer of scan hem en open het resultaat.</p></li><li><span>38–45 min</span><p>Vul de reflectie in, download je antwoordblad en lever beide bestanden in volgens de instructie van je docent.</p></li></ol>
+<p><strong>Klaar als:</strong> Een flyer op één A4, bewijs van de lezerstest en een apart ingevuld antwoordblad.</p>
+<details open><summary>Zo pak je het digitaal aan</summary><p>Exporteer je flyer als PDF in Canva of Word. Als de docent per e-mail wil ontvangen, voeg je de flyer en het Wiznova-antwoordblad als twee afzonderlijke bijlagen toe.</p><p><a href="digitaal-canva.html">Canva oefenen ↗</a> · <a href="digitaal-word.html">Word oefenen ↗</a> · <a href="digitaal-mail.html">E-mail oefenen ↗</a></p></details>
+<details><summary>Eerder klaar? Onderzoek verder</summary><p>Laat een tweede klasgenoot je flyer testen zonder de feedback van de eerste te kennen. Vergelijk waar ze naar zochten en verbeter één detail.</p></details>
+</div></section>
+<section class="wrap" id="opdracht"><div class="onderzoek-kaart"><h2>Jouw onderzoek</h2><p id="materiaal" hidden></p><ol id="stappen"></ol><figure class="opdrachtfoto"><img src="beelden/extra-10.webp" width="510" height="510" alt="Een berglandschap met een meer en huizen aan de oever." loading="lazy"><figcaption>Welke drie praktische tips zou een reiziger nodig hebben voor een bezoek aan deze plek?</figcaption></figure></div></section>
 <form id="lesformulier">
-<section class="wrap"><div class="card"><h2>Snelle check</h2><fieldset><legend id="check-vraag"></legend><div id="check-opties"></div></fieldset>
+<section class="wrap"><div class="card checkkaart"><h2>Snelle check</h2><fieldset><legend id="check-vraag"></legend><div id="check-opties"></div></fieldset>
 <div class="actions"><button type="button" class="secondary" id="check-knop">Bekijk feedback</button><span id="check-feedback" role="status"></span></div></div></section>
 <section class="wrap" id="extra" hidden><div class="card"><h2 id="extra-titel"></h2><p id="extra-uitleg"></p><div id="extra-inhoud"></div></div></section>
-<section class="wrap" id="antwoordblad"><div class="card"><h2>Jouw antwoordblad</h2>
+<section class="wrap" id="antwoordblad"><div class="card antwoordkaart"><h2>Jouw antwoordblad</h2>
 <p>Typ je antwoorden hieronder. Download je ingevulde antwoordblad als PDF en upload dat bestand zelf naar je portfolio. Voeg foto’s, filmpjes of je ontwerp daar apart toe.</p>
 <div class="notities" id="gegevens"></div><div id="antwoorden"></div>
 <div class="actions"><button type="submit">Download mijn antwoorden als PDF</button><small id="concept-status"></small></div>

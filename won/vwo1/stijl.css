@@ -39,3 +39,48 @@ fieldset label{font-weight:500;display:flex;align-items:baseline;margin:.35rem 0
 .timer{font-size:2rem;font-weight:800;font-variant-numeric:tabular-nums}
 footer{padding:1.8rem 0;margin-top:2rem;background:#eee8ff}
 @media(max-width:550px){.hero .wrap{grid-template-columns:1fr}.beeld{width:min(9rem,100%);font-size:2rem;justify-self:start;margin:.5rem 0}.card{padding:.85rem}}
+
+:root{--ink:#1b2a4a;--accent:#4331a4;--lijn:#d9e3f2;background:#f4f9ff}
+body{background:radial-gradient(circle at 90% 4%,#e0eaff,transparent 24rem),#f4f9ff;font-family:Nunito,ui-rounded,"Segoe UI",system-ui,sans-serif}
+header{background:#ffffffcf;border-bottom:1px solid #d9e3f2}
+nav a:hover{text-decoration-thickness:3px}
+.hero{background:radial-gradient(circle at 80% 10%,#ffffffb5,transparent 65%),var(--les);border:0}
+.hero .wrap{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(1.2rem,4vw,3rem)}
+.hero .kader{display:inline-block;background:#fff;border:2px solid var(--accentfoto,var(--accent));padding:.22rem .8rem;border-radius:999px}
+.hero h1{font-weight:900;letter-spacing:-.06em}
+.fotokaart{margin:0;padding:.65rem;background:white;border:2px dashed var(--accentfoto,#7b68c7);border-radius:1.55rem;box-shadow:0 6px 0 #fff9,0 16px 25px #26386d1c;min-width:0}
+.fotokaart img{display:block;width:100%;height:auto;aspect-ratio:1.35;object-fit:cover;border-radius:.98rem}
+.fotokaart figcaption{font-size:.92em;padding:.35rem .45rem .15rem}
+.fotokaart summary{cursor:pointer;font-weight:800;color:#4331a4}
+.fotokaart figcaption p{margin:.4rem 0}
+.overzichtfoto{transform:rotate(2deg)}
+.onderzoek-kaart,.card{background:white;border:2px solid var(--accentfoto,#8974d4);border-radius:1.35rem;box-shadow:0 6px 0 var(--les),0 12px 26px #26386d0d;padding:clamp(1rem,3vw,1.65rem)}
+.onderzoek-kaart ol{margin-bottom:0;padding-left:1.55rem}
+.onderzoek-kaart li{padding-left:.3rem;margin:.5rem 0}
+.onderzoek-kaart li::marker{font-weight:900;color:#4331a4}
+.checkkaart{border-color:#e4aa37;box-shadow:0 6px 0 #fff1bd}
+.antwoordkaart{border-color:#49a789;box-shadow:0 6px 0 #d9f6ec}
+button,.button{border-radius:999px;box-shadow:0 3px 0 #28205b;border:2px solid transparent}
+.secondary{box-shadow:0 3px 0 #c9b8ef;border-color:#c9b8ef}
+button:hover:not(:disabled),.button:hover{filter:brightness(.93)}
+.opdrachtfoto{margin:1rem 0 0;display:grid;grid-template-columns:minmax(0,12rem) minmax(0,1fr);align-items:center;gap:1rem;background:var(--les);border-radius:.9rem;padding:.65rem}
+.opdrachtfoto img{width:100%;height:auto;aspect-ratio:1.65;object-fit:cover;border-radius:.6rem;display:block}
+.opdrachtfoto figcaption{font-weight:700}
+.cards{gap:1.1rem}
+.leslink{overflow:hidden;padding:0;border:2px solid #d9e3f2;border-radius:1.2rem;box-shadow:0 5px 0 var(--les);transition:transform .18s,border-color .18s}
+.leslink img{display:block;width:100%;height:auto;aspect-ratio:1.8;object-fit:cover}
+.leslink-tekst{padding:.75rem 1rem}
+.leslink:hover{border-color:#8b73cd;transform:translateY(-2px)}
+@media(max-width:680px){.hero .wrap{grid-template-columns:1fr}.fotokaart img{aspect-ratio:1.65}.overzichtfoto{transform:none}}
+@media(max-width:430px){.opdrachtfoto{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.leslink{transition:none}}
+
+.routekaart{border-color:#7560d1;box-shadow:0 6px 0 #e7deff}
+.lesroute{list-style:none;padding:0;display:grid;gap:.45rem}
+.lesroute li{display:grid;grid-template-columns:6.4rem minmax(0,1fr);align-items:start;gap:.6rem;padding:.45rem .65rem;background:#f4f0ff;border-radius:.65rem}
+.lesroute li span{font-weight:850;color:#4331a4}
+.lesroute li p{margin:0}
+.routekaart details{background:#edf5ff;border:1px solid #d5e5fb;border-radius:.65rem;padding:.55rem .85rem}
+.routekaart summary{cursor:pointer;font-weight:800}
+.hero .secondary{margin:.5rem 0 0}
+@media(max-width:440px){.lesroute li{grid-template-columns:1fr;gap:0}}
