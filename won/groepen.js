@@ -6,6 +6,8 @@ const lesvak = document.querySelector('#won-lessen');
 const titel = document.querySelector('#won-les-titel');
 const melding = document.querySelector('#won-melding');
 const lijst = document.querySelector('#won-lijst');
+const reeks = document.querySelector('#won-reeks');
+const reeksLink = document.querySelector('#won-reeks-link');
 const params = new URLSearchParams(location.search);
 niveauKeuze.value = params.get('niveau') ?? '';
 jaarKeuze.value = niveauKeuze.value ? params.get('jaar') ?? '' : '';
@@ -31,9 +33,13 @@ async function toonGroep() {
   lesvak.hidden = !jaar;
   lijst.replaceChildren();
   lijst.hidden = true;
+  reeks.hidden = true;
   if (!jaar) return;
 
   const groep = niveau + jaar;
+  const heeftReeks = groep === 'havo3' || groep === 'vwo3';
+  reeks.hidden = !heeftReeks;
+  if (heeftReeks) reeksLink.href = '/won/' + groep + '/';
   titel.textContent = niveau.toUpperCase() + ' · Leerjaar ' + jaar;
   melding.textContent = 'Lessen laden…';
   let lessen;
@@ -55,7 +61,7 @@ async function toonGroep() {
     lijst.append(item);
   }
   lijst.hidden = !lijst.childElementCount;
-  melding.textContent = lijst.hidden ? 'Voor deze groep zijn nog geen lessen gepubliceerd.' : '';
+  melding.textContent = lijst.hidden && !heeftReeks ? 'Voor deze groep zijn nog geen lessen gepubliceerd.' : '';
 }
 
 function bewaarKeuze() {

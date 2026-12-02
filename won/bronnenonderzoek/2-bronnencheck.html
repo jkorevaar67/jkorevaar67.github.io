@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les 2 · De bronnencheck | Wiznova</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1c1a3c;--muted:#55527a;--bg:#f7f5ff;--violet:#6f4bff;--link:#5535e0;--pink:#ff5ca8;--sky:#4cc3ff;--lemon:#ffe14d;--mint:#4fe0ae;--coral:#ff7a5a;--lav:#e6e0ff;--line:2.5px solid var(--ink);--fd:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;--fb:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:5.5rem}
+body{margin:0;color:var(--ink);font:1.05rem/1.6 var(--fb);background:var(--bg) radial-gradient(#d6cfff 1.3px,transparent 1.6px) 0 0/26px 26px}
+a{color:var(--link);font-weight:700;text-underline-offset:.2em}
+a:focus-visible,button:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+h1,h2,h3{font-family:var(--fd);margin-top:0}p{margin-top:0}
+h2{font-size:clamp(1.8rem,4.5vw,2.8rem);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:.3rem 0 .7rem}h3{font-size:1.2rem;line-height:1.25}
+.wrap{max-width:1080px;margin:auto}
+header{padding:clamp(1.5rem,5vw,3.5rem) 1.25rem 1.5rem}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.2rem}
+.chip{border:2px solid var(--ink);border-radius:99px;padding:.15rem .85rem;font-weight:700;font-size:.88rem;background:#fff}
+.c1{background:var(--sky)}.c2{background:var(--lemon)}.c3{background:var(--pink)}
+h1{font-size:clamp(2.5rem,7.4vw,5.4rem);line-height:1.05;letter-spacing:-.045em;font-weight:800;margin:0 0 1.5rem}
+.hl{display:inline-block;padding:.02em .22em .08em;border-radius:.2em;border:3px solid var(--ink)}
+.hl1{background:var(--lemon);transform:rotate(-1.5deg)}.hl2{background:var(--mint);transform:rotate(1deg);margin-top:.12em}
+.hero p{max-width:42ch;font-size:1.15rem}
+.cta,button{display:inline-block;background:var(--violet);color:#fff;border:var(--line);border-radius:16px;padding:.75rem 1.3rem;font:800 1.02rem var(--fd);cursor:pointer;text-decoration:none;box-shadow:5px 5px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.cta:hover,button:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}.cta:active,button:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.stage{position:relative;justify-self:center;width:min(100%,320px)}
+.stage:before{content:"";position:absolute;width:210px;height:210px;border-radius:50%;background:var(--pink);border:var(--line);right:-34px;top:-28px}
+.stage:after{content:"";position:absolute;width:120px;height:120px;border-radius:32px;background:var(--sky);border:var(--line);left:-36px;bottom:90px;transform:rotate(14deg)}
+.phone{position:relative;z-index:1;background:#fff;border:var(--line);border-radius:40px;padding:1rem .9rem;box-shadow:9px 9px 0 var(--ink)}
+.phone:before{content:"";display:block;width:72px;height:8px;border-radius:99px;background:var(--ink);margin:0 auto .8rem}
+.top{display:flex;gap:.6rem;align-items:center;font-size:.85rem;line-height:1.2;margin-bottom:.7rem}.top small{display:block;color:var(--muted)}
+.ava{width:38px;height:38px;border-radius:50%;border:2px solid var(--ink);background:linear-gradient(135deg,var(--lemon),var(--pink))}
+.pc{background:var(--lav);border:2px solid var(--ink);border-radius:22px;padding:1.1rem}
+.pc strong{display:block;font:800 1.9rem/1.05 var(--fd);letter-spacing:-.03em;margin-bottom:.5rem}.pc span{font-size:.85rem;color:var(--muted)}
+.react{display:flex;gap:1rem;font-weight:700;font-size:.9rem;margin:.7rem .2rem}
+.cm{background:#fff;border:2px solid var(--ink);border-radius:16px 16px 16px 4px;padding:.5rem .8rem;font-size:.85rem;margin-bottom:.8rem}
+.fb{display:flex;gap:.5rem}.fb span{flex:1;text-align:center;border:2px solid var(--ink);border-radius:12px;padding:.35rem;font-weight:800;font-size:.85rem;background:#fff}.fb span:first-child{background:var(--violet);color:#fff}
+.stamp{position:absolute;z-index:2;right:-18px;top:5.6rem;background:var(--lemon);border:var(--line);border-radius:12px;padding:.25rem .8rem;font:800 1.05rem var(--fd);transform:rotate(8deg);animation:stamp .5s .5s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes stamp{from{transform:rotate(-12deg) scale(2.2);opacity:0}to{transform:rotate(8deg) scale(1);opacity:1}}
+.cap{margin:1.6rem 0 0;font-size:.95rem;text-align:center}
+nav{position:sticky;top:.6rem;z-index:5;padding:0 1rem}
+nav .wrap{display:flex;align-items:center;gap:.3rem;overflow:auto;border:var(--line);border-radius:99px;padding:.35rem .45rem;background:linear-gradient(90deg,var(--mint) var(--prog,0%),#fff var(--prog,0%));box-shadow:4px 4px 0 var(--ink)}
+nav a{white-space:nowrap;padding:.3rem .8rem;border-radius:99px;color:var(--ink);text-decoration:none}nav a:hover{background:var(--lemon)}
+#voortgang{margin-left:auto;white-space:nowrap;font-size:.88rem;font-weight:800;padding:0 .6rem}
+main{padding:1rem 1rem 3rem}
+section{margin:1.6rem 0 2.2rem;background:var(--tint,#fff);border:var(--line);border-radius:30px;padding:clamp(1.2rem,4vw,2.4rem);box-shadow:8px 8px 0 var(--pop,var(--ink))}
+#start{--tint:#fff7c2;--pop:var(--lemon)}#citeren{--tint:#d9f2ff;--pop:var(--sky)}#parafraseren{--tint:#ffdcec;--pop:var(--pink)}#portfolio{--tint:#d2f7e8;--pop:var(--mint)}#verwijzen{--tint:var(--lav);--pop:var(--violet)}
+.pill{display:inline-block;font-size:.85rem;font-weight:800;background:var(--pop);border:2px solid var(--ink);border-radius:99px;padding:.15rem .8rem;transform:rotate(-2deg)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.card,.question{background:#fff;border:2px solid var(--ink);border-radius:22px;padding:1.1rem 1.2rem}.card p:last-child{margin-bottom:0}
+.source{position:relative;background:#fff;border:2px solid var(--ink);border-radius:20px;padding:1rem 1.2rem 1rem 1.7rem;margin:1rem 0;overflow:hidden}
+.source:before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:var(--pop);border-right:2px solid var(--ink)}
+blockquote{margin:.4rem 0 .6rem;font:700 1.3rem/1.35 var(--fd)}
+.question{margin:1rem 0}
+.choices{display:grid;gap:.6rem;counter-reset:o}
+.choices button{display:flex;gap:.7rem;align-items:flex-start;width:100%;text-align:left;background:#fff;color:var(--ink);font:600 1rem/1.4 var(--fb);border-radius:16px;padding:.7rem .9rem;box-shadow:3px 3px 0 var(--ink)}
+.choices button:before{counter-increment:o;content:counter(o,upper-alpha);flex:none;width:1.9rem;height:1.9rem;border-radius:50%;border:2px solid var(--ink);background:var(--lav);display:grid;place-items:center;font:800 .9rem var(--fd)}
+.choices button[data-result=goed]{background:var(--mint)}.choices button[data-result=goed]:before{content:"✓";background:#fff}
+.choices button[data-result=fout]{background:#ffd3c7;animation:wig .35s}.choices button[data-result=fout]:before{content:"✕";background:#fff}
+@keyframes wig{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.feedback{margin:.7rem 0 0;font-weight:600;border-radius:16px 16px 16px 4px;padding:.6rem .9rem}.feedback:empty{padding:0;margin:0}
+.feedback[data-state=goed]{background:#d2f7e8;border:2px solid var(--ink)}.feedback[data-state=probeer]{background:#ffe8e1;border:2px solid var(--ink)}
+details{margin:.8rem 0;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:.65rem 1rem}
+summary{cursor:pointer;font-weight:800;list-style:none;display:flex;justify-content:space-between;gap:1rem}summary::-webkit-details-marker{display:none}
+summary:after{content:"+";flex:none;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--pop,var(--lemon));border:2px solid var(--ink);display:grid;place-items:center;line-height:1}
+details[open] summary:after{content:"–"}details p{margin:.6rem 0 .1rem}
+label{display:block;font-weight:800;margin:.7rem 0 .3rem}
+textarea{display:block;width:100%;resize:vertical;min-height:5rem;border:2px solid var(--ink);border-radius:16px;padding:.7rem .8rem;font:inherit;color:var(--ink);background:#fff}
+.small{font-size:.9rem;color:var(--muted)}.refs li{margin:.5rem 0}
+#klaar{display:flex;gap:.7rem;align-items:center;justify-content:center;background:var(--lemon);border:var(--line);border-radius:24px;padding:1rem;font:800 1.3rem var(--fd);box-shadow:6px 6px 0 var(--ink);animation:stamp .5s both}#klaar[hidden]{display:none}
+footer{padding:0 1rem 2.5rem}
+@media(max-width:760px){.hero,.grid{grid-template-columns:1fr}.stage{margin-top:1rem;width:min(86%,300px)}#voortgang{padding-right:1rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+#start{--tint:#fff7c2;--pop:var(--lemon)}#zoeken{--tint:#d9f2ff;--pop:var(--sky)}#check{--tint:#ffdcec;--pop:var(--pink)}#vergelijken{--tint:#d2f7e8;--pop:var(--mint)}#afronden{--tint:var(--lav);--pop:var(--violet)}
+fieldset{border:2px solid var(--ink);border-radius:22px;background:var(--tint,#fff);margin:1rem 0;padding:1.1rem 1.2rem;min-width:0}
+legend{font:800 1.15rem/1.25 var(--fd);padding:0 .4rem;background:#fff;border:2px solid var(--ink);border-radius:99px}
+fieldset label{display:flex;gap:.6rem;align-items:flex-start;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:.6rem .9rem;margin:.55rem 0;font-weight:600;cursor:pointer}
+fieldset label:hover{background:var(--lemon)}fieldset label:has(input:checked){background:var(--lav)}
+input{accent-color:var(--violet);width:1.2rem;height:1.2rem;flex:none;margin-top:.2rem}
+.callout{background:#fff;border:2px solid var(--ink);border-left:10px solid var(--pop);border-radius:18px;padding:.8rem 1.1rem;margin:1rem 0}.callout p{margin:.3rem 0}
+.weetje{background:var(--lemon);border:var(--line);border-radius:18px;padding:.8rem 1.1rem;margin:1.2rem 0;transform:rotate(-.6deg);box-shadow:5px 5px 0 var(--ink)}.weetje p{margin:.2rem 0}
+ol.grid{list-style:none;padding:0;counter-reset:v;gap:1rem}
+.grid li{counter-increment:v;background:#fff;border:2px solid var(--ink);border-radius:20px;padding:1rem 1.1rem;box-shadow:4px 4px 0 var(--ink)}
+.grid li:nth-child(3n+1) strong:before{background:var(--lemon)}.grid li:nth-child(3n+2) strong:before{background:var(--mint)}.grid li:nth-child(3n) strong:before{background:var(--sky)}
+.grid strong{display:block;margin-bottom:.3rem}
+.grid strong:before{content:counter(v);display:inline-grid;place-items:center;width:1.9rem;height:1.9rem;margin-right:.5rem;border-radius:50%;border:2px solid var(--ink);font:800 .95rem var(--fd)}
+.feedback.ok{background:#d2f7e8;border:2px solid var(--ink)}.feedback.nope{background:#ffe8e1;border:2px solid var(--ink)}
+code{background:#fff;border:2px solid var(--ink);border-radius:8px;padding:.05rem .4rem;font-size:.9em;overflow-wrap:anywhere}
+textarea{min-height:15rem}
+.visual{position:relative;width:min(100%,300px);height:250px;justify-self:center}
+.visual .chip{position:absolute;font-size:1rem;font-weight:800;padding:.5rem .9rem;border-radius:14px;box-shadow:4px 4px 0 var(--ink);z-index:2}
+.visual .c1{background:var(--mint);top:12px;left:0;transform:rotate(-8deg)}.visual .c2{background:var(--pink);top:100px;left:-6px;transform:rotate(5deg)}.visual .c3{background:var(--lemon);top:auto;bottom:8px;left:40px;transform:rotate(-4deg)}
+.lens{position:absolute;width:140px;height:140px;top:30px;right:20px;border:14px solid var(--ink);border-radius:50%;background:var(--sky)}
+.lens:after{content:"";position:absolute;width:24px;height:80px;background:var(--ink);border-radius:12px;transform:rotate(-43deg);right:-34px;bottom:-62px}
+footer{padding:1rem 1rem 2rem}
+@media(max-width:760px){.visual{display:none}}
+</style>
+</head>
+<body>
+<header id="top"><div class="wrap hero"><div><div class="chips"><span class="chip c1">Opdracht 3</span><span class="chip c2">HAVO 3 / VWO 3</span></div><h1><span class="hl hl1">De</span> <span class="hl hl2">bronnencheck</span></h1><p>Drie websites zeggen hetzelfde. Maar wat als ze alle drie dezelfde tekst hebben overgenomen? Word jij de detective die uitzoekt welke bronnen je echt kunt gebruiken voor je werkstuk?</p></div><div class="visual" aria-hidden="true"><div class="chip c1">✔ Betrouwbaar?</div><div class="chip c2">? Wie zit erachter</div><div class="chip c3">€ Sponsor</div><div class="lens"></div></div></div></header>
+<nav aria-label="Lesstappen"><div class="wrap nav">
+<a href="#start">Start</a><a href="#zoeken">Zoeken</a><a href="#check">Beoordelen</a><a href="#vergelijken">Vergelijken</a><a href="#afronden">Afronden</a>
+</div></nav>
+<main class="wrap">
+<section id="start">
+<h2>Welke pagina open je eerst?</h2>
+<p>Stel dat je werkstuk gaat over energiedrank. Je zoekt informatie over de hoeveelheid cafeïne. Welke van deze drie <strong>verzonnen zoekresultaten</strong> biedt de beste eerste stap?</p>
+<fieldset><legend>Kies één resultaat</legend>
+<label><input type="radio" name="startvraag" value="a"> A. Een webwinkel zegt dat zijn energiedrank je helpt om beter te focussen.</label>
+<label><input type="radio" name="startvraag" value="b"> B. Een gezondheidsorganisatie toont hoeveel cafeïne verschillende dranken bevatten, met een datum en verwijzingen naar gegevens.</label>
+<label><input type="radio" name="startvraag" value="c"> C. Een post zonder auteursnaam zegt dat alle merken exact evenveel cafeïne bevatten.</label>
+<button type="button" id="quiz">Controleer mijn keuze</button><p class="feedback" id="quiz-feedback" role="status"></p>
+</fieldset>
+<div class="weetje"><p><strong>💡 Wist je dat?</strong></p><p>De Europese voedselautoriteit EFSA noemt 400 mg cafeïne per dag veilig voor volwassenen. Voor jongeren geldt een lagere grens, afhankelijk van hun gewicht. Jouw bron moet dus duidelijk zeggen voor wie een cijfer geldt.</p></div>
+<div class="callout"><p><strong>Dit lever je in</strong></p><p>Eén Word-bestand met je onderzoeksvraag, drie bruikbare internetbronnen met elk een titel en een directe link, zes uitgewerkte antwoorden per bron en een korte vergelijking.</p></div>
+<p>Open Word. Typ je naam, klas en onderwerp. Schrijf één concrete vraag die je met je werkstuk wilt beantwoorden.</p>
+<details><summary>Voorbeeld van een onderzoeksvraag</summary><p>Bij het onderwerp <em>sociale media</em> kun je vragen: <em>Wat is het verband tussen telefoongebruik in het laatste uur voor het slapengaan en de slaapduur van jongeren?</em></p></details>
+</section>
+<section id="zoeken">
+<h2>Vind drie kansrijke bronnen</h2>
+<ol>
+<li>Haal twee of drie kernwoorden uit je onderzoeksvraag. Probeer twee zoekopdrachten met verschillende woorden. Bijvoorbeeld <code>schermgebruik slaapduur jongeren</code> en <code>smartphone bedtijd adolescenten onderzoek</code>.</li>
+<li>Bekijk minstens vier pagina’s. Zoek bij organisaties die bij jouw onderwerp passen, zoals een universiteit, museum, overheidsinstantie of vakorganisatie. Probeer eventueel <a href="https://scholar.google.com/" target="_blank" rel="noopener">Google Scholar</a> voor onderzoek. Kies een tekst die je kunt begrijpen en gebruiken.</li>
+<li>Kies drie pagina’s van verschillende makers of organisaties die echt iets bijdragen aan je onderzoeksvraag. Bewaar per bron de titel en de link naar de <strong>specifieke pagina</strong> in Word.</li>
+</ol>
+<div class="weetje"><p><strong>💡 Wist je dat?</strong></p><p>Onderzoekers van Stanford zagen dat professionele factcheckers een onbekende site snel verlaten. Ze openen een nieuw tabblad en zoeken eerst wie erachter zit. Dat heet ‘zijwaarts lezen’. Jij gaat dat zo ook doen.</p></div>
+<details><summary>Hulp als je vastloopt</summary>
+<p>Weinig resultaten? Laat één zoekwoord weg of probeer een synoniem. Te veel resultaten? Voeg een doelgroep, jaartal of plek toe. Probeer bijvoorbeeld <code>schermtijd slaap jongeren Nederland</code>.</p>
+<p>Wikipedia mag je gebruiken om je in te lezen en via de voetnoten verder te zoeken. Open de oorspronkelijke pagina en beoordeel die zelf. De Wikipedia-pagina telt niet mee als een van je drie bronnen.</p></details>
+</section>
+<section id="check">
+<h2>Onderzoek wie erachter zit</h2>
+<p>Beantwoord in Word alle zes vragen voor elke bron. Schrijf per antwoord één of twee zinnen in je eigen woorden. Noem steeds een aanwijzing die je hebt gevonden. Kun je iets niet achterhalen? Schrijf op waar je hebt gezocht.</p>
+<ol class="grid">
+<li><strong>Heeft de maker verstand van het onderwerp?</strong> Zoek naar een functie, opleiding, ervaring of een organisatie met kennis van dit onderwerp.</li>
+<li><strong>Heeft de maker eerder over dit onderwerp gepubliceerd?</strong> Zoek op de naam van de auteur of organisatie in combinatie met je onderwerp. Noem één gevonden publicatie of schrijf op wat je hebt geprobeerd.</li>
+<li><strong>Is de maker herkenbaar en bereikbaar?</strong> Zoek bij ‘Over ons’, ‘Contact’ of onderaan de pagina. Noteer of je een naam en een contactmogelijkheid kunt vinden.</li>
+<li><strong>Bij welke organisatie hoort de maker?</strong> Achterhaal waar de auteur werkt of welke organisatie de tekst uitgeeft. Leg uit wat die organisatie doet.</li>
+<li><strong>Welk belang kan de maker hebben?</strong> Wil de maker informeren, iets verkopen of je overtuigen? Leg uit hoe dat invloed kan hebben op wat de pagina benadrukt of weglaat.</li>
+<li><strong>Is er sponsoring of reclame?</strong> Zoek naar ‘advertentie’, ‘partner’, ‘gesponsord’ of ‘mede mogelijk gemaakt door’. Noteer wat je vindt en wat dit kan betekenen voor de tekst.</li>
+</ol>
+<div class="weetje"><p><strong>💡 Wist je dat?</strong></p><p>Uit een Amerikaans onderzoek uit 2016 bleek dat 82% van de brugklassers niet zag dat een artikel met het label ‘sponsored content’ eigenlijk reclame was. Kijk dus goed naar kleine lettertjes. In Nederland moeten influencers reclame ook duidelijk aangeven.</p></div>
+<div class="callout"><p><strong>Zo schrijf je een onderbouwd antwoord</strong></p><p>“De pagina is uitgegeven door een webwinkel die energiedrank verkoopt. Dat geeft de winkel een reden om voordelen te benadrukken. Voor een uitspraak over gezondheid zoek ik daarom ook een onafhankelijke bron.”</p></div>
+<p>Controleer na de zes vragen ook de publicatiedatum en eventuele verwijzingen naar onderzoek of gegevens. Schrijf per bron een kort oordeel. Welke informatie kun je gebruiken en waarom? Vervang een bron als je te weinig aanwijzingen vindt om erop te vertrouwen.</p>
+<details><summary>Open het Word-sjabloon</summary>
+<label for="template">Kopieer dit blok drie keer naar Word en vul het per bron in.</label>
+<textarea id="template" readonly>Bron [nummer]
+Titel van de pagina:
+Directe link:
+Auteur of organisatie:
+Publicatiedatum (indien vermeld):
+
+1. Deskundigheid:
+2. Eerdere publicaties:
+3. Herkenbaarheid en contact:
+4. Organisatie:
+5. Doel en belang:
+6. Sponsoring of reclame:
+
+Mijn oordeel: deze informatie kan ik gebruiken omdat …</textarea>
+<button type="button" id="copy">Kopieer bronblok</button><p class="feedback" id="copy-feedback" role="status"></p>
+</details>
+</section>
+<section id="vergelijken">
+<h2>Leg twee bronnen naast elkaar</h2>
+<ol>
+<li>Kies één concrete uitspraak uit een van je drie bronnen. Zoek in een andere bron wat die daarover zegt.</li>
+<li>Controleer of de twee pagina’s naar dezelfde oorspronkelijke tekst, cijfers of hetzelfde onderzoek verwijzen. Zoek bij opvallend gelijke tekst eventueel een korte zin tussen aanhalingstekens op.</li>
+<li>Schrijf drie tot vijf zinnen in Word. Welke uitspraak heb je gecontroleerd? Welke bronnen heb je vergeleken? Wat komt overeen of verschilt? Hoe zeker ben je nu en waarom?</li>
+</ol>
+<div class="weetje"><p><strong>💡 Wist je dat?</strong></p><p>Soms staat een fout eerst op Wikipedia, citeert een nieuwssite die, en wordt de nieuwssite daarna weer als bewijs gebruikt. Dit cirkelbewijs heet ‘citogenesis’. Drie bronnen die elkaar napraten tellen dus als één bron.</p></div>
+<details><summary>Wat als je bronnen elkaar tegenspreken?</summary><p>Controleer of ze over dezelfde periode, doelgroep of situatie gaan. Schrijf op welk verschil je hebt gevonden. Als twee sites hetzelfde onderzoek aanhalen, telt dat als één onderliggende aanwijzing.</p></details>
+</section>
+<section id="afronden">
+<h2>Controleer je Word-bestand</h2>
+<label><input type="checkbox"> Mijn naam, klas en onderzoeksvraag staan bovenaan.</label>
+<label><input type="checkbox"> Ik heb drie bronnen met een titel en een directe link.</label>
+<label><input type="checkbox"> Ik heb bij elke bron alle zes vragen met concrete aanwijzingen beantwoord.</label>
+<label><input type="checkbox"> Ik heb per bron een oordeel geschreven en één uitspraak met een andere bron vergeleken.</label>
+<p>Sla je bestand op als <strong>Opdracht 3 – Bronnencheck – Voornaam Achternaam.docx</strong>. Lever het in volgens de afspraak van je docent.</p>
+<details><summary>Eerder klaar?</summary><p>Zoek de oorspronkelijke tabel, het rapport of het onderzoek achter één cijfer uit je bronnen. Voeg de directe link toe en leg in twee zinnen uit of de website het cijfer in de juiste context gebruikt.</p></details>
+</section>
+</main>
+<footer class="wrap"><a href="#top" id="back">Terug naar boven</a></footer>
+<script>
+const quizFeedback = document.querySelector('#quiz-feedback');
+const answers = {
+  a: 'De winkel wil het product verkopen. Zoek voor de hoeveelheid cafeïne eerst een bron die de gegevens laat zien.',
+  b: 'Goed gekozen! Je kunt nagaan waar de cijfers vandaan komen en hoe actueel ze zijn.',
+  c: 'Bij deze post kun je moeilijk achterhalen wie de uitspraak doet en waarop die gebaseerd is.'
+};
+document.querySelector('#quiz').addEventListener('click', () => {
+  const selected = document.querySelector('input[name="startvraag"]:checked');
+  quizFeedback.textContent = selected ? answers[selected.value] : 'Kies eerst A, B of C.';
+  quizFeedback.className = 'feedback ' + (selected ? (selected.value === 'b' ? 'ok' : 'nope') : '');
+});
+
+const template = document.querySelector('#template');
+const copyFeedback = document.querySelector('#copy-feedback');
+document.querySelector('#copy').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(template.value);
+    copyFeedback.textContent = 'Gekopieerd. Plak het blok in Word.';
+  } catch {
+    template.focus();
+    template.select();
+    copyFeedback.textContent = 'Het blok is geselecteerd. Kopieer het met Ctrl+C of Cmd+C.';
+  }
+});
+
+</script>
+<footer style="padding:1rem;text-align:center;background:#eee8ff;color:#26223d">Terug naar de lessenreeks: <a style="color:#5031ad" href="../havo3/">HAVO 3</a> · <a style="color:#5031ad" href="../vwo3/">VWO 3</a></footer></body>
+</html>

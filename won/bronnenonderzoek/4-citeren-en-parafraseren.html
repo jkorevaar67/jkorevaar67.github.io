@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les 4 · Citeren en parafraseren | Wiznova</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1c1a3c;--muted:#55527a;--bg:#f7f5ff;--violet:#6f4bff;--link:#5535e0;--pink:#ff5ca8;--sky:#4cc3ff;--lemon:#ffe14d;--mint:#4fe0ae;--coral:#ff7a5a;--lav:#e6e0ff;--line:2.5px solid var(--ink);--fd:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;--fb:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:5.5rem}
+body{margin:0;color:var(--ink);font:1.05rem/1.6 var(--fb);background:var(--bg) radial-gradient(#d6cfff 1.3px,transparent 1.6px) 0 0/26px 26px}
+a{color:var(--link);font-weight:700;text-underline-offset:.2em}
+a:focus-visible,button:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+h1,h2,h3{font-family:var(--fd);margin-top:0}p{margin-top:0}
+h2{font-size:clamp(1.8rem,4.5vw,2.8rem);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:.3rem 0 .7rem}h3{font-size:1.2rem;line-height:1.25}
+.wrap{max-width:1080px;margin:auto}
+header{padding:clamp(1.5rem,5vw,3.5rem) 1.25rem 1.5rem}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.2rem}
+.chip{border:2px solid var(--ink);border-radius:99px;padding:.15rem .85rem;font-weight:700;font-size:.88rem;background:#fff}
+.c1{background:var(--sky)}.c2{background:var(--lemon)}.c3{background:var(--pink)}
+h1{font-size:clamp(2.5rem,7.4vw,5.4rem);line-height:1.05;letter-spacing:-.045em;font-weight:800;margin:0 0 1.5rem}
+.hl{display:inline-block;padding:.02em .22em .08em;border-radius:.2em;border:3px solid var(--ink)}
+.hl1{background:var(--lemon);transform:rotate(-1.5deg)}.hl2{background:var(--mint);transform:rotate(1deg);margin-top:.12em}
+.hero p{max-width:42ch;font-size:1.15rem}
+.cta,button{display:inline-block;background:var(--violet);color:#fff;border:var(--line);border-radius:16px;padding:.75rem 1.3rem;font:800 1.02rem var(--fd);cursor:pointer;text-decoration:none;box-shadow:5px 5px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.cta:hover,button:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}.cta:active,button:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.stage{position:relative;justify-self:center;width:min(100%,320px)}
+.stage:before{content:"";position:absolute;width:210px;height:210px;border-radius:50%;background:var(--pink);border:var(--line);right:-34px;top:-28px}
+.stage:after{content:"";position:absolute;width:120px;height:120px;border-radius:32px;background:var(--sky);border:var(--line);left:-36px;bottom:90px;transform:rotate(14deg)}
+.phone{position:relative;z-index:1;background:#fff;border:var(--line);border-radius:40px;padding:1rem .9rem;box-shadow:9px 9px 0 var(--ink)}
+.phone:before{content:"";display:block;width:72px;height:8px;border-radius:99px;background:var(--ink);margin:0 auto .8rem}
+.top{display:flex;gap:.6rem;align-items:center;font-size:.85rem;line-height:1.2;margin-bottom:.7rem}.top small{display:block;color:var(--muted)}
+.ava{width:38px;height:38px;border-radius:50%;border:2px solid var(--ink);background:linear-gradient(135deg,var(--lemon),var(--pink))}
+.pc{background:var(--lav);border:2px solid var(--ink);border-radius:22px;padding:1.1rem}
+.pc strong{display:block;font:800 1.9rem/1.05 var(--fd);letter-spacing:-.03em;margin-bottom:.5rem}.pc span{font-size:.85rem;color:var(--muted)}
+.react{display:flex;gap:1rem;font-weight:700;font-size:.9rem;margin:.7rem .2rem}
+.cm{background:#fff;border:2px solid var(--ink);border-radius:16px 16px 16px 4px;padding:.5rem .8rem;font-size:.85rem;margin-bottom:.8rem}
+.fb{display:flex;gap:.5rem}.fb span{flex:1;text-align:center;border:2px solid var(--ink);border-radius:12px;padding:.35rem;font-weight:800;font-size:.85rem;background:#fff}.fb span:first-child{background:var(--violet);color:#fff}
+.stamp{position:absolute;z-index:2;right:-18px;top:5.6rem;background:var(--lemon);border:var(--line);border-radius:12px;padding:.25rem .8rem;font:800 1.05rem var(--fd);transform:rotate(8deg);animation:stamp .5s .5s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes stamp{from{transform:rotate(-12deg) scale(2.2);opacity:0}to{transform:rotate(8deg) scale(1);opacity:1}}
+.cap{margin:1.6rem 0 0;font-size:.95rem;text-align:center}
+nav{position:sticky;top:.6rem;z-index:5;padding:0 1rem}
+nav .wrap{display:flex;align-items:center;gap:.3rem;overflow:auto;border:var(--line);border-radius:99px;padding:.35rem .45rem;background:linear-gradient(90deg,var(--mint) var(--prog,0%),#fff var(--prog,0%));box-shadow:4px 4px 0 var(--ink)}
+nav a{white-space:nowrap;padding:.3rem .8rem;border-radius:99px;color:var(--ink);text-decoration:none}nav a:hover{background:var(--lemon)}
+#voortgang{margin-left:auto;white-space:nowrap;font-size:.88rem;font-weight:800;padding:0 .6rem}
+main{padding:1rem 1rem 3rem}
+section{margin:1.6rem 0 2.2rem;background:var(--tint,#fff);border:var(--line);border-radius:30px;padding:clamp(1.2rem,4vw,2.4rem);box-shadow:8px 8px 0 var(--pop,var(--ink))}
+#start{--tint:#fff7c2;--pop:var(--lemon)}#citeren{--tint:#d9f2ff;--pop:var(--sky)}#parafraseren{--tint:#ffdcec;--pop:var(--pink)}#portfolio{--tint:#d2f7e8;--pop:var(--mint)}#verwijzen{--tint:var(--lav);--pop:var(--violet)}
+.pill{display:inline-block;font-size:.85rem;font-weight:800;background:var(--pop);border:2px solid var(--ink);border-radius:99px;padding:.15rem .8rem;transform:rotate(-2deg)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.card,.question{background:#fff;border:2px solid var(--ink);border-radius:22px;padding:1.1rem 1.2rem}.card p:last-child{margin-bottom:0}
+.source{position:relative;background:#fff;border:2px solid var(--ink);border-radius:20px;padding:1rem 1.2rem 1rem 1.7rem;margin:1rem 0;overflow:hidden}
+.source:before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:var(--pop);border-right:2px solid var(--ink)}
+blockquote{margin:.4rem 0 .6rem;font:700 1.3rem/1.35 var(--fd)}
+.question{margin:1rem 0}
+.choices{display:grid;gap:.6rem;counter-reset:o}
+.choices button{display:flex;gap:.7rem;align-items:flex-start;width:100%;text-align:left;background:#fff;color:var(--ink);font:600 1rem/1.4 var(--fb);border-radius:16px;padding:.7rem .9rem;box-shadow:3px 3px 0 var(--ink)}
+.choices button:before{counter-increment:o;content:counter(o,upper-alpha);flex:none;width:1.9rem;height:1.9rem;border-radius:50%;border:2px solid var(--ink);background:var(--lav);display:grid;place-items:center;font:800 .9rem var(--fd)}
+.choices button[data-result=goed]{background:var(--mint)}.choices button[data-result=goed]:before{content:"✓";background:#fff}
+.choices button[data-result=fout]{background:#ffd3c7;animation:wig .35s}.choices button[data-result=fout]:before{content:"✕";background:#fff}
+@keyframes wig{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.feedback{margin:.7rem 0 0;font-weight:600;border-radius:16px 16px 16px 4px;padding:.6rem .9rem}.feedback:empty{padding:0;margin:0}
+.feedback[data-state=goed]{background:#d2f7e8;border:2px solid var(--ink)}.feedback[data-state=probeer]{background:#ffe8e1;border:2px solid var(--ink)}
+details{margin:.8rem 0;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:.65rem 1rem}
+summary{cursor:pointer;font-weight:800;list-style:none;display:flex;justify-content:space-between;gap:1rem}summary::-webkit-details-marker{display:none}
+summary:after{content:"+";flex:none;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--pop,var(--lemon));border:2px solid var(--ink);display:grid;place-items:center;line-height:1}
+details[open] summary:after{content:"–"}details p{margin:.6rem 0 .1rem}
+label{display:block;font-weight:800;margin:.7rem 0 .3rem}
+textarea{display:block;width:100%;resize:vertical;min-height:5rem;border:2px solid var(--ink);border-radius:16px;padding:.7rem .8rem;font:inherit;color:var(--ink);background:#fff}
+.small{font-size:.9rem;color:var(--muted)}.refs li{margin:.5rem 0}
+#klaar{display:flex;gap:.7rem;align-items:center;justify-content:center;background:var(--lemon);border:var(--line);border-radius:24px;padding:1rem;font:800 1.3rem var(--fd);box-shadow:6px 6px 0 var(--ink);animation:stamp .5s both}#klaar[hidden]{display:none}
+footer{padding:0 1rem 2.5rem}
+@media(max-width:760px){.hero,.grid{grid-template-columns:1fr}.stage{margin-top:1rem;width:min(86%,300px)}#voortgang{padding-right:1rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap hero"><div><div class="chips"><span class="chip c1">HAVO 3 / VWO 3</span><span class="chip c2">Les 4</span><span class="chip c3">APA 7</span></div><h1><span class="hl hl1">Citeren &amp;</span><br><span class="hl hl2">parafraseren</span></h1><p>Jij zit op de redactie. Welke uitspraak mag online en welke moet terug naar de schrijver?</p><a class="cta" href="#start">Open de redactiecheck</a></div>
+<div><div class="stage"><div class="phone" aria-hidden="true"><div class="top"><span class="ava"></span><div><b>redactie.concept</b><small>wacht op controle</small></div></div><div class="pc"><strong>“Ik leef een droom.”</strong><span>Roxy Dekker</span></div><div class="react"><span>♥ 248</span><span>💬 12</span><span>➤</span></div><div class="cm"><b>klasgenoot</b> Klopt dit wel? 🤔</div><div class="fb"><span>Publiceren</span><span>Terug</span></div><span class="stamp">Check nodig</span></div></div>
+<p class="cap"><b>Conceptpost, controle nodig.</b> De redactie schrijft “Ik leef een droom.” toe aan Roxy Dekker. Zou jij op <b>Publiceren</b> drukken?</p></div></div></header>
+<nav aria-label="Lesonderdelen"><div class="wrap"><a href="#start">Start</a><a href="#citeren">Citeren</a><a href="#parafraseren">Parafraseren</a><a href="#portfolio">Portfolio</a><a href="#verwijzen">Verwijzen</a><span id="voortgang" aria-live="polite">0/6 checks gehaald</span></div></nav>
+<main class="wrap">
+<section id="start"><span class="pill">3 minuten · tweetallen</span><h2>Mag deze post online?</h2><p>Lees wat er écht in het interview staat. Kies samen wie gelijk heeft en leg je keuze aan elkaar uit.</p>
+<div class="source"><blockquote>“Ik leef mijn droomleven.”</blockquote><p class="small">Roxy Dekker, zoals geciteerd in het artikel bij haar interview met het NOS Jeugdjournaal. <a href="https://jeugdjournaal.nl/l/2627848">Bekijk het originele interview</a>.</p></div>
+<div class="question" data-check data-right="b"><div class="choices"><button type="button" data-choice="a" data-feedback="De strekking lijkt erop. Tussen aanhalingstekens verwacht de lezer de werkelijke woorden.">Publiceren, de boodschap blijft hetzelfde</button><button type="button" data-choice="b" data-feedback="Juist. De post plaatst andere woorden tussen aanhalingstekens. Herstel het citaat of schrijf een echte parafrase met bron.">Terugsturen, dit citaat is aangepast</button><button type="button" data-choice="c" data-feedback="De naam van de spreker helpt, maar controleer ook de letterlijke woorden en vermeld waar je ze vond.">Publiceren, Roxy’s naam staat erbij</button></div><p class="feedback" aria-live="polite"></p></div></section>
+<section id="citeren"><span class="pill">3.1 · Citeren</span><h2>Bewaar de precieze woorden</h2><p>Een citaat neemt iemands woorden letterlijk over. Gebruik het wanneer de formulering zelf iets toevoegt, bijvoorbeeld omdat je wilt uitleggen waarom een uitspraak opvalt. Zet het citaat in context en laat zien wie het zei en waar de lezer het terugvindt.</p>
+<div class="grid"><article class="card"><h3>Korter dan 40 woorden</h3><p>Neem de woorden precies over, ook als er een taalfout in staat. Gebruik dubbele aanhalingstekens. Zet bij het citaat de auteur, het jaar en de vindplaats. Denk aan <b>p. 18</b> bij een boek, een kopje en alineanummer bij een website of <b>2:14</b> bij een video.</p></article><article class="card"><h3>40 woorden of meer</h3><p>Begin het citaat op een nieuwe regel en laat het hele blok ongeveer 1,27 cm inspringen. Gebruik dubbele regelafstand en laat de aanhalingstekens weg. Plaats bij een blokcitaat de bronverwijzing achter het afsluitende leesteken.</p></article></div>
+<details><summary>Waarom hoort de bron erbij?</summary><p>Je maakt zichtbaar wie de woorden of ideeën heeft bedacht en je lezer kan de uitspraak controleren. Auteursrecht speelt ook mee. Kies een fragment dat past bij je uitleg en citeer alleen wat je daarvoor nodig hebt. Bronvermelding geeft op zichzelf geen toestemming om grote delen over te nemen.</p></details>
+<details><summary>Bekijk een citaat uit een webartikel</summary><p>Roxy Dekker zegt over haar succes: “Ik leef mijn droomleven” (NOS Jeugdjournaal, 2026, al. 2).</p><p>Hier is <b>Roxy Dekker</b> de spreker en <b>NOS Jeugdjournaal</b> de organisatie die de tekst publiceert. De tweede alinea is hier het apart afgedrukte citaat na de openingsalinea. Gebruik je het gesproken fragment uit de video, zoek dan het werkelijke tijdstip op.</p></details>
+<div class="question" data-check data-right="b"><h3>Een citaat telt precies 40 woorden. Welke opmaak kies je?</h3><div class="choices"><button type="button" data-choice="a" data-feedback="Bij precies 40 woorden begint de regel voor blokcitaten.">In de lopende tekst, tussen aanhalingstekens</button><button type="button" data-choice="b" data-feedback="Juist. Vanaf 40 woorden zet je het citaat in een ingesprongen blok zonder aanhalingstekens.">In een afzonderlijk, ingesprongen blok</button></div><p class="feedback" aria-live="polite"></p></div>
+<div class="question" data-check data-right="c"><h3>Wie krijgt welke rol?</h3><p>In een NOS-artikel schrijft Jacobien van der Kleij over Joost Klein. Muziekjournalist Atze de Vrieze zegt daarin: “Zijn verhaal gaat dwars door de taalbarrière heen”. Wie noem je als spreker en wie als auteur van de geraadpleegde tekst?</p><div class="choices"><button type="button" data-choice="a" data-feedback="Joost is het onderwerp van het artikel. Zoek wie de woorden uitsprak.">Joost Klein · Van der Kleij</button><button type="button" data-choice="b" data-feedback="De Vrieze zegt dit, maar Van der Kleij schreef het artikel waarin jij het las.">De Vrieze · De Vrieze</button><button type="button" data-choice="c" data-feedback="Juist. De Vrieze sprak de woorden uit. In je verwijzing gebruik je de auteur van het NOS-artikel en de vindplaats.">De Vrieze · Van der Kleij</button></div><p class="feedback" aria-live="polite"></p><p class="small"><a href="https://nos.nl/artikel/2608096-joost-klein-trapt-wereldtournee-af-zijn-verhaal-gaat-dwars-door-de-taalbarriere-heen">Lees de bron bij NOS</a>.</p></div>
+</section>
+<section id="parafraseren"><span class="pill">3.2 · Parafraseren</span><h2>Schrijf het zoals jij het zou uitleggen</h2><p>Bij een parafrase geef je een idee uit een bron in je eigen woorden weer. Lees de bron, leg hem even weg en vertel de kern hardop. Schrijf daarna een nieuwe zin en controleer of de betekenis klopt. Benoem de bron in de zin of zet auteur en jaar tussen haakjes. Een vindplaats mag erbij als die helpt.</p>
+<div class="source"><p><b>Uit de boekbeschrijving op de eigen website van Anna Woltz</b></p><blockquote>“stopt er een bloedrode auto naast haar en wordt ze gevraagd voor de gevaarlijkste rol van haar leven…”</blockquote><p class="small"><a href="https://annawoltz.nl/avada_portfolio/de-eerste-alix/">Anna Woltz · De eerste Alix</a> · <a href="https://www.singeluitgeverijen.nl/querido/boek/de-eerste-alix/">Boek bij Querido (2026)</a>.</p></div>
+<div class="question" data-check data-right="c"><h3>Welke versie kan door naar de eindredacteur?</h3><div class="choices"><button type="button" data-choice="a" data-feedback="De tekst verandert de inhoud. Ze krijgt een gevaarlijke taak aangeboden, maar hier staat niet wie haar meeneemt of wat ze beslist.">Een moordenaar dwingt Alix in zijn auto te stappen (Woltz, z.d.).</button><button type="button" data-choice="b" data-feedback="De zinsbouw blijft bijna gelijk. Een paar woorden vervangen is te weinig.">Voordat ze weet wat ze moet doen, stopt er een dieprode auto naast haar en krijgt ze een heel gevaarlijke rol aangeboden (Woltz, z.d.).</button><button type="button" data-choice="c" data-feedback="Juist. De zin volgt een andere opbouw, geeft de gebeurtenis correct weer en noemt de bron.">Volgens Woltz (z.d.) krijgt Alix plotseling een gevaarlijke taak aangeboden wanneer er een rode auto bij haar stopt.</button></div><p class="feedback" aria-live="polite"></p></div>
+<details><summary>Waarom staat er z.d. terwijl het boek uit 2026 komt?</summary><p>De les citeert de boekbeschrijving op de auteurswebsite. Bij die tekst staat geen duidelijke publicatiedatum, dus gebruiken we <b>z.d.</b> (zonder datum). Gebruik je het boek zelf, dan verwijs je naar de editie die jij hebt gelezen, bijvoorbeeld Woltz (2026).</p></details>
+</section>
+<section id="portfolio"><span class="pill">Opdracht 5 en 6 · Word-portfolio</span><h2>Lever je werk in bij de redactie</h2><h3>Opdracht 5 · Kies je eigen artiest of creator</h3><p>Kies een artiest, influencer, sporter, schrijver of gamer. Zoek een originele, openbare video, podcast of interviewtekst waarin je die persoon zelf hoort of rechtstreeks geciteerd ziet. Kies een korte uitspraak die je kunt gebruiken in een bericht voor leeftijdgenoten.</p><ol><li>Schrijf een openingszin die je onderwerp en de spreker introduceert.</li><li>Voeg het letterlijke citaat toe met de APA-verwijzing. Noteer de exacte vindplaats.</li><li>Neem de volledige bron op in je bronnenlijst. Controleer in tweetallen of je klasgenoot de uitspraak binnen 30 seconden in de bron kan terugvinden.</li></ol>
+<details><summary>Ik wil meteen met een bron beginnen</summary><p>Kies het interview met <a href="https://jeugdjournaal.nl/l/2627848">Roxy Dekker bij het NOS Jeugdjournaal</a> of kijk naar <a href="https://hetklokhuis.nl/kijken/1044-janneke-schotveld">Janneke Schotveld bij Het Klokhuis</a>. Liever YouTube? Bekijk <a href="https://npo.nl/start/video/1-3_8">de uitzending over YouTube met Bardo Ellens en de familie Knol</a>. Voor een geschreven bron over muziek kun je ook het <a href="https://nos.nl/artikel/2608096-joost-klein-trapt-wereldtournee-af-zijn-verhaal-gaat-dwars-door-de-taalbarriere-heen">NOS-artikel over Joost Klein</a> gebruiken en iemand citeren die daarin aan het woord komt.</p></details>
+<label for="op5">Mijn citaat, vindplaats en volledige bron</label><textarea id="op5" data-draft placeholder="Plak hier ook de link naar je bron"></textarea>
+<h3 style="margin-top:1.65rem">Opdracht 6 · Schrijf drie parafrases</h3><p>Schrijf voor elk fragment één of twee heldere zinnen. Benoem bij B en C de bron. Zet je antwoorden eerst op papier of in de vakken hieronder en vergelijk daarna met de voorbeelden.</p>
+<div class="card"><label for="op6a">A · Van formeel naar begrijpelijk</label><p>Gisteren waren er omstandigheden waardoor ik niet in staat was om te voldoen aan de vraag van mijn docent om de onderdelen die op pagina 34 en 35 staan in mijn schrift te noteren.</p><textarea id="op6a" data-draft></textarea><details><summary>Bekijk een mogelijk antwoord</summary><p>Het lukte me gisteren niet om de onderdelen van bladzijde 34 en 35 in mijn schrift te zetten, zoals de docent had gevraagd.</p></details></div>
+<div class="card" style="margin-top:.7rem"><label for="op6b">B · Van prijsreactie naar nieuwsbericht</label><p>Het NOS Jeugdjournaal beschrijft dat Roxy Dekker bij de Edisons de prijs in de categorie pop kreeg. Volgens haar reactie kwam de winst onverwacht. Ze vond het belangrijk dat ze zichzelf nu als een geloofwaardige artiest kon zien.</p><p class="small">De oefentekst is gebaseerd op het <a href="https://jeugdjournaal.nl/artikel/2605730-muziekprijzen-voor-roxy-dekker-frenna-en-di-rect">NOS Jeugdjournaal (10 maart 2026)</a>.</p><textarea id="op6b" data-draft></textarea><details><summary>Bekijk een mogelijk antwoord</summary><p>Volgens het NOS Jeugdjournaal (2026) had Dekker niet op de popprijs gerekend. De onderscheiding betekende voor haar dat ze zichzelf serieus kon nemen als artiest.</p></details></div>
+<div class="card" style="margin-top:.7rem"><label for="op6c">C · Van muziekartikel naar uitleg</label><p>Muziekjournalist Atze de Vrieze legt in een NOS-artikel uit dat Joost Klein samenwerkt met artiesten uit andere landen. Daarmee bereikt Klein ook de mensen die deze artiesten al volgen.</p><p class="small">De oefentekst is gebaseerd op het <a href="https://nos.nl/artikel/2608096-joost-klein-trapt-wereldtournee-af-zijn-verhaal-gaat-dwars-door-de-taalbarriere-heen">NOS-artikel van Jacobien van der Kleij (27 maart 2026)</a>.</p><textarea id="op6c" data-draft></textarea><details><summary>Bekijk een mogelijk antwoord</summary><p>Volgens muziekjournalist Atze de Vrieze helpen internationale samenwerkingen Klein om nieuwe luisteraars te bereiken, waaronder fans van zijn buitenlandse collega’s (Van der Kleij, 2026).</p></details></div>
+<details><summary>Extra uitdaging · Eén bron, twee versies</summary><p>Maak van de uitspraak bij opdracht 5 ook een parafrase. Schrijf in één zin welke versie je zou publiceren en waarom de exacte woorden voor jouw bericht wel of geen verschil maken.</p><label for="extra">Mijn parafrase en keuze</label><textarea id="extra" data-draft></textarea></details>
+<p style="margin-top:1rem">Zet je antwoorden van opdracht 5 en 6 met je bronnenlijst in <b>Word</b>. Sla je document op en plaats het in je portfolio.</p>
+<button type="button" id="kopieer">Kopieer mijn antwoorden voor Word</button><p class="feedback" id="kopiestatus" aria-live="polite"></p>
+</section>
+<section id="verwijzen"><span class="pill">4 · Annoteren</span><h2>Maak je bron terugvindbaar</h2><p>Zet een verwijzing in de tekst bij het citaat of het idee dat je aan een bron ontleent. Begint een nieuwe bron, maak de overstap zichtbaar. Bij APA verwijs je meestal met auteur en jaar in de lopende tekst. Voetnoten kunnen een toelichting geven. In je bronnenlijst staan de volledige gegevens waarmee de lezer de bron terugvindt.</p>
+<div class="question" data-check data-right="b"><h3>Je alinea gebruikt eerst NOS en daarna Querido. Waar verwijs je?</h3><div class="choices"><button type="button" data-choice="a" data-feedback="Met alleen de bronnenlijst kan de lezer niet zien welke zin op welke bron steunt.">Alleen onderaan in de bronnenlijst</button><button type="button" data-choice="b" data-feedback="Juist. De lezer kan bij de overgang van de ene bron naar de andere zien waarop elke passage steunt.">Bij de bijbehorende passage in de tekst en volledig in de bronnenlijst</button></div><p class="feedback" aria-live="polite"></p></div>
+<div class="question" data-check data-right="a"><h3>De laatste check voor publicatie</h3><p>Je hebt woorden letterlijk uit een video overgenomen. Je hebt de maker, het jaar en de link genoteerd. Wat voeg je toe om het citaat terugvindbaar te maken?</p><div class="choices"><button type="button" data-choice="a" data-feedback="Juist. Met een tijdcode springt je lezer meteen naar het begin van de uitspraak.">Het tijdstip waarop de uitspraak begint</button><button type="button" data-choice="b" data-feedback="De uploadmaand helpt bij het vinden van de hele video. Zoek ook het precieze punt waarop de uitspraak begint.">De uploadmaand in plaats van de vindplaats</button></div><p class="feedback" aria-live="polite"></p></div>
+<details><summary>Volledige bronnen bij de lesvoorbeelden</summary><ul class="refs"><li>NOS Jeugdjournaal. (2026, 22 augustus). <i>Roxy Dekker over nieuwe album, haar grote liefde Koen en zielige liedjes</i>. <a href="https://jeugdjournaal.nl/l/2627848">jeugdjournaal.nl/l/2627848</a></li><li>NOS Jeugdjournaal. (2026, 10 maart). <i>Muziekprijzen voor Roxy Dekker, Frenna en Di-rect</i>. <a href="https://jeugdjournaal.nl/artikel/2605730-muziekprijzen-voor-roxy-dekker-frenna-en-di-rect">Open het artikel</a>.</li><li>Van der Kleij, J. (2026, 27 maart). <i>Joost Klein trapt wereldtournee af: ‘Zijn verhaal gaat dwars door de taalbarrière heen’</i>. NOS. <a href="https://nos.nl/artikel/2608096-joost-klein-trapt-wereldtournee-af-zijn-verhaal-gaat-dwars-door-de-taalbarriere-heen">Open het artikel</a>.</li><li>Woltz, A. (z.d.). <i>De eerste Alix</i>. <a href="https://annawoltz.nl/avada_portfolio/de-eerste-alix/">Open de boekbeschrijving</a>.</li></ul></details>
+</section>
+<div id="klaar" role="status" hidden><span aria-hidden="true">🎉</span> Alle checks gehaald. Deze post mag online!</div>
+</main>
+<footer class="wrap small">APA 7 · <a href="https://apastyle.apa.org/style-grammar-guidelines/citations/quotations">Regels voor citaten</a> · <a href="https://apastyle.apa.org/style-grammar-guidelines/citations/paraphrasing">Regels voor parafraseren</a></footer>
+<script>
+const checks = [...document.querySelectorAll('[data-check]')];
+const progress = document.querySelector('#voortgang');
+checks.forEach(check => {
+  const choices = [...check.querySelectorAll('[data-choice]')];
+  const feedback = check.querySelector('.feedback');
+  choices.forEach(button => {
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => {
+      const correct = button.dataset.choice === check.dataset.right;
+      choices.forEach(choice => { choice.setAttribute('aria-pressed', String(choice === button)); if (choice === button) choice.dataset.result = correct ? 'goed' : 'fout'; else delete choice.dataset.result; });
+      feedback.textContent = button.dataset.feedback;
+      feedback.dataset.state = correct ? 'goed' : 'probeer';
+      check.classList.toggle('solved', correct);
+      const n = checks.filter(item => item.classList.contains('solved')).length;
+      progress.textContent = n + '/' + checks.length + ' checks gehaald';
+      document.querySelector('nav').style.setProperty('--prog', (n / checks.length * 100) + '%');
+      document.querySelector('#klaar').hidden = n !== checks.length;
+    });
+  });
+});
+const drafts = [...document.querySelectorAll('[data-draft]')];
+drafts.forEach(field => {
+  const key = 'havo3-apa-les3-' + field.id;
+  try { field.value = localStorage.getItem(key) || ''; } catch {}
+  field.addEventListener('input', () => {
+    try { localStorage.setItem(key, field.value); } catch {}
+  });
+});
+document.querySelector('#kopieer').addEventListener('click', async () => {
+  const status = document.querySelector('#kopiestatus');
+  const filled = drafts.filter(field => field.value.trim());
+  if (!filled.length) {
+    status.textContent = 'Vul eerst minstens één antwoord in.';
+    drafts[0].focus();
+    return;
+  }
+  const output = filled.map(field => field.labels[0].textContent + '\n' + field.value.trim()).join('\n\n');
+  try {
+    await navigator.clipboard.writeText(output);
+    status.textContent = 'Gekopieerd. Plak je antwoorden nu in Word.';
+  } catch {
+    const manual = document.createElement('textarea');
+    manual.value = output;
+    manual.readOnly = true;
+    manual.setAttribute('aria-label', 'Antwoorden om handmatig te kopiëren');
+    status.replaceChildren('Selectie klaar. Druk op Ctrl+C of ⌘C, en plak in Word.', manual);
+    manual.focus();
+    manual.select();
+  }
+});
+</script>
+<footer style="padding:1rem;text-align:center;background:#eee8ff;color:#26223d">Terug naar de lessenreeks: <a style="color:#5031ad" href="../havo3/">HAVO 3</a> · <a style="color:#5031ad" href="../vwo3/">VWO 3</a></footer></body>
+</html>
