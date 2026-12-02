@@ -1,0 +1,41 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{color:#24203c;background:#faf8ff;font:17px/1.6 system-ui,sans-serif;--accent:#5031ad;--ink:#24203c;--lijn:#dcd3ec;--les:#e7daff}
+body{margin:0}
+a{color:var(--accent);text-underline-offset:.2em}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #633ed7;outline-offset:3px}
+.wrap{width:min(1040px,calc(100% - 2rem));margin:auto}
+nav{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;padding:1rem 0;font-weight:700}
+.hero{background:var(--les);border-block:1px solid var(--lijn);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.55fr 1fr;align-items:center;gap:1rem;padding:clamp(2rem,6vw,4.5rem) 0}
+h1,h2,h3{line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(2.6rem,6vw,5.1rem);letter-spacing:-.065em;margin:.2em 0;max-width:15ch}
+h2{font-size:clamp(1.55rem,4vw,2.4rem);letter-spacing:-.035em;margin:.2em 0 .65em}
+h3{margin:.4em 0}
+.kader{font-weight:750;color:#49368c}
+.hero-vraag{font-size:clamp(1rem,3vw,1.3rem);max-width:42ch}
+.beeld{place-self:center;display:grid;place-items:center;aspect-ratio:1.35;width:min(100%,360px);font-size:clamp(2.3rem,8vw,5rem);font-weight:900;letter-spacing:-.08em;color:#3c2777;background-color:#fff8;background-image:linear-gradient(to right,#4e377724 1px,transparent 1px),linear-gradient(to bottom,#4e377724 1px,transparent 1px);background-size:22px 22px;border:2px solid #3c2777;border-radius:20px;box-shadow:8px 8px 0 #3c2777;transform:rotate(-4deg);user-select:none}
+section.wrap{padding-top:2rem}
+.card,.leslink{background:white;border:1px solid var(--lijn);border-radius:1rem;padding:1rem 1.25rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:.9rem;padding:0;list-style:none}
+.leslink{display:block;color:var(--ink);height:100%;text-decoration:none;border-top:6px solid var(--les)}
+.leslink:hover,.leslink:focus-visible{background:var(--les)}
+.leslink strong{display:block;font-size:1.15rem;line-height:1.25}
+.leslink small{display:block;margin:.35rem 0}
+button,.button{cursor:pointer;display:inline-block;background:var(--accent);color:white;border:1px solid transparent;border-radius:.65rem;padding:.54rem .85rem;font:inherit;font-weight:750;text-decoration:none}
+button:disabled{opacity:.6;cursor:wait}
+.secondary{background:#eee8ff;color:var(--accent);border-color:#d6c9f0}
+label{display:block;font-weight:700}
+input,textarea{width:100%;border:1px solid #8a7da4;border-radius:.5rem;background:white;color:var(--ink);padding:.55rem .65rem;font:inherit;margin:.25rem 0 .7rem}
+textarea{resize:vertical;display:block}
+input[type=radio]{width:auto;margin:0 .4rem 0 0;accent-color:var(--accent)}
+fieldset{border:1px solid var(--lijn);border-radius:.7rem;padding:.8rem;margin:0}
+fieldset label{font-weight:500;display:flex;align-items:baseline;margin:.35rem 0}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1rem;margin-top:.7rem}
+.notities{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:.7rem}
+.rij{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:.65rem}
+.grafiek{list-style:none;padding:0}
+.balk{display:block;height:.7rem;border-radius:.4rem;background:#744ed1;margin:.2rem 0 .55rem}
+.timer{font-size:2rem;font-weight:800;font-variant-numeric:tabular-nums}
+footer{padding:1.8rem 0;margin-top:2rem;background:#eee8ff}
+@media(max-width:550px){.hero .wrap{grid-template-columns:1fr}.beeld{width:min(9rem,100%);font-size:2rem;justify-self:start;margin:.5rem 0}.card{padding:.85rem}}

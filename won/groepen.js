@@ -6,8 +6,15 @@ const lesvak = document.querySelector('#won-lessen');
 const titel = document.querySelector('#won-les-titel');
 const melding = document.querySelector('#won-melding');
 const lijst = document.querySelector('#won-lijst');
-const reeks = document.querySelector('#won-reeks');
-const reeksLink = document.querySelector('#won-reeks-link');
+let reeks = document.querySelector('#won-reeks');
+let reeksLink = document.querySelector('#won-reeks-link');
+if (!reeks || !reeksLink) {
+  reeks = document.createElement('p');
+  reeksLink = document.createElement('a');
+  reeksLink.className = 'button';
+  reeks.append(reeksLink);
+  lesvak.insertBefore(reeks, lijst);
+}
 const params = new URLSearchParams(location.search);
 niveauKeuze.value = params.get('niveau') ?? '';
 jaarKeuze.value = niveauKeuze.value ? params.get('jaar') ?? '' : '';
@@ -37,9 +44,12 @@ async function toonGroep() {
   if (!jaar) return;
 
   const groep = niveau + jaar;
-  const heeftReeks = groep === 'havo3' || groep === 'vwo3';
+  const heeftReeks = ['havo3', 'vwo3', 'vwo1'].includes(groep);
   reeks.hidden = !heeftReeks;
-  if (heeftReeks) reeksLink.href = '/won/' + groep + '/';
+  if (heeftReeks) {
+    reeksLink.href = '/won/' + groep + '/';
+    reeksLink.textContent = groep === 'vwo1' ? 'Open Onderzoek in actie →' : 'Open de lessenreeks Kritisch bronnenonderzoek →';
+  }
   titel.textContent = niveau.toUpperCase() + ' · Leerjaar ' + jaar;
   melding.textContent = 'Lessen laden…';
   let lessen;
