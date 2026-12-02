@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Les 1 · Kritisch bronnenonderzoek | Wiznova</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1c1a3c;--muted:#55527a;--bg:#f7f5ff;--violet:#6f4bff;--link:#5535e0;--pink:#ff5ca8;--sky:#4cc3ff;--lemon:#ffe14d;--mint:#4fe0ae;--coral:#ff7a5a;--lav:#e6e0ff;--line:2.5px solid var(--ink);--fd:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;--fb:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:5.5rem}
+body{margin:0;color:var(--ink);font:1.05rem/1.6 var(--fb);background:var(--bg) radial-gradient(#d6cfff 1.3px,transparent 1.6px) 0 0/26px 26px}
+a{color:var(--link);font-weight:700;text-underline-offset:.2em}
+a:focus-visible,button:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+h1,h2,h3{font-family:var(--fd);margin-top:0}p{margin-top:0}
+h2{font-size:clamp(1.8rem,4.5vw,2.8rem);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:.3rem 0 .7rem}h3{font-size:1.2rem;line-height:1.25}
+.wrap{max-width:1080px;margin:auto}
+header{padding:clamp(1.5rem,5vw,3.5rem) 1.25rem 1.5rem}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.2rem}
+.chip{border:2px solid var(--ink);border-radius:99px;padding:.15rem .85rem;font-weight:700;font-size:.88rem;background:#fff}
+.c1{background:var(--sky)}.c2{background:var(--lemon)}.c3{background:var(--pink)}
+h1{font-size:clamp(2.5rem,7.4vw,5.4rem);line-height:1.05;letter-spacing:-.045em;font-weight:800;margin:0 0 1.5rem}
+.hl{display:inline-block;padding:.02em .22em .08em;border-radius:.2em;border:3px solid var(--ink)}
+.hl1{background:var(--lemon);transform:rotate(-1.5deg)}.hl2{background:var(--mint);transform:rotate(1deg);margin-top:.12em}
+.hero p{max-width:42ch;font-size:1.15rem}
+.cta,button{display:inline-block;background:var(--violet);color:#fff;border:var(--line);border-radius:16px;padding:.75rem 1.3rem;font:800 1.02rem var(--fd);cursor:pointer;text-decoration:none;box-shadow:5px 5px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.cta:hover,button:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}.cta:active,button:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.stage{position:relative;justify-self:center;width:min(100%,320px)}
+.stage:before{content:"";position:absolute;width:210px;height:210px;border-radius:50%;background:var(--pink);border:var(--line);right:-34px;top:-28px}
+.stage:after{content:"";position:absolute;width:120px;height:120px;border-radius:32px;background:var(--sky);border:var(--line);left:-36px;bottom:90px;transform:rotate(14deg)}
+.phone{position:relative;z-index:1;background:#fff;border:var(--line);border-radius:40px;padding:1rem .9rem;box-shadow:9px 9px 0 var(--ink)}
+.phone:before{content:"";display:block;width:72px;height:8px;border-radius:99px;background:var(--ink);margin:0 auto .8rem}
+.top{display:flex;gap:.6rem;align-items:center;font-size:.85rem;line-height:1.2;margin-bottom:.7rem}.top small{display:block;color:var(--muted)}
+.ava{width:38px;height:38px;border-radius:50%;border:2px solid var(--ink);background:linear-gradient(135deg,var(--lemon),var(--pink))}
+.pc{background:var(--lav);border:2px solid var(--ink);border-radius:22px;padding:1.1rem}
+.pc strong{display:block;font:800 1.9rem/1.05 var(--fd);letter-spacing:-.03em;margin-bottom:.5rem}.pc span{font-size:.85rem;color:var(--muted)}
+.react{display:flex;gap:1rem;font-weight:700;font-size:.9rem;margin:.7rem .2rem}
+.cm{background:#fff;border:2px solid var(--ink);border-radius:16px 16px 16px 4px;padding:.5rem .8rem;font-size:.85rem;margin-bottom:.8rem}
+.fb{display:flex;gap:.5rem}.fb span{flex:1;text-align:center;border:2px solid var(--ink);border-radius:12px;padding:.35rem;font-weight:800;font-size:.85rem;background:#fff}.fb span:first-child{background:var(--violet);color:#fff}
+.stamp{position:absolute;z-index:2;right:-18px;top:5.6rem;background:var(--lemon);border:var(--line);border-radius:12px;padding:.25rem .8rem;font:800 1.05rem var(--fd);transform:rotate(8deg);animation:stamp .5s .5s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes stamp{from{transform:rotate(-12deg) scale(2.2);opacity:0}to{transform:rotate(8deg) scale(1);opacity:1}}
+.cap{margin:1.6rem 0 0;font-size:.95rem;text-align:center}
+nav{position:sticky;top:.6rem;z-index:5;padding:0 1rem}
+nav .wrap{display:flex;align-items:center;gap:.3rem;overflow:auto;border:var(--line);border-radius:99px;padding:.35rem .45rem;background:linear-gradient(90deg,var(--mint) var(--prog,0%),#fff var(--prog,0%));box-shadow:4px 4px 0 var(--ink)}
+nav a{white-space:nowrap;padding:.3rem .8rem;border-radius:99px;color:var(--ink);text-decoration:none}nav a:hover{background:var(--lemon)}
+#voortgang{margin-left:auto;white-space:nowrap;font-size:.88rem;font-weight:800;padding:0 .6rem}
+main{padding:1rem 1rem 3rem}
+section{margin:1.6rem 0 2.2rem;background:var(--tint,#fff);border:var(--line);border-radius:30px;padding:clamp(1.2rem,4vw,2.4rem);box-shadow:8px 8px 0 var(--pop,var(--ink))}
+#start{--tint:#fff7c2;--pop:var(--lemon)}#citeren{--tint:#d9f2ff;--pop:var(--sky)}#parafraseren{--tint:#ffdcec;--pop:var(--pink)}#portfolio{--tint:#d2f7e8;--pop:var(--mint)}#verwijzen{--tint:var(--lav);--pop:var(--violet)}
+.pill{display:inline-block;font-size:.85rem;font-weight:800;background:var(--pop);border:2px solid var(--ink);border-radius:99px;padding:.15rem .8rem;transform:rotate(-2deg)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.card,.question{background:#fff;border:2px solid var(--ink);border-radius:22px;padding:1.1rem 1.2rem}.card p:last-child{margin-bottom:0}
+.source{position:relative;background:#fff;border:2px solid var(--ink);border-radius:20px;padding:1rem 1.2rem 1rem 1.7rem;margin:1rem 0;overflow:hidden}
+.source:before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:var(--pop);border-right:2px solid var(--ink)}
+blockquote{margin:.4rem 0 .6rem;font:700 1.3rem/1.35 var(--fd)}
+.question{margin:1rem 0}
+.choices{display:grid;gap:.6rem;counter-reset:o}
+.choices button{display:flex;gap:.7rem;align-items:flex-start;width:100%;text-align:left;background:#fff;color:var(--ink);font:600 1rem/1.4 var(--fb);border-radius:16px;padding:.7rem .9rem;box-shadow:3px 3px 0 var(--ink)}
+.choices button:before{counter-increment:o;content:counter(o,upper-alpha);flex:none;width:1.9rem;height:1.9rem;border-radius:50%;border:2px solid var(--ink);background:var(--lav);display:grid;place-items:center;font:800 .9rem var(--fd)}
+.choices button[data-result=goed]{background:var(--mint)}.choices button[data-result=goed]:before{content:"✓";background:#fff}
+.choices button[data-result=fout]{background:#ffd3c7;animation:wig .35s}.choices button[data-result=fout]:before{content:"✕";background:#fff}
+@keyframes wig{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.feedback{margin:.7rem 0 0;font-weight:600;border-radius:16px 16px 16px 4px;padding:.6rem .9rem}.feedback:empty{padding:0;margin:0}
+.feedback[data-state=goed]{background:#d2f7e8;border:2px solid var(--ink)}.feedback[data-state=probeer]{background:#ffe8e1;border:2px solid var(--ink)}
+details{margin:.8rem 0;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:.65rem 1rem}
+summary{cursor:pointer;font-weight:800;list-style:none;display:flex;justify-content:space-between;gap:1rem}summary::-webkit-details-marker{display:none}
+summary:after{content:"+";flex:none;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--pop,var(--lemon));border:2px solid var(--ink);display:grid;place-items:center;line-height:1}
+details[open] summary:after{content:"–"}details p{margin:.6rem 0 .1rem}
+label{display:block;font-weight:800;margin:.7rem 0 .3rem}
+textarea{display:block;width:100%;resize:vertical;min-height:5rem;border:2px solid var(--ink);border-radius:16px;padding:.7rem .8rem;font:inherit;color:var(--ink);background:#fff}
+.small{font-size:.9rem;color:var(--muted)}.refs li{margin:.5rem 0}
+#klaar{display:flex;gap:.7rem;align-items:center;justify-content:center;background:var(--lemon);border:var(--line);border-radius:24px;padding:1rem;font:800 1.3rem var(--fd);box-shadow:6px 6px 0 var(--ink);animation:stamp .5s both}#klaar[hidden]{display:none}
+footer{padding:0 1rem 2.5rem}
+@media(max-width:760px){.hero,.grid{grid-template-columns:1fr}.stage{margin-top:1rem;width:min(86%,300px)}#voortgang{padding-right:1rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+fieldset{border:2px solid var(--ink);border-radius:22px;background:#fff;margin:1rem 0;padding:1.1rem 1.2rem;min-width:0}
+legend{font:800 1.15rem/1.25 var(--fd);padding:0 .4rem}
+.options{display:grid;gap:.6rem;counter-reset:o}
+.options button{display:flex;gap:.7rem;align-items:flex-start;width:100%;text-align:left;background:#fff;color:var(--ink);font:600 1rem/1.4 var(--fb);border-radius:16px;padding:.7rem .9rem;box-shadow:3px 3px 0 var(--ink)}
+.options button:before{counter-increment:o;content:counter(o,upper-alpha);flex:none;width:1.9rem;height:1.9rem;border-radius:50%;border:2px solid var(--ink);background:var(--lav);display:grid;place-items:center;font:800 .9rem var(--fd)}
+.options button[data-result=goed]{background:var(--mint)}.options button[data-result=goed]:before{content:"✓";background:#fff}
+.options button[data-result=fout]{background:#ffd3c7;animation:wig .35s}.options button[data-result=fout]:before{content:"✕";background:#fff}
+.feedback[data-correct=true]{background:#d2f7e8;border:2px solid var(--ink)}.feedback[data-correct=false]{background:#ffe8e1;border:2px solid var(--ink)}
+.tag{display:inline-block;font-size:.85rem;font-weight:800;background:var(--pop);border:2px solid var(--ink);border-radius:99px;padding:.15rem .8rem;transform:rotate(-2deg)}
+.action{display:inline-block;background:var(--violet);color:#fff;border:var(--line);border-radius:16px;padding:.6rem 1.1rem;font:800 1rem var(--fd);text-decoration:none;box-shadow:4px 4px 0 var(--ink)}
+.hero .action{padding:.75rem 1.3rem}
+#score{margin-left:auto;white-space:nowrap;font-size:.88rem;font-weight:800;padding:0 .8rem}
+code{background:#fff;border:2px solid var(--ink);border-radius:8px;padding:.05rem .4rem;font-size:.9em}
+#start{--tint:#fff7c2;--pop:var(--lemon)}#college{--tint:#d9f2ff;--pop:var(--sky)}#bronnen{--tint:#ffdcec;--pop:var(--pink)}
+#vinden{--tint:#d9f2ff;--pop:var(--sky)}#apa{--tint:#ffdcec;--pop:var(--pink)}#word{--tint:#d2f7e8;--pop:var(--mint)}#doen{--tint:var(--lav);--pop:var(--violet)}
+.inset,.example{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:.8rem 1.1rem;margin:.9rem 0}.inset p,.example p{margin:.3rem 0}
+.hanging{padding-left:1.27cm;text-indent:-1.27cm;overflow-wrap:anywhere}
+.example{border-left:10px solid var(--pop)}
+figure{margin:1rem 0}figcaption{font-size:.9rem;margin-top:.5rem}
+.boards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}
+.board,.window{border:2px solid var(--ink);border-radius:18px;overflow:hidden;background:#fff;box-shadow:4px 4px 0 var(--ink)}
+.board{display:grid;grid-template-columns:1.15fr 1fr;min-height:190px}.page{padding:1rem;align-content:center}.page:first-child{border-right:2px solid var(--ink)}
+.booktitle{font:800 1.5rem/1.2 var(--fd);margin:.25rem 0}.bar{background:var(--lemon);border-bottom:2px solid var(--ink);padding:.5rem .8rem;font-size:.85rem;font-weight:700;overflow-wrap:anywhere}
+.screen{padding:.85rem}.screen p{margin:.4rem 0}.ribbon{display:flex;flex-wrap:wrap;gap:.4rem .8rem}.ribbon span{padding:.2rem .35rem}
+.mark{background:var(--lemon);border-radius:6px;padding:.12rem .3rem}
+button.pin{background:var(--lemon);color:var(--ink);border:2px solid var(--ink);border-radius:50%;width:1.9rem;height:1.9rem;padding:0;margin-right:.25rem;font-size:.85rem;box-shadow:none;vertical-align:middle}
+button.pin[aria-pressed=true]{background:var(--violet);color:#fff}button.pin:hover{transform:none;box-shadow:none}
+#source-feedback,#word-feedback{min-height:3.5rem;background:#fff;border:2px solid var(--ink);border-radius:16px 16px 16px 4px;padding:.6rem .9rem;margin:.8rem 0 0}.screen #word-feedback{margin:0}
+.checks label{display:flex;gap:.6rem;align-items:flex-start;margin:.5rem 0;font-weight:600}input[type=checkbox]{accent-color:var(--violet);width:1.3rem;height:1.3rem;flex:none;margin-top:.15rem}
+.hero-art{display:grid;place-items:center;min-height:160px}
+.hero-art span{display:block;font:800 clamp(1.8rem,5vw,3rem)/1 var(--fd);background:var(--lemon);border:var(--line);padding:1.3rem;border-radius:22px;transform:rotate(-6deg);box-shadow:9px 9px 0 var(--ink)}
+header.l2 .hero{grid-template-columns:1.5fr 1fr}
+.pc2{background:var(--lav);border:2px solid var(--ink);border-radius:22px;padding:1.1rem}
+@media(max-width:760px){.boards,header.l2 .hero{grid-template-columns:1fr}.board{grid-template-columns:1fr}.page:first-child{border-right:0;border-bottom:2px solid var(--ink)}.hero-art{display:none}}
+</style></head>
+<body><header><div class="wrap hero"><div><div class="chips"><span class="chip c1">Module 2</span><span class="chip c2">Les 1</span><span class="chip c3">HAVO 3 / VWO 3</span></div><h1><span class="hl hl1">Kritisch</span><br><span class="hl hl2">bronnenonderzoek</span></h1><p>Een claim gaat rond op TikTok. Jouw redactie heeft drie minuten om te beslissen wat ze ermee doet.</p><a class="action" href="#start">Open het dossier</a></div><div><div class="stage"><div class="phone" aria-hidden="true"><div class="top"><span class="ava"></span><div><b>fictieve.tiktok</b><small>Fictieve TikTok-post</small></div></div><div class="pc"><strong>“8 op de 10 leerlingen leren beter met muziek.”</strong></div><div class="react"><span>♥ 12,4K</span><span>💬 892</span><span>➤</span></div><div class="cm"><b>380.000</b> weergaven. Een koptelefoonmerk sponsort de post.</div><div class="fb"><span>Delen</span><span>Checken</span></div><span class="stamp">Check nodig</span></div></div></div></div></header>
+<nav aria-label="Lesonderdelen"><div class="wrap"><a href="#start">Redactiechallenge</a><a href="#college">Opdracht 1</a><a href="#bronnen">Opdracht 2</a><span id="score" aria-live="polite">0/6 checks gehaald</span></div></nav>
+<main class="wrap">
+<section id="start"><span class="tag">Start · 3 minuten · tweetallen</span><h2>Zou jij deze claim delen?</h2><p>Kies eerst zelf. Bespreek daarna welk bewijs jullie van de creator willen zien. Alle gegevens in dit oefendossier zijn verzonnen.</p>
+<fieldset data-answer="1"><legend>1. Wat is je sterkste eerste stap?</legend><div class="options"><button type="button" data-msg="Weergaven vertellen je hoeveel mensen de post zagen.">De weergaven tellen</button><button type="button" data-msg="Juist. Zoek wie de claim heeft onderzocht, bij welke leerlingen en hoe ‘beter leren’ is vastgesteld.">De oorspronkelijke bron achter het cijfer zoeken</button><button type="button" data-msg="Reacties kunnen ideeën opleveren. Uit reacties alleen blijkt niet hoe het cijfer is gemeten.">De reacties lezen</button></div><p class="feedback" aria-live="polite"></p></fieldset>
+<details><summary>Open bewijs A · De poll van de creator</summary><p>Tien zelfgekozen volgers reageerden op ‘Vind je studeren met muziek fijner?’ Acht kozen ja. Er was geen toets of meting van hun leerprestaties.</p></details>
+<details><summary>Open bewijs B · De nieuwssite</summary><p>Een nieuwssite neemt het cijfer over en linkt alleen naar dezelfde TikTok-post. De site heeft geen eigen gegevens verzameld.</p></details>
+<details><summary>Open bewijs C · Een onderzoek</summary><p>Een onderzoeksteam verdeelde 120 brugklassers door loting over twee groepen. Eén groep las in stilte, de andere met instrumentale muziek. De groepen scoorden ongeveer gelijk op één leestoets direct daarna.</p></details>
+<fieldset data-answer="2"><legend>2. Welke kop past bij bewijs A?</legend><div class="options"><button type="button" data-msg="De poll heeft voorkeur gemeten. Een conclusie over cijfers gaat verder dan het bewijs.">Muziek verbetert schoolcijfers</button><button type="button" data-msg="De tien volgers vormen geen steekproef waarmee je iets over alle leerlingen kunt zeggen.">80% van alle leerlingen studeert liever met muziek</button><button type="button" data-msg="Juist. Deze kop noemt wie heeft gereageerd en wat de poll meet.">Acht van tien reagerende volgers studeren liever met muziek</button></div><p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="0"><legend>3. Bevestigt bewijs B het cijfer onafhankelijk?</legend><div class="options"><button type="button" data-msg="Juist. Een tweede publicatie kan teruggaan op dezelfde eerste bron.">Nee, beide publicaties steunen op dezelfde poll</button><button type="button" data-msg="Zoek uit waarop beide publicaties hun informatie baseren. Hier gebruiken ze dezelfde poll.">Ja, twee websites noemen het cijfer</button></div><p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="1"><legend>4. Hoe bruikbaar is C voor de vraag ‘Helpt muziek havo 3 om woordjes langer te onthouden?’</legend><div class="options"><button type="button" data-msg="Vergelijk de leerlingen, taak en meetmoment. Dit onderzoek test kortetermijnprestaties bij een andere taak.">Helemaal bruikbaar, er deden 120 leerlingen mee</button><button type="button" data-msg="Juist. De loting helpt bij het vergelijken van de groepen. Voor woordjes, havo 3 en de langere termijn zoek je aanvullende bronnen.">Deels bruikbaar, het onderzoekt iets verwants</button></div><p class="feedback" aria-live="polite"></p></fieldset>
+<div class="grid"><article class="card"><h3>Betrouwbaar?</h3><p>Wie is de maker? Wat is het doel? Waarop is de claim gebaseerd? Kan een onafhankelijke bron die onderbouwen?</p></article><article class="card"><h3>Bruikbaar?</h3><p>Welke deelvraag beantwoord je ermee? Let op de datum, onderzochte groep, plaats en wat er echt gemeten is.</p></article></div>
+</section>
+<section id="college"><span class="tag">Opdracht 1 · College en kijkvragen</span><h2>Waarom moet je niet geloven wat in de krant staat?</h2><p>Bekijk het college van prof. dr. Cees Hamelink bij de Universiteit van Nederland. Noteer bij minstens twee antwoorden een tijdcode en beschrijf wat je daar hoorde. Zet de video gerust even stil.</p>
+<p><a class="action" href="https://www.universiteitvannederland.nl/college/waarom-moet-je-niet-geloven-wat-in-de-krant-staat" target="_blank" rel="noopener">Open het college ↗</a> · <a href="https://www.youtube.com/watch?v=_tf1FA3gqWE" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.universiteitvannederland.nl/podcast/waarom-moet-je-niet-geloven-wat-in-de-krant-staat" target="_blank" rel="noopener">Luisterversie</a></p>
+<label for="q1">1. Waarom kan nieuws misleidend worden gebracht? Geef meerdere redenen en leg ze uit.</label><textarea id="q1"></textarea>
+<label for="q2">2. Welke vijf W-vragen gebruiken journalisten volgens Hamelink?</label><textarea id="q2"></textarea>
+<label for="q3">3. Wat is het gevaar als journalisten per se alle vijf de vragen willen beantwoorden?</label><textarea id="q3"></textarea>
+<label for="q4">4. Waar heeft goede journalistiek volgens Hamelink uiteindelijk behoefte aan?</label><textarea id="q4"></textarea>
+<label for="q5">5. Beantwoord de hoofdvraag in je eigen woorden. Gebruik één voorbeeld uit het college.</label><textarea id="q5"></textarea>
+<details><summary>Vastgelopen? Open de kijkhints</summary><p>Let bij vraag 1 op het belang van de mensen die een verhaal verspreiden. Zoek bij vraag 3 wat een journalist kan doen als bepaalde informatie nog ontbreekt. Luister bij vraag 4 naar de afsluiting en noteer Hamelinks precieze punt.</p></details>
+<details><summary>Controleer je vijf W-vragen</summary><p>Wie? Wat? Waar? Wanneer? Waarom?</p></details>
+<p>Plak je antwoorden in Word. Sla het document op als <b>Opdracht 1</b> in je portfoliomap <b>Module 2</b>.</p><button type="button" data-copy="college">Kopieer antwoorden voor Word</button><p class="feedback" aria-live="polite"></p>
+</section>
+<section id="bronnen"><span class="tag">Opdracht 2 · Boeken en artikelen</span><h2>Vind drie bronnen voor jouw werkstuk</h2><ol><li>Kies een deelvraag uit module 1. Maak drie zoektermen en probeer een synoniem of Engelse term.</li><li>Zoek een boek via <a href="https://books.google.com/" target="_blank" rel="noopener">Google Books</a> of de <a href="https://www.bibliotheek.nl/catalogus.html" target="_blank" rel="noopener">bibliotheekcatalogus</a>. Zoek artikelen via <a href="https://scholar.google.com/" target="_blank" rel="noopener">Google Scholar</a> of gebruik in Google bijvoorbeeld <code>muziek concentratie scholieren filetype:pdf</code>.</li><li>Open of leen de bron en lees het relevante gedeelte. Noteer drie boeken of artikelen die je voor je werkstuk kunt gebruiken.</li></ol>
+<details><summary>Volg het spoor via een bibliografie</summary><p>Een bibliografie of literatuurlijst achter in een boek laat zien welke werken de auteurs hebben gebruikt. In bijvoorbeeld <i>De Oudheid</i> van F.G. Naerebout en H.W. Singor (2009) kun je via de literatuurlijst verder zoeken. Bij een lijst die per onderwerp is ingedeeld begin je bij het thema van jouw deelvraag.</p><p>Kies twee veelbelovende titels uit één literatuurlijst. Zoek ze op auteur en exacte titel in een bibliotheekcatalogus. Bekijk bij een boek de inhoudsopgave en bij een artikel de samenvatting. Beslis daarna of de volledige tekst bruikbaar is.</p></details>
+<fieldset data-answer="1"><legend>5. Je vindt een pdf zonder auteur en datum. Wat doe je?</legend><div class="options"><button type="button" data-msg="Pdf is een bestandsformaat. Iedereen kan een pdf publiceren.">Gebruiken, want het is een pdf</button><button type="button" data-msg="Juist. Zoek de oorspronkelijke publicatie en beoordeel wie verantwoordelijk is voor de tekst.">Titel opzoeken en maker, datum en onderbouwing controleren</button></div><p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="0"><legend>6. Bron 2 citeert alleen bron 1 voor jouw belangrijkste cijfer. Wat mist nog?</legend><div class="options"><button type="button" data-msg="Juist. Zoek gegevens die onafhankelijk van bron 1 zijn verzameld. Vergelijk ook de onderzoeksgroep en meetmethode.">Onafhankelijke onderbouwing voor dat cijfer</button><button type="button" data-msg="Een extra link helpt bij terugvinden. Controleer daarnaast waar de gegevens oorspronkelijk vandaan komen.">Alleen een extra link in de bronnenlijst</button></div><p class="feedback" aria-live="polite"></p></fieldset>
+<label for="deelvraag">Mijn deelvraag en zoektermen</label><textarea id="deelvraag"></textarea>
+<div id="bronkaarten"></div>
+<label for="keuze">Welke bron helpt je het meest? Leg uit waarom en benoem één beperking.</label><textarea id="keuze"></textarea>
+<details><summary>Extra uitdaging · Laat je klasgenoot jouw bron controleren</summary><p>Wijs de sterkste claim aan in je beste bron. Geef je klasgenoot de link of titel en de pagina of paragraaf. Laat diegene terugzoeken waarop de claim is gebaseerd en beslissen of er een tweede onafhankelijke bron nodig is.</p></details>
+<p>Plak je bronnenonderzoek in Word. Sla het op als <b>Opdracht 2</b> in je portfoliomap <b>Module 2</b>.</p><button type="button" data-copy="bronnen">Kopieer bronnenonderzoek voor Word</button><p class="feedback" aria-live="polite"></p>
+</section><div id="klaar" role="status" hidden><span aria-hidden="true">🎉</span> Alle checks gehaald. Goed gecheckt, redactie!</div></main>
+<script>
+const questions = [...document.querySelectorAll('[data-answer]')];
+const solved = new Set();
+for (const question of questions) {
+  const options = [...question.querySelectorAll('button')];
+  const feedback = question.querySelector('.feedback');
+  options.forEach((button, index) => {
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => {
+      const correct = index === Number(question.dataset.answer);
+      options.forEach(option => { option.setAttribute('aria-pressed', String(option === button)); if (option === button) option.dataset.result = correct ? 'goed' : 'fout'; else delete option.dataset.result; });
+      feedback.textContent = button.dataset.msg;
+      feedback.dataset.correct = String(correct);
+      if (correct) solved.add(question);
+      else solved.delete(question);
+      document.querySelector('#score').textContent = solved.size + '/' + questions.length + ' checks gehaald';
+      document.querySelector('nav').style.setProperty('--prog', (solved.size / questions.length * 100) + '%');
+      document.querySelector('#klaar').hidden = solved.size !== questions.length;
+    });
+  });
+}
+const prompts = [
+  'Auteur, jaar, titel en uitgever of tijdschrift. Noteer ook de link, DOI of ISBN.',
+  'Betrouwbaarheid. Wie is de maker, wat is het doel en welk bewijs kun je controleren?',
+  'Bruikbaarheid. Welke passage helpt bij jouw deelvraag? Geef de pagina of paragraaf en leg het verband uit.'
+];
+for (let number = 1; number <= 3; number++) {
+  const card = document.createElement('fieldset');
+  card.className = 'card';
+  const legend = document.createElement('legend');
+  legend.textContent = 'Bron ' + number;
+  card.append(legend);
+  prompts.forEach((prompt, index) => {
+    const field = document.createElement('textarea');
+    field.id = 'bron-' + number + '-' + index;
+    const label = document.createElement('label');
+    label.htmlFor = field.id;
+    label.textContent = prompt;
+    card.append(label, field);
+  });
+  document.querySelector('#bronkaarten').append(card);
+}
+for (const button of document.querySelectorAll('[data-copy]')) {
+  button.addEventListener('click', async () => {
+    const section = document.getElementById(button.dataset.copy);
+    const status = button.nextElementSibling;
+    const fields = [...section.querySelectorAll('textarea[id]')].filter(field => field.value.trim());
+    if (!fields.length) {
+      status.textContent = 'Vul eerst minstens één antwoord in.';
+      return;
+    }
+    const output = fields.map(field => {
+      const title = field.closest('.card')?.querySelector('legend')?.textContent;
+      return [title, field.labels[0].textContent, field.value.trim()].filter(Boolean).join('\n');
+    }).join('\n\n');
+    try {
+      await navigator.clipboard.writeText(output);
+      status.textContent = 'Gekopieerd. Plak je tekst in Word.';
+    } catch {
+      const fallback = document.createElement('textarea');
+      fallback.value = output;
+      fallback.readOnly = true;
+      fallback.setAttribute('aria-label', 'Tekst voor Word');
+      status.replaceChildren('Druk op Ctrl+C of ⌘C en plak de selectie in Word.', fallback);
+      fallback.focus();
+      fallback.select();
+    }
+  });
+}
+</script><footer style="padding:1rem;text-align:center;background:#eee8ff;color:#26223d">Terug naar de lessenreeks: <a style="color:#5031ad" href="../havo3/">HAVO 3</a> · <a style="color:#5031ad" href="../vwo3/">VWO 3</a></footer></body></html>

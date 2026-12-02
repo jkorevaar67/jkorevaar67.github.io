@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WON · Onderzoekend leren | Wiznova</title>
+<meta name="description" content="Doe een voorspelling, verzamel gegevens en trek je eigen conclusie. Start een WON-onderzoek bij Wiznova.">
+<link rel="icon" href="/favicon.ico">
+<style>
+*{box-sizing:border-box}
+:root{color:#26223d;background:#faf9ff;font:17px/1.6 system-ui,sans-serif;--accent:#5031ad;--ink:#26223d;--line:#ded7ef;--tint:#eee8ff}
+body{margin:0}
+a{color:var(--accent);text-underline-offset:.2em}
+:focus-visible{outline:3px solid #633ed7;outline-offset:4px}
+.wrap{width:min(1080px,calc(100% - 2rem));margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1.4rem;padding:1rem 0}
+.brand{font-weight:800;display:inline-flex;align-items:center;gap:.5rem;margin-right:auto;text-decoration:none;color:var(--ink)}
+nav [aria-current]{font-weight:800}
+.hero{background:linear-gradient(125deg,#ede4ff,#fff0e4);padding:clamp(2rem,7vw,5rem) 0}
+h1,h2,h3{line-height:1.13;text-wrap:balance}
+h1{font-size:clamp(2.6rem,7vw,5.4rem);max-width:13ch;letter-spacing:-.06em;margin:.2em 0}
+h2{font-size:clamp(1.7rem,4vw,2.7rem);letter-spacing:-.035em;margin:.3em 0}
+h3{margin:.5em 0}
+p{margin:.65em 0}
+.hero p{max-width:60ch}
+.label{font-weight:750;color:var(--accent)}
+.button,button{display:inline-block;background:var(--accent);color:white;border:0;border-radius:.65rem;padding:.65rem 1rem;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+button:disabled{opacity:.65;cursor:default}
+section.wrap{padding:2.5rem 0 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:1rem;padding:clamp(1rem,3vw,1.6rem);min-width:0}
+textarea{display:block;width:100%;margin:.35rem 0 1rem;border:1px solid #82739f;border-radius:.5rem;padding:.6rem;font:inherit;resize:vertical;color:inherit}
+input[type=range]{width:100%;accent-color:var(--accent);margin:.65rem 0}
+figure{margin:.8rem 0}
+svg{display:block;width:100%;max-height:160px;background:#f6f1ff;border-radius:.6rem}
+figcaption{font-size:.92em;margin-top:.4rem}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.4rem;border-bottom:1px solid var(--line)}
+caption{text-align:left;font-weight:750}
+summary{cursor:pointer;color:var(--accent);font-weight:700}
+details{margin:.8rem 0}
+.groep-keuze{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1rem;max-width:38rem;margin-top:1rem}
+.groep-keuze label{font-weight:750}
+.groep-keuze select{display:block;width:100%;margin-top:.35rem;padding:.65rem;border:1px solid #82739f;border-radius:.65rem;background:white;color:var(--ink);font:inherit}
+#won-lessen{margin-top:1rem}
+#won-lijst li{margin:.5rem 0}
+footer{padding:2rem 0;margin-top:2rem;background:var(--tint)}
+@media(max-width:680px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><nav class="wrap" aria-label="Hoofdnavigatie">
+<a class="brand" href="/"><img src="/wiznova-icon-v3.png" width="36" height="36" alt="">Wiznova</a>
+<a href="#groepen">Kies je klas</a><a href="/won/" aria-current="page">WON</a>
+</nav></header>
+<main>
+<div class="hero"><div class="wrap">
+<p class="label">WON · Wetenschapsoriëntatie</p>
+<h1>Wat gebeurt er als je het test?</h1>
+<p>Bij onderzoekend leren begin je met een vraag. Je voorspelt wat er gebeurt, verzamelt gegevens en gebruikt die om je antwoord te onderbouwen.</p>
+<a class="button" href="#groepen">Kies je groep ↓</a>
+</div></div>
+<section class="wrap" id="groepen" aria-labelledby="groep-titel">
+<h2 id="groep-titel">Kies je groep</h2>
+<div class="groep-keuze">
+<label for="won-niveau">Niveau
+<select id="won-niveau">
+<option value="">Kies je niveau</option>
+<option value="mavo">MAVO</option>
+<option value="havo">HAVO</option>
+<option value="vwo">VWO</option>
+</select>
+</label>
+<label id="won-jaar-veld" for="won-jaar" hidden>Leerjaar
+<select id="won-jaar">
+<option value="">Kies je leerjaar</option>
+<option value="1">Leerjaar 1</option>
+<option value="2">Leerjaar 2</option>
+<option value="3">Leerjaar 3</option>
+</select>
+</label>
+</div>
+<section id="won-lessen" class="card" hidden aria-labelledby="won-les-titel">
+<h3 id="won-les-titel"></h3>
+<p id="won-melding" role="status"></p>
+<p id="won-reeks" hidden><a id="won-reeks-link" class="button">Open de lessenreeks Kritisch bronnenonderzoek →</a></p>
+<ul id="won-lijst" hidden></ul>
+</section>
+</section>
+<section class="wrap" id="schooltuin" aria-labelledby="tuin">
+<p class="label">Wiskunde · Voorspellen, registreren en vergelijken</p>
+<h2 id="tuin">Hoe groot kan je schooltuin worden?</h2>
+<p>Voor een rechthoekige schooltuin heb je precies <strong>24 meter hek</strong> voor alle vier de kanten. De zijden zijn hele meters. Welke afmetingen geven de grootste oppervlakte?</p>
+<div class="grid">
+<div class="card">
+<h3>Voorspel en test</h3>
+<label for="voorspelling">Welke twee zijden verwacht je? Leg uit waarom.</label>
+<textarea id="voorspelling" rows="2"></textarea>
+<label for="breedte">Korte zijde in meters</label>
+<input id="breedte" type="range" min="1" max="6" value="1" aria-describedby="afmetingen">
+<figure>
+<svg viewBox="0 0 240 136" role="img" aria-label="Rechthoek op schaal met een raster van één vierkante meter per vakje">
+<defs><pattern id="raster" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#6747b5" stroke-width="1"/></pattern></defs>
+<rect id="vlak" x="21" y="59" width="198" height="18" fill="#d9cbff"/>
+<rect id="rastervlak" x="21" y="59" width="198" height="18" fill="url(#raster)" stroke="#5031ad" stroke-width="2"/>
+</svg>
+<figcaption id="afmetingen" aria-live="polite">1 m × 11 m = 11 m²</figcaption>
+</figure>
+<button id="noteer" type="button">Noteer deze meting</button>
+<p id="status" role="status"></p>
+<noscript><p>Reken de oppervlakte uit voor korte zijden van 1 t/m 6 meter. De twee verschillende zijden zijn samen 12 meter. Noteer je uitkomsten op papier.</p></noscript>
+</div>
+<div class="card">
+<h3>Vergelijk en concludeer</h3>
+<table><caption>Jouw meetresultaten</caption>
+<thead><tr><th scope="col">Kort (m)</th><th scope="col">Lang (m)</th><th scope="col">Oppervlakte (m²)</th></tr></thead>
+<tbody id="metingen"></tbody>
+</table>
+<p>Test alle mogelijkheden voor de korte zijde. Kijk hoe de oppervlakte verandert als de zijden dichter bij elkaar komen.</p>
+<label for="conclusie">Welke tuin wint? Onderbouw je antwoord met minstens twee metingen.</label>
+<textarea id="conclusie" rows="3"></textarea>
+<details><summary>Hint: waarom is 6 meter de bovengrens?</summary><p>De twee zijden zijn samen 12 meter. Is één zijde langer dan 6 meter, dan is de andere zijde korter dan 6 meter.</p></details>
+<details><summary>Controleer je conclusie</summary><p>Bij korte zijden van 1 t/m 6 meter krijg je achtereenvolgens 11, 20, 27, 32, 35 en 36 m². De grootste tuin is een vierkant van 6 bij 6 meter. Dit geldt onder de voorwaarden van deze opdracht.</p></details>
+<p><strong>Verder denken.</strong> Wat verandert er als één kant tegen een muur ligt en daar dus geen hek nodig is?</p>
+</div>
+</div>
+</section>
+<section class="wrap" id="vervolg" aria-labelledby="zelf">
+<h2 id="zelf">Onderzoek iets in je eigen omgeving</h2>
+<div class="grid">
+<article class="card">
+<h3>Welke papieren brug draagt het meest?</h3>
+<p>Leg papier tussen twee even hoge stapels boeken. Vergelijk een plat vel, een vel met omgevouwen randen en een harmonica. Houd de papiersoort en afstand gelijk.</p>
+<p>Voorspel welke vorm wint. Voeg steeds op dezelfde plek gelijke munten toe en noteer hoeveel de brug draagt voordat hij inzakt. Maak per vorm drie nieuwe bruggen en bespreek eventuele verschillen tussen de metingen.</p>
+</article>
+<article class="card">
+<h3>Van nieuwsgierigheid naar eigen onderzoek</h3>
+<ol>
+<li>Schrijf op wat je opvalt en stel een vraag die je kunt testen.</li>
+<li>Voorspel de uitkomst en leg uit waarom.</li>
+<li>Kies wat je verandert, wat je meet en wat je gelijk houdt.</li>
+<li>Noteer en vergelijk je gegevens. Beantwoord je vraag met wat je hebt gevonden.</li>
+<li>Benoem een beperking en bedenk een vervolgvraag.</li>
+</ol>
+</article>
+</div>
+</section>
+</main>
+<footer><div class="wrap"><a href="/">← Terug naar Wiznova</a></div></footer>
+<script>
+const schuif = document.querySelector('#breedte');
+const tabel = document.querySelector('#metingen');
+const noteer = document.querySelector('#noteer');
+const status = document.querySelector('#status');
+const gemeten = new Map();
+
+function afmetingen() {
+  const kort = schuif.valueAsNumber;
+  const lang = 12 - kort;
+  return { kort, lang, oppervlakte: kort * lang };
+}
+
+function toonTuin() {
+  const { kort, lang, oppervlakte } = afmetingen();
+  const x = 120 - lang * 9;
+  const y = 68 - kort * 9;
+  document.querySelector('#afmetingen').textContent = `${kort} m × ${lang} m = ${oppervlakte} m²`;
+  document.querySelector('#raster').setAttribute('patternTransform', `translate(${x} ${y})`);
+  for (const vlak of document.querySelectorAll('#vlak, #rastervlak')) {
+    vlak.setAttribute('x', x);
+    vlak.setAttribute('y', y);
+    vlak.setAttribute('width', lang * 18);
+    vlak.setAttribute('height', kort * 18);
+  }
+  noteer.disabled = gemeten.has(kort);
+  status.textContent = gemeten.has(kort) ? 'Deze meting staat al in je tabel.' : '';
+}
+
+schuif.addEventListener('input', toonTuin);
+noteer.addEventListener('click', () => {
+  const { kort, lang, oppervlakte } = afmetingen();
+  gemeten.set(kort, [kort, lang, oppervlakte]);
+  tabel.replaceChildren();
+  for (const zijde of Array.from(gemeten.keys()).sort((a, b) => a - b)) {
+    const rij = tabel.insertRow();
+    for (const waarde of gemeten.get(zijde)) {
+      rij.insertCell().textContent = waarde;
+    }
+  }
+  status.textContent = `Meting genoteerd. ${gemeten.size} van 6 mogelijkheden getest.`;
+  schuif.focus();
+  noteer.disabled = true;
+});
+
+toonTuin();
+</script>
+<script src="/won/groepen.js?v=3" defer></script>
+</body>
+</html>

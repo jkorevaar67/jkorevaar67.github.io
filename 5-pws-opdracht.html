@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Les 5 · Jouw PWS in de maak | Wiznova</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1c1a3c;--muted:#55527a;--bg:#f7f5ff;--violet:#6f4bff;--link:#5535e0;--pink:#ff5ca8;--sky:#4cc3ff;--lemon:#ffe14d;--mint:#4fe0ae;--coral:#ff7a5a;--lav:#e6e0ff;--line:2.5px solid var(--ink);--fd:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;--fb:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:5.5rem}
+body{margin:0;color:var(--ink);font:1.05rem/1.6 var(--fb);background:var(--bg) radial-gradient(#d6cfff 1.3px,transparent 1.6px) 0 0/26px 26px}
+a{color:var(--link);font-weight:700;text-underline-offset:.2em}
+a:focus-visible,button:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+h1,h2,h3{font-family:var(--fd);margin-top:0}p{margin-top:0}
+h2{font-size:clamp(1.8rem,4.5vw,2.8rem);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:.3rem 0 .7rem}h3{font-size:1.2rem;line-height:1.25}
+.wrap{max-width:1080px;margin:auto}
+header{padding:clamp(1.5rem,5vw,3.5rem) 1.25rem 1.5rem}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.2rem}
+.chip{border:2px solid var(--ink);border-radius:99px;padding:.15rem .85rem;font-weight:700;font-size:.88rem;background:#fff}
+.c1{background:var(--sky)}.c2{background:var(--lemon)}.c3{background:var(--pink)}
+h1{font-size:clamp(2.5rem,7.4vw,5.4rem);line-height:1.05;letter-spacing:-.045em;font-weight:800;margin:0 0 1.5rem}
+.hl{display:inline-block;padding:.02em .22em .08em;border-radius:.2em;border:3px solid var(--ink)}
+.hl1{background:var(--lemon);transform:rotate(-1.5deg)}.hl2{background:var(--mint);transform:rotate(1deg);margin-top:.12em}
+.hero p{max-width:42ch;font-size:1.15rem}
+.cta,button{display:inline-block;background:var(--violet);color:#fff;border:var(--line);border-radius:16px;padding:.75rem 1.3rem;font:800 1.02rem var(--fd);cursor:pointer;text-decoration:none;box-shadow:5px 5px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.cta:hover,button:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}.cta:active,button:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.stage{position:relative;justify-self:center;width:min(100%,320px)}
+.stage:before{content:"";position:absolute;width:210px;height:210px;border-radius:50%;background:var(--pink);border:var(--line);right:-34px;top:-28px}
+.stage:after{content:"";position:absolute;width:120px;height:120px;border-radius:32px;background:var(--sky);border:var(--line);left:-36px;bottom:90px;transform:rotate(14deg)}
+.phone{position:relative;z-index:1;background:#fff;border:var(--line);border-radius:40px;padding:1rem .9rem;box-shadow:9px 9px 0 var(--ink)}
+.phone:before{content:"";display:block;width:72px;height:8px;border-radius:99px;background:var(--ink);margin:0 auto .8rem}
+.top{display:flex;gap:.6rem;align-items:center;font-size:.85rem;line-height:1.2;margin-bottom:.7rem}.top small{display:block;color:var(--muted)}
+.ava{width:38px;height:38px;border-radius:50%;border:2px solid var(--ink);background:linear-gradient(135deg,var(--lemon),var(--pink))}
+.pc{background:var(--lav);border:2px solid var(--ink);border-radius:22px;padding:1.1rem}
+.pc strong{display:block;font:800 1.9rem/1.05 var(--fd);letter-spacing:-.03em;margin-bottom:.5rem}.pc span{font-size:.85rem;color:var(--muted)}
+.react{display:flex;gap:1rem;font-weight:700;font-size:.9rem;margin:.7rem .2rem}
+.cm{background:#fff;border:2px solid var(--ink);border-radius:16px 16px 16px 4px;padding:.5rem .8rem;font-size:.85rem;margin-bottom:.8rem}
+.fb{display:flex;gap:.5rem}.fb span{flex:1;text-align:center;border:2px solid var(--ink);border-radius:12px;padding:.35rem;font-weight:800;font-size:.85rem;background:#fff}.fb span:first-child{background:var(--violet);color:#fff}
+.stamp{position:absolute;z-index:2;right:-18px;top:5.6rem;background:var(--lemon);border:var(--line);border-radius:12px;padding:.25rem .8rem;font:800 1.05rem var(--fd);transform:rotate(8deg);animation:stamp .5s .5s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes stamp{from{transform:rotate(-12deg) scale(2.2);opacity:0}to{transform:rotate(8deg) scale(1);opacity:1}}
+.cap{margin:1.6rem 0 0;font-size:.95rem;text-align:center}
+nav{position:sticky;top:.6rem;z-index:5;padding:0 1rem}
+nav .wrap{display:flex;align-items:center;gap:.3rem;overflow:auto;border:var(--line);border-radius:99px;padding:.35rem .45rem;background:linear-gradient(90deg,var(--mint) var(--prog,0%),#fff var(--prog,0%));box-shadow:4px 4px 0 var(--ink)}
+nav a{white-space:nowrap;padding:.3rem .8rem;border-radius:99px;color:var(--ink);text-decoration:none}nav a:hover{background:var(--lemon)}
+#voortgang{margin-left:auto;white-space:nowrap;font-size:.88rem;font-weight:800;padding:0 .6rem}
+main{padding:1rem 1rem 3rem}
+section{margin:1.6rem 0 2.2rem;background:var(--tint,#fff);border:var(--line);border-radius:30px;padding:clamp(1.2rem,4vw,2.4rem);box-shadow:8px 8px 0 var(--pop,var(--ink))}
+#start{--tint:#fff7c2;--pop:var(--lemon)}#citeren{--tint:#d9f2ff;--pop:var(--sky)}#parafraseren{--tint:#ffdcec;--pop:var(--pink)}#portfolio{--tint:#d2f7e8;--pop:var(--mint)}#verwijzen{--tint:var(--lav);--pop:var(--violet)}
+.pill{display:inline-block;font-size:.85rem;font-weight:800;background:var(--pop);border:2px solid var(--ink);border-radius:99px;padding:.15rem .8rem;transform:rotate(-2deg)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.card,.question{background:#fff;border:2px solid var(--ink);border-radius:22px;padding:1.1rem 1.2rem}.card p:last-child{margin-bottom:0}
+.source{position:relative;background:#fff;border:2px solid var(--ink);border-radius:20px;padding:1rem 1.2rem 1rem 1.7rem;margin:1rem 0;overflow:hidden}
+.source:before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:var(--pop);border-right:2px solid var(--ink)}
+blockquote{margin:.4rem 0 .6rem;font:700 1.3rem/1.35 var(--fd)}
+.question{margin:1rem 0}
+.choices{display:grid;gap:.6rem;counter-reset:o}
+.choices button{display:flex;gap:.7rem;align-items:flex-start;width:100%;text-align:left;background:#fff;color:var(--ink);font:600 1rem/1.4 var(--fb);border-radius:16px;padding:.7rem .9rem;box-shadow:3px 3px 0 var(--ink)}
+.choices button:before{counter-increment:o;content:counter(o,upper-alpha);flex:none;width:1.9rem;height:1.9rem;border-radius:50%;border:2px solid var(--ink);background:var(--lav);display:grid;place-items:center;font:800 .9rem var(--fd)}
+.choices button[data-result=goed]{background:var(--mint)}.choices button[data-result=goed]:before{content:"✓";background:#fff}
+.choices button[data-result=fout]{background:#ffd3c7;animation:wig .35s}.choices button[data-result=fout]:before{content:"✕";background:#fff}
+@keyframes wig{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.feedback{margin:.7rem 0 0;font-weight:600;border-radius:16px 16px 16px 4px;padding:.6rem .9rem}.feedback:empty{padding:0;margin:0}
+.feedback[data-state=goed]{background:#d2f7e8;border:2px solid var(--ink)}.feedback[data-state=probeer]{background:#ffe8e1;border:2px solid var(--ink)}
+details{margin:.8rem 0;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:.65rem 1rem}
+summary{cursor:pointer;font-weight:800;list-style:none;display:flex;justify-content:space-between;gap:1rem}summary::-webkit-details-marker{display:none}
+summary:after{content:"+";flex:none;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--pop,var(--lemon));border:2px solid var(--ink);display:grid;place-items:center;line-height:1}
+details[open] summary:after{content:"–"}details p{margin:.6rem 0 .1rem}
+label{display:block;font-weight:800;margin:.7rem 0 .3rem}
+textarea{display:block;width:100%;resize:vertical;min-height:5rem;border:2px solid var(--ink);border-radius:16px;padding:.7rem .8rem;font:inherit;color:var(--ink);background:#fff}
+.small{font-size:.9rem;color:var(--muted)}.refs li{margin:.5rem 0}
+#klaar{display:flex;gap:.7rem;align-items:center;justify-content:center;background:var(--lemon);border:var(--line);border-radius:24px;padding:1rem;font:800 1.3rem var(--fd);box-shadow:6px 6px 0 var(--ink);animation:stamp .5s both}#klaar[hidden]{display:none}
+footer{padding:0 1rem 2.5rem}
+@media(max-width:760px){.hero,.grid{grid-template-columns:1fr}.stage{margin-top:1rem;width:min(86%,300px)}#voortgang{padding-right:1rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+#route{--tint:#fff7c2;--pop:var(--lemon)}
+#bronnen{--tint:#d9f2ff;--pop:var(--sky)}
+#schrijven{--tint:#ffdcec;--pop:var(--pink)}
+#publiceren{--tint:#d2f7e8;--pop:var(--mint)}
+#route ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem;list-style:none;padding:0}
+#route li{background:white;border:2px solid var(--ink);border-radius:16px;padding:.7rem;line-height:1.35}
+#route li b{display:block;margin-bottom:.3rem}
+label{display:block;font-weight:700;margin:.55rem 0 .2rem}
+input[type=text],textarea{display:block;width:100%;padding:.55rem .7rem;border:2px solid var(--ink);border-radius:12px;background:white;font:inherit;color:var(--ink)}
+#tekst{min-height:17rem;font:12pt/1.5 Arial,sans-serif}
+#apa{min-height:9rem}
+.check label{display:flex;align-items:baseline;gap:.45rem;font-weight:600}
+input[type=checkbox]{accent-color:var(--link)}
+.counter{font-weight:800}
+.pc{overflow-wrap:anywhere}
+.paper h1,.paper h2{color:#111;transform:none}
+@media(max-width:740px){#route ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.paper{font:12pt/1.4 Arial,sans-serif;color:#111;overflow-wrap:anywhere}.paper h1,.paper h2{font:bold 12pt Arial,sans-serif;letter-spacing:normal;margin:0 0 .65em}.paper p{margin:0 0 .65em}.paper .entry{padding-left:1.27cm;text-indent:-1.27cm}.paper .quote{margin-left:1.27cm;line-height:2}.paper p,.paper div{white-space:pre-wrap}#printout{display:none}@page{size:A4;margin:2.2cm}@media print{body{background:white}body>*{display:none!important}body>#printout{display:block!important}#printout h2{break-after:avoid}}
+</style></head>
+<body>
+<header><div class="wrap hero">
+<div><div class="chips"><span class="chip c1">HAVO 3 / VWO 3</span><span class="chip c2">Les 5</span><span class="chip c3">Opdracht 7</span></div>
+<h1><span class="hl hl1">Jouw PWS</span><br><span class="hl hl2">in de maak</span></h1>
+<p>Welke deelvraag uit jouw profielwerkstuk kun je nu al beantwoorden? Schrijf een eerste versie van een PWS-onderdeel en lever die in als Opdracht 7. Volgende periode gebruik je die tekst bij het afmaken van je PWS.</p>
+<a class="cta" href="#route">Start met je eigen PWS ↓</a></div>
+<div class="stage"><div class="phone"><div class="top"><div class="ava" aria-hidden="true"></div><div><b>Mijn PWS</b><small>Werkversie · inlevering volgende periode</small></div></div>
+<div class="pc"><strong id="projectvraag">Jouw deelvraag komt hier</strong><span>Vandaag schrijf je het antwoord op één A4 in Arial 12.</span></div>
+<div class="react"><span>Bronnencheck</span><span>APA 7</span></div>
+<div class="cm">Kan een klasgenoot jouw bewijs in 30 seconden terugvinden?</div>
+<div class="fb"><span>Vandaag · Opdracht 7</span><span>Straks · PWS</span></div></div>
+<span class="stamp" aria-hidden="true">PWS</span></div>
+</div></header>
+<nav aria-label="Lesstappen"><div class="wrap"><a href="#route">Planning</a><a href="#bronnen">Bronnencheck</a><a href="#schrijven">Schrijven</a><a href="#publiceren">Inleveren</a><span id="voortgang" aria-live="polite">0/5 gecontroleerd</span></div></nav>
+<main class="wrap">
+<section id="route"><span class="pill">55 minuten werktijd</span><h2>Van deelvraag naar PWS-tekst</h2>
+<p>Open je PWS-document en pak je deelvragen en bronnen uit de eerdere opdrachten erbij. Werk met je eigen onderwerp.</p>
+<ol><li><b>12 min · Bronnencheck</b>Kies je deelvraag en zoek twee passages die helpen bij je antwoord. Controleer waar de informatie vandaan komt.</li>
+<li><b>20 min · Schrijven</b>Schrijf je antwoord met bronverwijzingen. Sluit af met een conclusie die past bij het bewijs.</li>
+<li><b>13 min · APA en peercheck</b>Maak je APA-lijst. Ruil je tekst met een klasgenoot en test samen of de bronnen terug te vinden zijn.</li>
+<li><b>10 min · Revisie en PDF</b>Verwerk de feedback, controleer je A4 en zet het bestand bij Opdracht 7 in je portfolio.</li></ol>
+<details><summary>Eerder klaar? Test de sterkste claim in je antwoord</summary><p>Zoek een onafhankelijke bron die jouw belangrijkste claim bevestigt, nuanceert of tegenspreekt. Vergelijk wat beide bronnen precies onderzochten. Scherp je antwoord aan en voeg een verwijzing toe als je de nieuwe bron gebruikt.</p></details>
+</section>
+<section id="bronnen"><span class="pill">12 minuten</span><h2>Welke bronnen helpen je echt?</h2><p>Kies één deelvraag van je PWS uit Module 1. Gebruik geschikte bronnen uit opdracht 2 en 3 of zoek gericht verder. Kies minstens twee passages om naast elkaar te leggen. Dat mogen passages uit dezelfde bron zijn als elke passage iets anders bijdraagt. Controleer wie de informatie publiceerde, waarop die is gebaseerd en welk deel van jouw vraag ermee wordt beantwoord.</p>
+<div class="grid"><div><label for="naam">Naam</label><input id="naam" type="text" data-save autocomplete="off"></div><div><label for="klas">Klas</label><input id="klas" type="text" data-save autocomplete="off"></div></div>
+<label for="deelvraag">Mijn deelvraag uit Module 1</label><input id="deelvraag" type="text" data-save>
+<details open><summary>Bronnencheck · Klad voor je eigen voorbereiding</summary><p>Noteer bij iedere bron de maker, de vindplaats en wat de bron precies aantoont. Als twee publicaties hetzelfde onderzoek overschrijven, tellen ze als één onderbouwing voor die claim. Twijfel je over een bron? Zoek een onafhankelijke bron die dezelfde vraag behandelt.</p>
+<label for="klad">Welke bronnen gebruik ik en waarom?</label><textarea id="klad" data-save placeholder="Bron, relevante pagina of passage, betrouwbaar omdat…, bruikbaar omdat…"></textarea><p class="small">Je klad gaat niet mee in het inleverbestand.</p></details>
+</section>
+<section id="schrijven"><span class="pill">20 minuten</span><h2>Schrijf een onderdeel van je PWS</h2><ol><li>Vertel kort wat je onderzoekt. Geef vervolgens je antwoord in een paar alinea’s.</li><li>Parafraseer informatie in je eigen woorden. Gebruik een kort letterlijk citaat als de precieze formulering iets toevoegt. Gebruik dubbele aanhalingstekens bij een kort citaat.</li><li>Annoteer elke overgenomen passage op de plek waar je die gebruikt. Noteer auteur en jaar en voeg waar mogelijk de precieze pagina, alinea of tijdcode toe. Bij een letterlijk citaat hoort altijd een vindplaats.</li><li>Sluit af met een direct antwoord op je deelvraag. Benoem een beperking als je bronnen geen volledig antwoord geven.</li></ol>
+<details><summary>Bekijk hoe je twee bronnen in één alinea verwerkt</summary><p class="small">Verzonnen oefenvoorbeeld over muziek en leren.</p><p>De Vries (2025, p. 8) zag dat een groep leerlingen met instrumentale muziek evenveel woorden onthield als een groep in stilte. Smit (2026, p. 4) omschrijft studeren met muziek als “prettig voor een deel van de leerlingen”. Samen laten deze bronnen zien dat iets prettig vinden nog geen betere leerprestatie aantoont.</p><p>In de eerste zin staat een parafrase, in de tweede een letterlijk citaat. De slotzin is een eigen conclusie op basis van beide bronnen.</p></details>
+<label for="tekst">Mijn antwoord op de deelvraag</label><textarea id="tekst" data-save placeholder="Laat een lege regel tussen je alinea’s. Zet de verwijzing direct bij de passage waarop die slaat."></textarea>
+<p id="woorden" class="small" aria-live="polite">0 woorden in je antwoord</p>
+<details><summary>Hoe maak ik een blokcitaat van 40 woorden of meer?</summary><p>Zet het citaat in een losse alinea zonder aanhalingstekens. Begin die alinea met <b>&gt;</b> en een spatie. In de afdrukversie springt het citaat automatisch in en krijgt het dubbele regelafstand. Zet de verwijzing achter het afsluitende leesteken.</p></details>
+<span class="pill">13 minuten met de peercheck</span><h3>APA-bronnenlijst</h3><p>Vermeld alle bronnen die je echt hebt gebruikt, op alfabetische volgorde van auteur of organisatie. Zet iedere bron op een nieuwe regel.</p>
+<details><summary>Bekijk drie APA-modellen</summary><p><b>Boek</b> · Achternaam, X. (Jaar). <i>Titel van het boek</i>. Uitgever.</p><p><b>Online krantenartikel</b> · Achternaam, X. (Jaar, dag maand). Titel van het artikel. <i>Krant</i>. URL</p><p><b>Webpagina</b> · Auteur of organisatie. (Jaar, dag maand). <i>Titel van de pagina</i>. Website. URL</p><p>Bij een webpagina met dezelfde organisatie als auteur én websitenaam staat die naam één keer. Geen datum? Schrijf z.d.</p></details>
+<label for="apa">Mijn bronnenlijst</label><textarea id="apa" data-save placeholder="Schrijf één bron per regel. Zet *sterretjes* rond het deel dat cursief moet."></textarea>
+<p class="small">Zet <code>*sterretjes*</code> rond tekst die cursief moet zijn. Bij het afdrukken krijgen bronvermeldingen een hangende inspringing.</p>
+</section>
+<section id="publiceren"><span class="pill">10 minuten</span><h2>Controleer en lever in</h2>
+<div class="card"><h3>Peercheck · Kan je klasgenoot je bewijs vinden?</h3><ol><li>Ruil je concepttekst, inclusief je bronnenlijst. Kies allebei één uitspraak om te controleren.</li><li>Volg de korte verwijzing naar de bronnenlijst. Probeer de precieze passage binnen 30 seconden terug te vinden. Zeg welke informatie ontbreekt als dat niet lukt.</li><li>Bespreek of de bron de uitspraak echt ondersteunt. Pas vervolgens minstens één zin, verwijzing of bronvermelding aan als de feedback daar aanleiding toe geeft.</li></ol>
+<label for="peer">Wat heb ik gecontroleerd of aangepast na de feedback?</label><textarea id="peer" data-save></textarea><p class="small">Deze werknotitie blijft buiten de PDF.</p></div><div class="check">
+<label><input type="checkbox" id="c1" data-save> Mijn antwoord geeft een duidelijk antwoord op mijn deelvraag uit Module 1.</label>
+<label><input type="checkbox" id="c2" data-save> Ik heb de betrouwbaarheid en bruikbaarheid van mijn bronnen gecontroleerd.</label>
+<label><input type="checkbox" id="c3" data-save> Mijn lezer ziet bij elke overgenomen passage welke bron erbij hoort.</label>
+<label><input type="checkbox" id="c4" data-save> Mijn citaten zijn letterlijk en mijn parafrases zijn in mijn eigen woorden.</label>
+<label><input type="checkbox" id="c5" data-save> Alle verwijzingen in mijn tekst komen terug in mijn APA-bronnenlijst.</label>
+</div><p class="counter" id="controle" aria-live="polite">0 van de 5 gecontroleerd</p>
+<p>Klik op <b>Maak mijn inleverbestand</b>. Kies in het afdrukvenster <b>Opslaan als PDF</b> en controleer of je werk op één A4 past. Zet eventuele browserkop- en voetteksten uit. Sla op als <b>Opdracht 7.pdf</b> en upload het bestand bij <b>Opdracht 7</b> in je portfolio. Bewaar ook je tekst voor je PWS van volgende periode.</p>
+<button type="button" id="maak">Maak mijn inleverbestand</button>
+<p id="status" role="status" class="small"></p>
+</section></main>
+<article id="printout" class="paper" aria-label="Inleverversie"></article>
+<script>
+const field = id => document.getElementById(id);
+const savedFields = [...document.querySelectorAll('[data-save]')];
+const checks = savedFields.filter(element => element.type === 'checkbox');
+const storagePrefix = 'havo3-les5-opdracht7:';
+
+function refresh() {
+  const count = field('tekst').value.trim().split(/\s+/).filter(Boolean).length;
+  field('woorden').textContent = count + (count === 1 ? ' woord' : ' woorden') + ' in je antwoord';
+  const checked = checks.filter(check => check.checked).length;
+  field('controle').textContent = checked + ' van de 5 gecontroleerd';
+  field('voortgang').textContent = checked + '/5 gecontroleerd';
+  field('voortgang').parentElement.style.setProperty('--prog', checked * 20 + '%');
+  field('projectvraag').textContent = field('deelvraag').value.trim() || 'Jouw deelvraag komt hier';
+}
+
+for (const element of savedFields) {
+  const key = storagePrefix + element.id;
+  try {
+    const value = localStorage.getItem(key);
+    if (value !== null) {
+      if (element.type === 'checkbox') element.checked = value === 'true';
+      else element.value = value;
+    }
+  } catch {}
+  element.addEventListener('input', () => {
+    try {
+      localStorage.setItem(key, element.type === 'checkbox' ? String(element.checked) : element.value);
+    } catch {}
+    refresh();
+  });
+}
+refresh();
+
+function addText(parent, tag, text, className = '') {
+  const element = document.createElement(tag);
+  element.className = className;
+  element.textContent = text;
+  parent.append(element);
+  return element;
+}
+
+function addReference(parent, text) {
+  const entry = addText(parent, 'p', '', 'entry');
+  for (const part of text.split(/(\*[^*]+\*)/)) {
+    if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
+      addText(entry, 'i', part.slice(1, -1));
+    } else {
+      entry.append(document.createTextNode(part));
+    }
+  }
+}
+
+function buildPrintout() {
+  const paper = field('printout');
+  paper.replaceChildren();
+  addText(paper, 'h1', 'Les 5 · Opdracht 7 · PWS');
+  addText(paper, 'p', field('naam').value.trim() + ' · ' + field('klas').value.trim());
+  addText(paper, 'h2', field('deelvraag').value.trim());
+  for (const paragraph of field('tekst').value.trim().split(/\n\s*\n/)) {
+    const quote = paragraph.startsWith('> ');
+    addText(paper, 'p', quote ? paragraph.slice(2) : paragraph, quote ? 'quote' : '');
+  }
+  addText(paper, 'h2', 'Bronnenlijst');
+  for (const reference of field('apa').value.split(/\r?\n/).map(line => line.trim()).filter(Boolean)) {
+    addReference(paper, reference);
+  }
+}
+
+field('maak').addEventListener('click', () => {
+  const missing = ['naam', 'klas', 'deelvraag', 'tekst', 'apa'].map(field).find(input => !input.value.trim());
+  if (missing) {
+    field('status').textContent = 'Vul je naam, klas, deelvraag, antwoord en bronnenlijst in.';
+    missing.focus();
+    return;
+  }
+  buildPrintout();
+  field('status').textContent = 'Kies Opslaan als PDF in het afdrukvenster. Upload de PDF daarna zelf in je portfolio.';
+  window.print();
+});
+window.addEventListener('beforeprint', buildPrintout);
+</script><footer style="padding:1rem;text-align:center;background:#eee8ff;color:#26223d">Terug naar de lessenreeks: <a style="color:#5031ad" href="../havo3/">HAVO 3</a> · <a style="color:#5031ad" href="../vwo3/">VWO 3</a></footer></body></html>
