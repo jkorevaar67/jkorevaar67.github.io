@@ -1,5 +1,5 @@
 // Lay out the student's text on A4 canvases, then embed the pages as JPEGs.
-function maakAntwoordPdf(kop, onderdelen) {
+function maakAntwoordPdf(kop, onderdelen, bewijs) {
   const breedte = 595;
   const hoogte = 842;
   const marge = 46;
@@ -82,6 +82,17 @@ function maakAntwoordPdf(kop, onderdelen) {
     ctx.font = '12px sans-serif';
     schrijfRegels(regels(antwoord.trim() || '(niet ingevuld)'), ctx.font, '#24203c');
     y += 10;
+  }
+  if (bewijs) {
+    const beschikbareBreedte = breedte - 2 * marge;
+    const schaal = Math.min(beschikbareBreedte / bewijs.width, 420 / bewijs.height);
+    const beeldHoogte = bewijs.height * schaal;
+    if (y + beeldHoogte + 24 > hoogte - 48) {
+      bewaarPagina();
+      nieuwePagina();
+    }
+    schrijfRegels(['Bijgevoegd bewijs'], 'bold 12px sans-serif', '#5031ad');
+    ctx.drawImage(bewijs, marge, y, bewijs.width * schaal, beeldHoogte);
   }
   bewaarPagina();
 
