@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WON-project Evolutie | Wiznova</title>
+<link rel="stylesheet" href="evolutie.css">
+<script src="pdf.js" defer></script><script src="werkblad.js" defer></script><script src="evolutie.js" defer></script>
+</head>
+<body>
+<header class="wrap top"><a href="../index.html">← WON VWO 1</a><a href="#dossier">Mijn evolutiedossier</a></header>
+<main>
+<section class="hero wrap" aria-labelledby="projecttitel">
+<div class="intro"><p class="label">WETENSCHAPSORIËNTATIE · VWO 1</p><h1 id="projecttitel">Project<br>Evolutie</h1><p class="lede">Van Darwins scheepsjournaal naar jouw eigen mini-museum.</p><p>Vier onderzoeksmissies van 45 minuten. Verzamel bewijs en ontdek wat fossielen, snavels en veren kunnen vertellen over verandering door generaties heen.</p><a class="button" href="#expeditie">Vaar mee op de Beagle ↓</a></div>
+<div class="ocean" aria-hidden="true"><div class="sun"></div><div class="island"></div><div class="boat"><div class="sail sail-a"></div><div class="sail sail-b"></div><div class="mast"></div><div class="hull"></div></div><div class="wave wave-one"></div><div class="wave wave-two"></div><div class="wave wave-three"></div></div>
+</section>
+<nav class="wrap missions" aria-label="Onderzoeksmissies"><a href="#expeditie">Aan boord</a><a href="#fossielen">Fossielenlab</a><a href="#snavels">Snavels onder druk</a><a href="#veren">Van veer naar vogel</a></nav>
+<section id="expeditie" class="wrap mission apple">
+<header><p class="label">EXPEDITIE · OBSERVEREN EN REGISTREREN</p><h2>Aan boord van de Beagle</h2><p>Een museum krijgt twee onbekende vondsten. Kun jij ervoor zorgen dat een onderzoeker over honderd jaar nog begrijpt waar ze vandaan komen?</p></header>
+<div class="split"><div class="steps">
+<article><b>0–8 min</b><h3>Wat is het verschil?</h3><p>Vergelijk een steen uit je broekzak met een fossiel in een museum. Schrijf drie gegevens op die je nodig hebt om jouw vondst bruikbaar te maken voor onderzoek.</p></article>
+<article><b>8–23 min</b><h3>Open het scheepsjournaal</h3><p>Bekijk de drie haltes. Kies een vondst en schrijf een etiket met vindplaats, beschrijving, herkomst van de informatie en één vraag. Zet er expliciet bij welke gegevens je niet weet.</p></article>
+<article><b>23–37 min</b><h3>Test het etiket</h3><p>Maak nu een tweede etiket voor een voorwerp in de klas. Geef beide etiketten aan een klasgenoot. Kan die je voorwerp herkennen en de vindplaats terugvinden? Verbeter één woord of ontbrekend gegeven.</p></article>
+<article><b>37–45 min</b><h3>Bewaar je onderzoeksspoor</h3><p>Noteer het verbeterde etiket, één letterlijke waarneming en één mogelijke verklaring in je veldnotitie bij het dossier.</p></article>
+</div><div class="lab"><div class="picture duo"><img src="assets/darwin.webp" alt="Portret van Charles Darwin"><img src="assets/gordeldier.webp" alt="Afbeelding van een hedendaags gordeldier met pantser"></div><h3>Scheepsjournaal</h3><p>De route is vereenvoudigd. De opdrachten bij de haltes zijn onderzoekssituaties.</p>
+<div class="pills" aria-label="Haltes"><button data-stop="0" aria-pressed="true">Engeland</button><button data-stop="1" aria-pressed="false">Zuid-Amerika</button><button data-stop="2" aria-pressed="false">Galápagos</button></div>
+<div class="voyage" aria-hidden="true"><span id="voyagemarker"></span></div>
+<div class="readout" id="journaal" aria-live="polite"></div></div></div>
+</section>
+<section id="fossielen" class="wrap mission lilac">
+<header><p class="label">FOSSIELENLAB · BESCHRIJVEN EN VERGELIJKEN</p><h2>Wie liet dit spoor achter?</h2><p>De foto toont scherpe en platte delen. Welke aanwijzing vertelt iets over de mogelijke leefwijze van het dier?</p></header>
+<div class="split"><div class="steps">
+<article><b>0–8 min</b><h3>Open het depot</h3><p>Bekijk de ammoniet en het losse bot. Beschrijf per foto één zichtbaar detail. Schrijf apart wat je denkt dat het detail betekent. Een fossiel kan een bewaard restant of spoor van vroeger leven zijn.</p></article>
+<article><b>8–23 min</b><h3>Onderzoek twee kaken</h3><p>Vergelijk vorm, positie en grootte van de zichtbare tanden of kiezen. Maak een tabel met minimaal drie verschillen en schrijf in een aparte kolom welke functie daar mogelijk bij past.</p></article>
+<article><b>23–37 min</b><h3>Speel advocaat van de twijfel</h3><p>Ruil je conclusie. Je klasgenoot geeft een andere verklaring of wijst aan welk bewijs ontbreekt. Denk aan slijtage, een beschadigde tand of een onvolledige kaak. Kies daarna één extra onderzoek dat jullie meningsverschil kan verkleinen.</p></article>
+<article><b>37–45 min</b><h3>Schrijf het eerste bewijslabel</h3><p>Gebruik ‘Ik zie …, daarom denk ik …, mijn onzekerheid is …’. Noteer ook hoe je die onzekerheid verder wilt onderzoeken.</p></article>
+</div><div class="lab"><h3>Zoomtafel</h3><div class="pills" aria-label="Fossielen"><button data-fossil="ammoniet" aria-pressed="true">Ammoniet</button><button data-fossil="bot" aria-pressed="false">Bot</button><button data-fossil="kaak-a" aria-pressed="false">Kaak A</button><button data-fossil="kaak-b" aria-pressed="false">Kaak B</button></div><div class="specimen"><img id="fossil-image" src="assets/ammoniet.webp" alt="Fossiel van een ammoniet met spiraalvormige schelp"></div><div class="readout" id="fossil-note" aria-live="polite">Volg met je ogen de buitenrand en daarna de ribbels. Waar begint het patroon?</div><label class="range" for="zoom">Vergroot de opname</label><input id="zoom" type="range" min="1" max="2.6" value="1" step=".1"></div></div>
+</section>
+<section id="snavels" class="wrap mission peach">
+<header><p class="label">VINKENLAB · METEN EN ANALYSEREN</p><h2>Welke snavel krijgt de meeste nakomelingen?</h2><p>Een droog jaar laat ander voedsel achter. Is dezelfde snavel altijd in het voordeel?</p></header>
+<div class="split"><div class="steps">
+<article><b>0–8 min</b><h3>Voorspel vóór je klikt</h3><p>In beide populaties starten evenveel vinken met een smalle als met een stevige snavel. Voorspel bij kleine zaden en bij grote, harde zaden welke snavelvorm na enkele generaties het vaakst voorkomt. Leg uit waarom.</p></article>
+<article><b>8–23 min</b><h3>Verander één omstandigheid</h3><p>Run het model vier generaties met kleine zaden. Noteer aangevinkte generaties en percentages. Reset, kies harde zaden en doe dezelfde proef. Vergelijk beide eindstanden.</p></article>
+<article><b>23–37 min</b><h3>Test een ommekeer</h3><p>Reset en voer twee generaties met harde zaden uit. Verander dan het voedselaanbod en voer nog twee generaties uit. Kun je uitleggen waarom het aandeel kan omslaan zonder dat een individuele vink een andere snavel krijgt?</p></article>
+<article><b>37–45 min</b><h3>Schrijf het tweede bewijslabel</h3><p>Gebruik twee getallen en de woorden variatie, erfelijk en nakomelingen. Noem ook één vereenvoudiging van het model. Kies daarna of je de data als museumstuk wilt presenteren.</p></article>
+</div><div class="lab"><h3>Vinkenpopulatie</h3><p>Dit rekenmodel houdt de populatie op 100 en laat gunstige kenmerken zwaarder meewegen bij het aantal nakomelingen. De getallen zijn gesimuleerd.</p>
+<fieldset><legend>Voedselaanbod</legend><label><input type="radio" name="food" value="small" checked> Veel kleine zaden</label><label><input type="radio" name="food" value="hard"> Vooral grote, harde zaden</label></fieldset>
+<div class="bars"><span id="narrow-bar"></span><span id="strong-bar"></span></div><div class="readout" id="finch-result" aria-live="polite"></div>
+<div class="pills"><button id="advance">Volgende generatie</button><button id="reset">Opnieuw</button></div>
+<table><caption>Jouw meetreeks</caption><thead><tr><th>Generatie</th><th>Zaden</th><th>Smal</th><th>Stevig</th></tr></thead><tbody id="lab-log"></tbody></table>
+<details><summary>Liever ook met je handen meten?</summary><p>Gebruik een pincet en een wasknijper als snavels. Verplaats in 20 seconden zoveel mogelijk kleine propjes en grotere pompons tussen twee bakjes. Herhaal met hetzelfde aantal voerstukken en dezelfde tijd. Deze proef meet voedsel opnemen. Gebruik het model om daarna veranderingen over generaties te bekijken.</p></details>
+</div></div>
+</section>
+<section id="veren" class="wrap mission sky">
+<header><p class="label">MUSEUMZAAL · VERKLAREN EN PRESENTEREN</p><h2>Een veer vertelt meer dan je denkt</h2><p>Een fossiel kan kenmerken combineren die je bij verschillende dieren herkent. Wat zegt dat over verwantschap?</p></header>
+<div class="split"><div class="steps">
+<article><b>0–8 min</b><h3>Zoek de combinatie</h3><p>Bekijk Archaeopteryx, dons en een slagpen. Noteer twee zichtbare kenmerken van het fossiel. Vergelijk daarna de vorm en structuur van de twee veren.</p></article>
+<article><b>8–23 min</b><h3>Maak je museumkaart</h3><p>Kies een fossiel, snavel of veer. Geef je kaart een titel, plaats een eigen schets of foto en schrijf een conclusie van één zin. Onderbouw die met twee verschillende bewijsstukken uit het project. Benoem ook wat je er nog niet uit kunt afleiden.</p></article>
+<article><b>23–37 min</b><h3>Open je mini-museum</h3><p>Presenteer je kaart in zestig seconden aan een ander duo. Een bezoeker stelt één kritische vraag over het bewijs. Wissel van rol. Scherp daarna je museumtekst aan en voeg de vraag met je antwoord toe.</p></article>
+<article><b>37–45 min</b><h3>Lever je evolutiedossier in</h3><p>Controleer je veldnotities, bewijsstukken, conclusie en onzekerheid. Voeg desgewenst een foto van je museumkaart toe en download de PDF.</p></article>
+</div><div class="lab"><h3>Veren en fossielen</h3><div class="pills" aria-label="Onderzoeksvoorwerpen"><button data-feather="archaeopteryx" aria-pressed="true">Archaeopteryx</button><button data-feather="dons" aria-pressed="false">Dons</button><button data-feather="slagpen" aria-pressed="false">Slagpen</button></div>
+<div class="specimen"><img id="feather-image" src="assets/archaeopteryx.webp" alt="Fossiel van Archaeopteryx"></div><div id="feather-note" class="readout" aria-live="polite">Zoek in het fossiel naar het lange benige staartdeel en naar afdrukken van veren. Kijk welke sporen je zelf kunt aanwijzen.</div>
+<details><summary>Wat vertellen de drie beelden samen?</summary><p>Vogels horen bij een nog levende tak van de theropode dinosauriërs. Fossielen van verwante dieren kunnen verschillende kenmerken combineren. Veren komen ook voor bij dinosauriërs die vermoedelijk niet vlogen. Isolatie of een rol bij communicatie zijn mogelijke functies van sommige vroege veren. De drie beelden vormen geen stamboom en laten geen vaste volgorde van ontwikkeling zien.</p></details>
+</div></div></section>
+<section id="dossier" class="wrap end">
+<div><p class="label">EINDPRODUCT · MINI-MUSEUM</p><h2>Jouw evolutiedossier</h2><p>Vul je dossier tijdens het project aan. Maak er een museumkaart van die ook zonder jouw uitleg te begrijpen is.</p><ol><li>Kies één voorwerp of onderzoeksresultaat.</li><li>Steun je conclusie met twee verschillende bewijsstukken.</li><li>Vertel wat je nog niet weet en welk onderzoek kan helpen.</li></ol><p>Je kunt één foto of screenshot van je kaart toevoegen. Je docent vertelt waar je de PDF inlevert.</p></div>
+<form id="werkblad" data-les="evolutie" data-titel="WON-project Evolutie · Mijn museumdossier">
+<h3>Mijn inleverdocument</h3><p id="voortgang" class="small"></p>
+<div class="pair"><div><label for="naam">Naam</label><input id="naam" name="naam" data-antwoord required maxlength="100" autocomplete="off"></div><div><label for="klas">Klas</label><input id="klas" name="klas" data-antwoord required maxlength="40" autocomplete="off"></div></div>
+<label for="veld">Veldnotitie uit Darwins expeditie</label><textarea id="veld" name="veld" data-antwoord required maxlength="4500"></textarea>
+<label for="museumstuk">Titel, gekozen museumstuk en conclusie</label><textarea id="museumstuk" name="museumstuk" data-antwoord required maxlength="4500"></textarea>
+<label for="bewijs-a">Bewijsstuk 1 · waarneming, bronnenvergelijking of meetresultaat</label><textarea id="bewijs-a" name="bewijs-a" data-antwoord required maxlength="4500"></textarea>
+<label for="bewijs-b">Bewijsstuk 2 · een tweede aanwijzing die jouw conclusie ondersteunt</label><textarea id="bewijs-b" name="bewijs-b" data-antwoord required maxlength="4500"></textarea>
+<label for="twijfel">Wat weet je nog niet, en hoe kun je dat verder onderzoeken?</label><textarea id="twijfel" name="twijfel" data-antwoord required maxlength="4500"></textarea>
+<label for="publiek">Vraag van een bezoeker en jouw antwoord</label><textarea id="publiek" name="publiek" data-antwoord required maxlength="4500"></textarea>
+<label for="bewijs">Foto of screenshot van je museumkaart (optioneel)</label>
+<input id="bewijs" type="file" accept="image/png,image/jpeg,image/webp"><img id="bewijsvoorbeeld" hidden alt="Voorbeeld van je museumkaart">
+<button type="submit" class="button">Lever mijn document in</button>
+<p class="small">De knop maakt een PDF op dit apparaat. Je tekst kan lokaal bewaard blijven. Kies je bewijsafbeelding opnieuw als je de pagina herlaadt.</p><p id="status" role="status" aria-live="polite"></p>
+</form>
+</section>
+</main>
+<footer class="wrap"><details><summary>Bronnen en beeldverantwoording</summary><p>Project gebaseerd op <em>Hands on: evolutie</em>, leerlingenboekje en docenteninformatie, Krijn Kieviet (Darwinjaar, 2009). Beelduitsneden uit het aangeleverde leerlingenboekje. Zie het oorspronkelijke colofon voor de beeldcredits.</p><p><a href="https://www.nhm.ac.uk/discover/how-did-birds-and-other-dinosaurs-learn-to-fly.html">Natural History Museum · vogels, dinosauriërs en veren</a></p></details><p><a href="docent.html">Docentenkaart</a></p><a href="../index.html">Terug naar WON VWO 1</a></footer>
+</body></html>
