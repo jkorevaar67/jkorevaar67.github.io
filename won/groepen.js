@@ -49,11 +49,17 @@ async function toonGroep() {
   if (!jaar) return;
 
   const groep = niveau + jaar;
-  const heeftReeks = ['havo3', 'vwo3', 'vwo1'].includes(groep);
+  const reekstitels = {
+    havo3: 'Open de lessenreeks Kritisch bronnenonderzoek →',
+    vwo3: 'Open de lessenreeks Kritisch bronnenonderzoek →',
+    vwo1: 'Open Onderzoek in actie →',
+    vwo2: 'Open de WON-lessen en het Tijgerproject →'
+  };
+  const heeftReeks = Object.hasOwn(reekstitels, groep);
   reeks.hidden = !heeftReeks;
   if (heeftReeks) {
     reeksLink.href = '/won/' + groep + '/';
-    reeksLink.textContent = groep === 'vwo1' ? 'Open Onderzoek in actie →' : 'Open de lessenreeks Kritisch bronnenonderzoek →';
+    reeksLink.textContent = reekstitels[groep];
   }
   titel.textContent = niveau.toUpperCase() + ' · Leerjaar ' + jaar;
   melding.textContent = heeftReeks ? '' : 'Lessen laden…';
