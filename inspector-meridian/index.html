@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Inspector Meridian | Wiznova</title></head>
+<body><main><h1>Inspector Meridian</h1><p><a id="open" href="https://murdoku-voor-de-klas.jko67.chatgpt.site/">Open het dossier</a></p></main>
+<script>
+const destination = new URL(document.getElementById('open').href);
+const round = new URLSearchParams(location.search).get('ronde');
+if (round && /^[A-Z0-9]{4,16}$/.test(round)) destination.searchParams.set('ronde',round);
+location.replace(destination.href);
+</script></body></html>
