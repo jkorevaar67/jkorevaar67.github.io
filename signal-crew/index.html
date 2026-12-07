@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal Crew · Rescue at Tidewatch</title>
+<style>
+*{box-sizing:border-box}
+:root{color:#19374a;background:#edf7f5;font:16px/1.53 system-ui,sans-serif;--ink:#19374a;--navy:#164960;--mint:#c3efdf;--coral:#ffbfa2;--cream:#fff8e8;--line:#b6d2d3}
+body{margin:0}header{overflow:hidden;background:linear-gradient(112deg,#183b58,#226b73);color:#fff7e4}
+.hero,main{width:min(1120px,100%);margin:auto;padding:clamp(.85rem,3vw,2rem)}
+.hero{display:grid;grid-template-columns:1.55fr 1fr;align-items:center;gap:1.5rem}
+.kicker{font:800 .81rem/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em}
+header .kicker{color:#b4f0de}h1{font:900 clamp(2.6rem,8vw,5.75rem)/.87 system-ui,sans-serif;letter-spacing:-.08em;margin:.45rem 0 .65rem}
+h1 span{display:block;color:#ffceaf;font:700 clamp(1.05rem,3vw,1.8rem)/1.2 Georgia,serif;letter-spacing:normal;margin-top:.62rem}
+header p{max-width:48ch;color:#eaf7ed}h2,h3,p{margin:0 0 .65rem}h2{font-size:clamp(1.3rem,4vw,1.85rem);line-height:1.1}h3{font-size:1.13rem}
+.seascape{height:clamp(145px,24vw,260px);position:relative;overflow:hidden;border-radius:22px;border:1px solid #bcebdc72;background:radial-gradient(circle at 21% 28%,#ffdcac 0 11%,transparent 11.5%),linear-gradient(#7ca7b4,#f8cab2 64%,#4c8f99 65%);isolation:isolate}
+.seascape::before{content:"";position:absolute;inset:67% -1% 0;background:repeating-linear-gradient(169deg,transparent 0 9px,#cbede93b 9px 11px),linear-gradient(#4a889b,#255b75)}
+.rock{position:absolute;right:-5%;bottom:18%;width:79%;height:24%;background:#304551;clip-path:polygon(0 100%,17% 48%,39% 25%,74% 3%,100% 25%,100% 100%);z-index:2}
+.lighthouse{position:absolute;bottom:35%;right:22%;height:48%;width:15%;background:repeating-linear-gradient(180deg,#fff1d2 0 23%,#dc735f 23% 44%);clip-path:polygon(21% 0,79% 0,100% 100%,0 100%);z-index:3}
+.lantern{position:absolute;bottom:81%;right:23%;width:13%;height:10%;border:3px solid #334d5b;background:#ffec96;border-radius:12px 12px 2px 2px;box-shadow:0 0 15px #fff5a6;z-index:4}
+.beam{position:absolute;right:27%;bottom:74%;width:65%;height:28%;clip-path:polygon(0 0,100% 55%,100% 68%,0 100%);background:linear-gradient(90deg,transparent,#fff6ba86)}
+.boat{position:absolute;bottom:16%;left:19%;width:17%;height:9%;background:#faac8f;clip-path:polygon(0 0,100% 0,80% 100%,19% 100%);z-index:3}
+main{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:1rem;align-items:start}
+.panel{padding:clamp(.8rem,2.4vw,1.25rem);background:#fffdfa;border:1px solid var(--line);border-radius:18px;box-shadow:0 4px 0 #c9dedc;margin:0 0 1rem}
+.setup{grid-column:1/-1}.setup form{margin:0}.setup label{font-weight:750}
+button,select,input{font:inherit;color:inherit}button,select{min-height:44px;background:white;border:1px solid #779da1;border-radius:8px;padding:.43rem .75rem;cursor:pointer;font-weight:720}
+button.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #a34a24;outline-offset:3px}
+input{width:min(13rem,100%);min-height:44px;padding:.4rem .55rem;border:1px solid #779da1;border-radius:8px}
+form,.controls{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem;margin:.5rem 0}
+.note{color:#405e68;font-size:.92rem}.stage{color:#6e3e28;font-weight:800;font-size:.87rem}
+.intel{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:.75rem 0}
+.card{min-width:0;padding:.65rem;background:#e6f4f1;border:1px solid #a9caca;border-radius:10px}
+.card:nth-child(2){background:#fff1e0;border-color:#e2c29c}
+.card button{width:100%;margin-bottom:.35rem;text-align:left}
+.card p{margin:0}.card .read{font-size:.82rem;font-weight:750}
+.feedback{min-height:1.4em;font-weight:720}.ok{color:#245e41}.wrong{color:#8e3523}
+.missions{padding:0;margin:.55rem 0 0;list-style:none;display:grid;gap:.4rem}
+.missions li{display:grid;grid-template-columns:1.65rem 1fr;align-items:center;gap:.5rem;padding:.3rem .44rem;border-radius:8px;background:#eff7f7}
+.missions li.active{background:#ffead2}.missions li.complete{background:#dcf4e3}
+.missions b{display:grid;place-items:center;width:1.6rem;height:1.6rem;background:#e0e9ed;border-radius:50%;font-size:.82rem}
+.missions li.complete b{background:#367353;color:#fff}
+.meter{height:.62rem;border-radius:999px;background:#d6e8e8;overflow:hidden;margin:.6rem 0}
+.meter span{display:block;height:100%;background:#258774;transition:width .25s ease}
+.dispatches{padding-left:1.25rem;color:#355667}.dispatches li{margin:.26rem 0}
+details{margin:.6rem 0}summary{cursor:pointer;font-weight:750}
+.choices{display:grid;gap:.35rem;margin:.55rem 0}
+.choices label{display:flex;gap:.55rem;align-items:center;padding:.5rem;background:#eef6f5;border:1px solid var(--line);border-radius:8px;font-weight:650}
+.choices input{width:1rem;min-height:auto;accent-color:#175c69}
+#win{background:#dff5e7;border-color:#92bb9d}
+[hidden]{display:none!important}
+@media(max-width:700px){main,.hero{grid-template-columns:1fr}.seascape{height:145px}.hero{gap:.65rem}}
+@media(max-width:360px){.intel{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.meter span{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="hero">
+<div><p class="kicker">TVWO 1 · Chapter 4 · Maths in practice</p><h1>Signal Crew<span>Rescue at Tidewatch</span></h1>
+<p>A storm has cut off Tidewatch Island. Share the radio signals, solve the maths and choose a rescue route before you send the boat.</p></div>
+<div class="seascape" aria-hidden="true"><div class="beam"></div><div class="rock"></div><div class="lighthouse"></div><div class="lantern"></div><div class="boat"></div></div>
+</div></header>
+<main>
+<section class="panel setup">
+<h2>Set up your crew</h2>
+<p>Play in a team of two or three on one device. Use pencil and paper, <strong>no calculator</strong>.</p>
+<form id="setup"><label for="crew-size">Crew size</label><select id="crew-size"><option value="2">Two players</option><option value="3">Three players</option></select><button class="primary">Start the rescue</button></form>
+<p id="setup-status" class="note" hidden></p>
+<details><summary>How to play</summary><ol>
+<li>Two players each get a different signal. Only the player named on the card reads it. Hide the signal again and report the useful information aloud.</li>
+<li>Work out one answer as a crew. In a team of three, the Recorder writes the calculation and submits the agreed answer.</li>
+<li>Rotate roles whenever you reach a new station. The three dispatch notes you collect are needed to select the final route.</li>
+</ol></details>
+</section>
+<div id="work" hidden>
+<section class="panel" id="task-panel">
+<p class="stage" id="stage"></p>
+<h2 id="mission"></h2>
+<p id="roles" class="note"></p>
+<p id="prompt"></p>
+<div class="intel">
+<div class="card"><button type="button" id="open-a" aria-expanded="false" aria-controls="signal-a"></button><p class="read" id="read-a"></p><p id="signal-a" hidden></p></div>
+<div class="card"><button type="button" id="open-b" aria-expanded="false" aria-controls="signal-b"></button><p class="read" id="read-b"></p><p id="signal-b" hidden></p></div>
+</div>
+<details id="math-hint" hidden><summary>Get a hint</summary><p id="hint"></p></details>
+<form id="answer-form" novalidate>
+<label for="answer" id="answer-label">Crew answer</label><input id="answer" type="text" autocomplete="off" disabled>
+<button id="check" class="primary" disabled>Check answer</button>
+</form>
+<p class="feedback" id="feedback" role="status">Read both signals to submit an answer.</p>
+<button type="button" class="primary" id="next" hidden>Continue</button>
+</section>
+<section class="panel" id="dispatch" hidden>
+<p class="stage">Final decision</p><h2>Send the rescue boat</h2>
+<p id="dispatch-roles" class="note"></p>
+<p>Use your three dispatch notes. Choose the only route with enough seats that arrives in time and stays within budget.</p>
+<div class="intel">
+<div class="card"><button type="button" id="open-final-a" aria-expanded="false" aria-controls="final-a">Read route signal A</button><p id="final-a" hidden></p></div>
+<div class="card"><button type="button" id="open-final-b" aria-expanded="false" aria-controls="final-b">Read route signal B</button><p id="final-b" hidden></p></div>
+</div>
+<form id="route-form"><div class="choices" id="routes"></div><button id="send" class="primary" disabled>Send the boat</button></form>
+<p id="route-status" class="feedback" role="status">Read both route signals before choosing.</p>
+</section>
+<section class="panel" id="win" hidden><h2>Rescue complete</h2><p>Your crew checked all 15 signals and sent the boat along the only safe route. Show this screen to your teacher.</p></section>
+</div>
+<aside id="map-panel" hidden>
+<section class="panel"><h2>Station chart</h2><p id="progress" class="note" aria-live="polite"></p><div class="meter" aria-hidden="true"><span id="meter"></span></div><ol class="missions" id="missions"></ol></section>
+<section class="panel"><h2>Dispatch notes</h2><p id="no-notes" class="note">Passenger, budget and timing notes appear here as you collect them.</p><ul class="dispatches" id="notes"></ul></section>
+</aside>
+</main>
+<script>
+const stations=[
+ ['Harbour signals','4.1 · Decimal numbers'],
+ ['Supply deck','4.2 · Estimating and calculating by hand'],
+ ['Evacuation pier','4.3 · Maths in practical situations'],
+ ['Quartermaster','4.4 · Percentages'],
+ ['Engine room','4.5 · Ratio and proportion']
+];
+const jobs=[
+ {prompt:'Put the four harbour buoys in order from the smallest to the largest reading. Enter their letters in that order.',a:'Buoy A shows 0.95 m. Buoy D shows 0.99 m.',b:'Buoy B shows 0.905 m. Buoy C shows 0.92 m.',hint:'Compare the readings with the same number of decimal places.',answer:'BCAD',work:'0.905 < 0.920 < 0.950 < 0.990.'},
+ {prompt:'How many metres of spare cable are on board?',a:'The label shows a length of 0.036 km.',b:'1 km = 1,000 m.',hint:'Multiply the kilometre length by 1,000.',answer:36,work:'0.036 × 1,000 = 36 m.'},
+ {prompt:'Enter the depth to put in the short radio report, in metres.',a:'The latest depth reading is 6.748 m.',b:'The report needs the depth rounded to the nearest tenth of a metre.',hint:'Look at the hundredths digit when rounding to tenths.',answer:6.7,work:'The hundredths digit is 4, so 6.748 rounds to 6.7.'},
+ {prompt:'Calculate the number of items packed into one rescue kit.',a:'Remove 12 flares from a stock of 36 and divide the rest equally among four kits.',b:'Each kit also gets three packs of five bandages. Count every bandage separately.',hint:'Find the flares per kit first, then add the bandages per kit.',answer:21,work:'(36 − 12) ÷ 4 + 3 × 5 = 6 + 15 = 21.'},
+ {prompt:'Estimate the total length of rope in metres. Use the specified rounding method.',a:'There are 4.9 rolls’ worth of rope, with 19.8 m per full roll.',b:'Round each factor to the nearest whole number before multiplying.',hint:'Work with 5 rolls and a convenient whole number of metres per roll.',answer:100,work:'19.8 ≈ 20 and 4.9 ≈ 5. The estimate is 20 × 5 = 100 m.'},
+ {prompt:'Work out the exact total load, in kilograms.',a:'Four water containers weigh 2.75 kg each.',b:'Two safety bags weigh 1.5 kg each.',hint:'Double twice to multiply the first weight by four.',answer:14,work:'4 × 2.75 = 11 and 2 × 1.5 = 3. Total: 14 kg.'},
+ {prompt:'How many trips are needed to move everyone off the island?',a:'There are 29 passengers. All of them need a place on a trip.',b:'The shuttle carries at most 6 passengers on each trip.',hint:'Check whether four full trips are enough.',answer:5,work:'Four trips carry 24 people. The five remaining passengers need a fifth trip.',note:'The final rescue route needs at least 29 seats.'},
+ {prompt:'How many complete safety kits can you make?',a:'There are 53 batteries.',b:'Each kit needs 8 batteries. A kit with fewer than 8 does not count.',hint:'Use the greatest multiple of eight that is at most 53.',answer:6,work:'6 × 8 = 48. Five batteries remain, so there are six complete kits.'},
+ {prompt:'How many people were warned altogether? Give the exact number.',a:'The north and east sectors warned 1,350 and 870 people.',b:'A further 260 people were warned in the west. No person was counted twice.',hint:'Add the sector counts without rounding.',answer:2480,work:'1,350 + 870 = 2,220, and 2,220 + 260 = 2,480.'},
+ {prompt:'How many of the stored blankets are waterproof?',a:'There are 84 blankets in storage.',b:'25% of these blankets are waterproof.',hint:'25% is one quarter.',answer:21,work:'84 ÷ 4 = 21.'},
+ {prompt:'What percentage of the lanterns passed the test? Enter the number without a percent sign.',a:'18 lanterns passed the test.',b:'60 lanterns were tested altogether.',hint:'First find how many would pass out of ten at the same rate.',answer:30,work:'18 out of 60 is 3 out of 10, or 30%.'},
+ {prompt:'How many euros are left in the route budget after the reduction?',a:'The original budget is €45.',b:'The budget is reduced by 20% of the original amount.',hint:'20% is one fifth. Work out the reduction first.',answer:36,work:'45 ÷ 5 = 9. The budget after the reduction is 45 − 9 = €36.',note:'The final rescue route may cost at most €36.'},
+ {prompt:'How many litres of fresh water are in this mix?',a:'The ratio of fresh water to concentrate is 3 : 2.',b:'The two liquids make 35 litres in total.',hint:'The total is five equal parts. How many litres is one part?',answer:21,work:'35 ÷ 5 = 7 L per part. Fresh water: 3 × 7 = 21 L.'},
+ {prompt:'How many metres of marker rope are needed for the new route?',a:'Four equal sections use 18 m of rope.',b:'The new route needs ten sections of the same length.',hint:'Find the length of one section, then multiply by ten.',answer:45,work:'18 ÷ 4 = 4.5 m per section. 10 × 4.5 = 45 m.'},
+ {prompt:'How many minutes will the repair take with the larger team?',a:'Four crew members would take 18 minutes to do the repair.',b:'Now six crew members do the same work at the same rate. They can all work at once.',hint:'The total number of person-minutes stays the same.',answer:12,work:'4 × 18 = 72 person-minutes. 72 ÷ 6 = 12 minutes.',note:'The final rescue route must take at most 12 minutes.'}
+];
+const routes=[
+ {name:'Seal Point',seats:30,time:11,cost:40},
+ {name:'Reed Channel',seats:28,time:10,cost:34},
+ {name:'Lantern Bay',seats:32,time:12,cost:35},
+ {name:'South Breakwater',seats:30,time:13,cost:33}
+];
+function validRoute(route){return route.seats>=29 && route.time<=12 && route.cost<=36;}
+function accepts(raw,expected){
+ if(typeof expected==='string')return raw.toUpperCase().replace(/[\s,;\-→]/g,'')===expected;
+ const value = raw.trim().replace(',','.');
+ return /^\d+(?:\.\d+)?$/.test(value) && Number(value)===expected;
+}
+const by=id=>document.getElementById(id);
+const make=(tag,text)=>{const node=document.createElement(tag);if(text)node.textContent=text;return node;};
+const storageKey='signal-crew-tidewatch-v1';
+let size=0,index=0,complete=false,read=[false,false],visible=-1,solved=false;
+let finalRead=[false,false],finalVisible=-1;
+try {
+ const old=JSON.parse(sessionStorage.getItem(storageKey));
+ if(old && [2,3].includes(old.size) && Number.isInteger(old.index) && old.index>=0 && old.index<=jobs.length){
+  size=old.size;index=old.index;complete=old.complete===true && index===jobs.length;
+ }
+}catch{}
+function save(){
+ try{sessionStorage.setItem(storageKey,JSON.stringify({size,index,complete}));}catch{}
+}
+function role(number,station){return 'Player '+((station+number)%size+1);}
+function deckRoles(station){
+ return role(0,station)+' reads signal A · '+role(1,station)+' reads signal B'+
+  (size===3?' · '+role(2,station)+' records the crew answer':' · agree on the answer together');
+}
+function drawChart(){
+ const count=index+Number(solved);
+ by('progress').textContent=count+' of 15 signals checked';
+ by('meter').style.width=(count/jobs.length*100)+'%';
+ by('missions').replaceChildren();
+ stations.forEach(([name,topic],i)=>{
+  const li=make('li');
+  const done=count>=(i+1)*3;
+  li.className=done?'complete':Math.floor(index/3)===i?'active':'';
+  li.append(make('b',done?'✓':String(i+1)),make('span',name+' · '+topic.split(' · ')[0]));
+  by('missions').append(li);
+ });
+ by('notes').replaceChildren();
+ const notes=jobs.slice(0,count).filter(job=>job.note);
+ for(const job of notes)by('notes').append(make('li',job.note));
+ by('no-notes').hidden=notes.length>0;
+}
+function drawSignals(){
+ const job=jobs[index];
+ if(!job)return;
+ ['a','b'].forEach((letter,i)=>{
+  const open=visible===i && !solved;
+  const button=by('open-'+letter);
+  button.textContent=(open?'Hide':'Read')+' signal '+letter.toUpperCase()+' · '+role(i,Math.floor(index/3));
+  button.setAttribute('aria-expanded',String(open));
+  button.disabled=solved;
+  by('read-'+letter).textContent=read[i]?'Signal read':'';
+  by('signal-'+letter).hidden=!open;
+  by('signal-'+letter).textContent=open?job[letter]:'';
+ });
+ const ready=read.every(Boolean) && !solved;
+ by('check').disabled=!ready;
+ by('answer').disabled=!ready;
+ by('math-hint').hidden=!ready;
+}
+function draw(){
+ by('work').hidden=!size;
+ by('map-panel').hidden=!size;
+ by('setup').hidden=!!size;
+ by('setup-status').hidden=!size;
+ if(!size)return;
+ by('setup-status').textContent='Crew of '+size+' · pencil and paper only';
+ by('task-panel').hidden=index>=jobs.length;
+ by('dispatch').hidden=index<jobs.length||complete;
+ by('win').hidden=!complete;
+ drawChart();
+ if(index>=jobs.length){drawFinal();return;}
+ const station=Math.floor(index/3), job=jobs[index];
+ by('stage').textContent=stations[station][1]+' · Signal '+(index+1)+' of '+jobs.length;
+ by('mission').textContent=stations[station][0];
+ by('roles').textContent=deckRoles(station);
+ by('prompt').textContent=job.prompt;
+ by('hint').textContent=job.hint;
+ by('math-hint').open=false;
+ by('answer-label').textContent=(typeof job.answer==='string'?'Buoy letters':'Crew answer');
+ by('answer').inputMode=typeof job.answer==='string'?'text':'decimal';
+ by('answer').value='';
+ by('feedback').className='feedback';
+ by('feedback').textContent='Read both signals to submit an answer.';
+ by('next').hidden=true;
+ drawSignals();
+}
+function drawFinal(){
+ const messages=[
+  routes.map(route=>route.name+': '+route.seats+' seats; '+route.time+' min.').join(' '),
+  routes.map(route=>route.name+': €'+route.cost+'.').join(' ')
+ ];
+ by('dispatch-roles').textContent=deckRoles(stations.length);
+ ['a','b'].forEach((letter,i)=>{
+  const open=finalVisible===i;
+  const button=by('open-final-'+letter);
+  button.textContent=(open?'Hide':'Read')+' route signal '+letter.toUpperCase()+' · '+role(i,stations.length);
+  button.setAttribute('aria-expanded',String(open));
+  const content=by('final-'+letter);
+  content.hidden=!open;
+  content.textContent=open?messages[i]:'';
+ });
+ by('send').disabled=!finalRead.every(Boolean);
+ if(finalRead.every(Boolean))by('route-status').textContent='Compare the routes with your dispatch notes.';
+}
+by('setup').addEventListener('submit',event=>{
+ event.preventDefault();
+ size=Number(by('crew-size').value);
+ save();draw();
+});
+['a','b'].forEach((letter,i)=>{
+ by('open-'+letter).addEventListener('click',()=>{
+  visible=visible===i?-1:i;read[i]=true;drawSignals();
+  if(read.every(Boolean))by('feedback').textContent='Agree on one answer and submit it.';
+ });
+ by('open-final-'+letter).addEventListener('click',()=>{
+  finalVisible=finalVisible===i?-1:i;finalRead[i]=true;drawFinal();
+ });
+});
+by('answer-form').addEventListener('submit',event=>{
+ event.preventDefault();
+ if(solved || !read.every(Boolean))return;
+ const job=jobs[index], input=by('answer'), feedback=by('feedback');
+ if(!accepts(input.value,job.answer)){
+  feedback.className='feedback wrong';
+  feedback.textContent=input.value.trim()?'Try again. Compare your calculation and the two signals.':'Enter the answer your crew agreed on.';
+  return;
+ }
+ solved=true;visible=-1;drawSignals();drawChart();
+ feedback.className='feedback ok';
+ feedback.textContent='Signal confirmed. '+job.work;
+ by('next').hidden=false;
+ by('next').textContent=index===jobs.length-1?'Choose the rescue route':'Continue to the next signal';
+ by('next').focus();
+});
+by('next').addEventListener('click',()=>{
+ if(!solved)return;
+ index++;solved=false;read=[false,false];visible=-1;
+ save();draw();
+ (index===jobs.length?by('open-final-a'):by('open-a')).focus();
+});
+routes.forEach((route,i)=>{
+ const label=make('label'), input=make('input');
+ input.type='radio';input.name='route';input.value=String(i);input.required=true;
+ label.append(input,make('span',route.name));
+ by('routes').append(label);
+});
+by('route-form').addEventListener('submit',event=>{
+ event.preventDefault();
+ if(!finalRead.every(Boolean))return;
+ const checked=by('routes').querySelector('input:checked');
+ if(!checked)return;
+ if(!validRoute(routes[Number(checked.value)])){
+  by('route-status').className='feedback wrong';
+  by('route-status').textContent='This route does not meet all three limits. Compare seats, minutes and cost.';
+  return;
+ }
+ complete=true;save();draw();
+});
+draw();
+</script>
+</body>
+</html>
