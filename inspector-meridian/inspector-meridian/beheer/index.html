@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inspector Meridian · Leslinks</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5efdf;color:#272420;font:1rem/1.5 system-ui,sans-serif}
+main{width:min(100% - 2rem,34rem);margin:2rem auto;padding:1.25rem;background:#fffaf0;border-top:5px solid #a03732;border-radius:12px}
+h1{line-height:1.1;margin:.3rem 0 1rem}
+.actions{display:grid;gap:.7rem;margin:1rem 0}
+a,button{display:block;text-align:left;background:#f1e4ce;color:#512420;border:1px solid #bd9b86;border-radius:8px;padding:.65rem .85rem;font:700 1rem/1.4 system-ui;text-decoration:none;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid #a03732;outline-offset:2px}
+summary{cursor:pointer}code{user-select:all;font-size:1.05rem}
+form{margin-top:1rem}form input{display:block;width:100%;margin:.3rem 0 .75rem;padding:.65rem;font:inherit;border:1px solid #bd9b86;border-radius:8px}
+</style>
+</head>
+<body><main>
+<h1>Inspector Meridian</h1>
+<form id="unlock">
+  <label for="access-code">Toegangscode</label>
+  <input id="access-code" name="password" type="password" autocomplete="current-password" required>
+  <button type="submit">Ontgrendel leslinks</button>
+</form>
+<p id="unlock-status" role="status"></p>
+<div id="links" hidden>
+<div class="actions">
+<a href="https://wiznova.nl/inspector-meridian/" target="_blank" rel="noopener noreferrer">Open de leerlingenpagina op Wiznova</a>
+<a id="teacher" href="https://murdoku-voor-de-klas.jko67.chatgpt.site/docent" target="_blank" rel="noopener noreferrer">Kopieer docentcode en open het docentenoverzicht</a>
+</div>
+<details id="manual"><summary>Toon docentcode</summary><p><code id="code"></code></p></details>
+<p id="status" role="status"></p>
+<p>Kies in het docentenoverzicht <strong>Nieuwe rondecode</strong> en daarna <strong>Toon uitslagen</strong>.</p>
+</div>
+<script>
+const unlock = document.getElementById('unlock');
+const decode = value => Uint8Array.from(atob(value), character => character.charCodeAt(0));
+unlock.addEventListener('submit', async event => {
+  event.preventDefault();
+  const status = document.getElementById('unlock-status');
+  const input = document.getElementById('access-code');
+  const button = unlock.querySelector('button');
+  button.disabled = true;
+  try {
+    const material = await crypto.subtle.importKey('raw', new TextEncoder().encode(input.value.trim()), 'PBKDF2', false, ['deriveKey']);
+    const key = await crypto.subtle.deriveKey({
+      name:'PBKDF2', hash:'SHA-256', iterations:310000, salt:decode('QTMifh4CluYC5ImWsoXKQQ==')
+    }, material, {name:'AES-GCM',length:256}, false, ['decrypt']);
+    const plaintext = await crypto.subtle.decrypt({
+      name:'AES-GCM',iv:decode('2K/VAq9+fmqwXWPf')
+    }, key, decode('io4lbCgDDnVyajZOXjchQfSr2bQCXIiZF00b0yIPMQQ='));
+    document.getElementById('code').textContent = new TextDecoder().decode(plaintext);
+    document.getElementById('links').hidden = false;
+    unlock.hidden = true;
+    input.value = '';
+    status.textContent = '';
+    document.querySelector('#links a').focus();
+  } catch {
+    status.textContent = 'De pagina kon niet worden ontgrendeld. Controleer je toegangscode.';
+    input.select();
+  } finally {
+    button.disabled = false;
+  }
+});
+document.getElementById('teacher').addEventListener('click', () => {
+  const code = document.getElementById('code').textContent;
+  const status = document.getElementById('status');
+  function showCode(){
+    document.getElementById('manual').open = true;
+    status.textContent = 'Kopieer de code hierboven en plak die in het docentenoverzicht.';
+  }
+  if(!navigator.clipboard){showCode();return;}
+  navigator.clipboard.writeText(code).then(
+    () => {status.textContent = 'Docentcode gekopieerd. Plak die in het docentenoverzicht.';},
+    showCode
+  );
+});
+</script>
+</main></body></html>
