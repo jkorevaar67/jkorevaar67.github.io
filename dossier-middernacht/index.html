@@ -89,6 +89,53 @@ header .intro{min-width:0}
 @media(max-width:640px){header{grid-template-columns:1fr;gap:.55rem}.scene{min-height:125px}.light-control{margin-top:.35rem}}
 @media(max-width:400px){.questions button{font-size:.87rem}.questions button::before{margin-right:.12rem;width:.32rem;height:.32rem}}
 @media(prefers-reduced-motion:reduce){.candle::before,.eureka.flash{animation:none}.beam{transition:none}}
+
+/* ===== Murdoku-look: lichte, warme uitstraling ===== */
+:root{color-scheme:light;--base:#f6edda;--panel:#fffaf0;--ink:#2b2430;--soft:#6b5f5c;--line:#e0d0b2;--amber:#a85a12;--blue:#1f6f7d;--green:#2f7d4f;--red:#b5402f;--wall:#4a3426;font-family:system-ui,"Segoe UI",sans-serif}
+body{background:radial-gradient(circle at 12% 0,#fde6b8aa 0,transparent 30rem),radial-gradient(circle at 92% 8%,#bfe3e6aa 0,transparent 28rem),linear-gradient(#0000000a 1px,transparent 1px) 0 0/100% 28px,var(--base);border-top:8px solid;border-image:linear-gradient(90deg,#2a7f8e,#f2a93b,#c4553f,#5a9e5f) 1}
+header small{display:inline-block;background:#fff;border:1px solid #cfe3e6;border-radius:99px;padding:.2rem .75rem;color:var(--blue)}
+header small::before{content:"🔍 "}
+h1{color:#2b2430}h1 span{color:#c4553f}
+header p{color:#5b4f4c;font-size:1.05rem}
+.scene{box-shadow:0 14px 30px #4a342633}
+nav{background:#fffaf0f2;border-block:1px solid var(--line);backdrop-filter:blur(6px)}
+nav a,.button,button{background:#fff;border:1px solid #d8c6a3;color:var(--ink);box-shadow:0 2px 0 #e0d0b2;transition:transform .12s,background .12s}
+nav a:hover,button:not(:disabled):hover{background:#fdecc8;transform:translateY(-1px)}
+.primary{background:#f2a93b;border-color:#d98b17;color:#3a2205;box-shadow:0 2px 0 #c9791a}
+.primary:hover{background:#f6b95a!important}
+.panel{background:var(--panel);border:1px solid var(--line);border-top:6px solid var(--accent,#2a7f8e);border-radius:18px;box-shadow:0 10px 24px #4a34261a}
+#opgaven{--accent:#2a7f8e}#aanwijzingen{--accent:#f2a93b}#plattegrond{--accent:#5a9e5f}#dader{--accent:#c4553f}
+#opgaven h2::before{content:"📝 "}#aanwijzingen h2::before{content:"🔎 "}#plattegrond h2::before{content:"🏠 "}#dader h2::before{content:"🕵️ "}
+code{background:#f3e6c8;border-radius:5px;padding:.05rem .35rem}
+summary{cursor:pointer;font-weight:700;color:var(--blue)}
+input,select{background:#fff;color:var(--ink);border:1px solid #cdb98f}
+.questions button[aria-current=true],.people button[aria-pressed=true],.axis[aria-pressed=true]{background:#2a7f8e;border-color:#1f6270;color:#fff}
+.questions button.done:not([aria-current=true]){background:#fde8b8;border-color:#e0a63e;color:#5a3606}
+.questions button::before{background:#c9b99a}.questions button.done::before{background:#f2a93b;box-shadow:0 0 6px 1px #f2a93b}
+.eureka{background:#fff1cf;color:#7a4a05;border-color:#e0a63e;box-shadow:0 0 14px #f2a93b55}.eureka::before{color:#e08a00}
+.success{color:var(--green)}.error{color:var(--red)}
+#torch-toggle[aria-pressed=true]{background:#f2a93b;border-color:#d98b17;color:#3a2205}
+.people button b{background:#2b2430;color:#fff;border-radius:50%;width:1.7rem;height:1.7rem;display:grid;place-items:center;font-size:.85rem}
+.people button[aria-pressed=true] b{background:#fff;color:#1f6270}
+/* kamers: echte vloeren */
+.gallery{background-color:#dfb076;background-image:repeating-linear-gradient(0deg,#0000 0 13px,#7a4b1f26 13px 14px),repeating-linear-gradient(90deg,#0000 0 27px,#7a4b1f26 27px 28px)}
+.salon{background-color:#cdbadf;background-image:radial-gradient(#ffffff66 1.2px,transparent 1.8px);background-size:9px 9px}
+.orangery{background-color:#d4e9c4;background-image:conic-gradient(#bddba9 25% ,transparent 0 50%,#bddba9 0 75%,transparent 0);background-size:26px 26px}
+.office{background-color:#c98f66;background-image:repeating-linear-gradient(90deg,#0000 0 17px,#5a301a30 17px 18px)}
+.legend span{color:#2b2430;font-weight:700;border:1px solid #4a342688;padding:.2rem .6rem;border-radius:8px}
+.board{gap:0;padding:6px;background:#efe2c6;border:1px solid var(--line);border-radius:14px}
+.axis{background:#fff;color:#8a7a60;border-color:#e0d0b2;box-shadow:none;margin:1px}
+.cell{box-shadow:inset 0 0 0 1px #0000000d;overflow:hidden}
+.cell svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(1px 2px 1px #0004)}
+.cell.play{box-shadow:inset 0 0 0 2px #fffc,inset 0 0 0 3px #4a342666;cursor:pointer;transform:none}
+.cell.play:hover{filter:brightness(1.1);box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 4px #f2a93b}
+.cell.play svg{height:76%;inset:2px 2px auto}
+.cell small{position:absolute;left:2px;right:2px;bottom:2px;background:#fffaf0dd;color:#2b2430;border-radius:4px;padding:0 2px;font-weight:700}
+.cell b{inset:auto;top:46%;left:50%;transform:translate(-50%,-50%);width:clamp(22px,4.6vw,34px);height:clamp(22px,4.6vw,34px);border-radius:50%;display:grid;place-items:center;background:#2b2430;color:#fff;border:2px solid #f2a93b;font-size:clamp(.8rem,2vw,1.05rem);box-shadow:0 2px 6px #0006}
+.cell.mark::after{background:repeating-linear-gradient(135deg,transparent 0 4px,#2b243050 4px 7px)}
+.wall-right{border-right:5px solid var(--wall)}.wall-bottom{border-bottom:5px solid var(--wall)}
+.wall-left{border-left:5px solid var(--wall)}.wall-top{border-top:5px solid var(--wall)}
+#board-status{color:var(--soft)}
 </style>
 </head>
 <body>
@@ -316,6 +363,27 @@ function toggleAxis(set,i,button){
  button.setAttribute('aria-pressed',String(set.has(i)));
  drawBoard();
 }
+const S=x=>'<svg viewBox="0 0 40 40" aria-hidden="true">'+x+'</svg>';
+const bookCols=['#c0504d','#3c78a8','#e0b341','#4f9a63','#8a5aa8'];
+const shelf=[6,17,28].map((y,i)=>[6,12,18,24,30].map((x,j)=>'<rect x="'+x+'" y="'+y+'" width="4.5" height="9" fill="'+bookCols[(i*3+j)%5]+'"/>').join('')).join('');
+const leaf=(f,a)=>'<g fill="'+f+'" stroke="#256b3a" transform="rotate('+a+' 20 20)"><ellipse cx="20" cy="10" rx="5" ry="9"/><ellipse cx="20" cy="30" rx="5" ry="9"/><ellipse cx="10" cy="20" rx="9" ry="5"/><ellipse cx="30" cy="20" rx="9" ry="5"/></g>';
+const ART={
+ K:S('<rect x="4" y="6" width="32" height="28" rx="3" fill="#8a5a3b" stroke="#4a2d1a" stroke-width="1.5"/><path d="M20 6v28" stroke="#4a2d1a"/><circle cx="16" cy="20" r="1.7" fill="#f3d08a"/><circle cx="24" cy="20" r="1.7" fill="#f3d08a"/>'),
+ P:S(leaf('#4aa862',0)+leaf('#3a9150',45)+'<circle cx="20" cy="20" r="5" fill="#a0603a" stroke="#6b3b20"/>'),
+ A:S('<rect x="3" y="5" width="50" height="30" rx="6" fill="#b4584e" stroke="#6d2b27" stroke-width="1.5"/><rect x="9" y="13" width="50" height="20" rx="3" fill="#cc6f63"/><rect x="3" y="5" width="6" height="30" rx="3" fill="#963f37"/>'),
+ B:S('<rect x="-13" y="5" width="50" height="30" rx="6" fill="#b4584e" stroke="#6d2b27" stroke-width="1.5"/><rect x="-19" y="13" width="50" height="20" rx="3" fill="#cc6f63"/><rect x="31" y="5" width="6" height="30" rx="3" fill="#963f37"/>'),
+ O:S('<circle cx="20" cy="20" r="14" fill="#b9824f" stroke="#6b4423" stroke-width="1.5"/><circle cx="20" cy="20" r="9" fill="none" stroke="#d9a671"/><circle cx="20" cy="20" r="3.5" fill="#fff" stroke="#6b4423"/>'),
+ T:S('<rect x="3" y="9" width="34" height="21" rx="2" fill="#1d2430" stroke="#0b0f16" stroke-width="1.5"/><rect x="6" y="12" width="28" height="15" fill="#6fb6d4"/><path d="M6 12l12 15H6z" fill="#ffffff40"/><rect x="13" y="31" width="14" height="3" rx="1" fill="#1d2430"/>'),
+ L:S('<rect x="3" y="4" width="34" height="32" rx="2" fill="#7a4e32" stroke="#432a18" stroke-width="1.5"/><path d="M5 15.500h30M5 26.500h30" stroke="#432a18"/>'+shelf),
+ F:S('<rect x="3" y="5" width="34" height="30" rx="4" fill="#1b1b22" stroke="#000"/><rect x="6" y="20" width="28" height="12" fill="#f6f1e6"/><path d="M11 20v12M16 20v12M21 20v12M26 20v12M31 20v12" stroke="#999"/><rect x="9" y="20" width="4" height="7" fill="#1b1b22"/><rect x="19" y="20" width="4" height="7" fill="#1b1b22"/><rect x="26" y="20" width="4" height="7" fill="#1b1b22"/>')
+};
+const PLAY={
+ Tapijt:S('<rect x="4" y="4" width="32" height="26" rx="2" fill="#b8473f" stroke="#f6e3c0" stroke-width="2"/><rect x="9" y="9" width="22" height="16" fill="none" stroke="#f6e3c0"/><path d="M20 11l7 6-7 6-7-6z" fill="#f2a93b"/>'),
+ Raam:S('<rect x="7" y="3" width="26" height="27" rx="2" fill="#a8dcf0" stroke="#fff" stroke-width="3"/><path d="M20 3v27M7 16h26" stroke="#fff" stroke-width="2"/><rect x="5" y="30" width="30" height="3" fill="#d9c7a3" stroke="#8a7a60" stroke-width=".6"/>'),
+ Stoel:S('<rect x="10" y="3" width="20" height="8" rx="3" fill="#8a5a3b"/><rect x="9" y="11" width="22" height="20" rx="4" fill="#c58a4a" stroke="#6b4423"/>'),
+ Vloer:S('<path d="M4 9h32M4 18h32M4 27h32M14 9v9M26 18v9M10 27v5" stroke="#0000003a" stroke-width="1.5"/><circle cx="20" cy="18" r="3" fill="#ffffff80"/>')
+};
+const LAYOUT=['.KPK.LFL','P.PEE.OT','KO.PAB.K','ABE.KPE.','.PEP.LEP','P.OEE.AB','PO.KTK.P','KPP.KOL.'];
 const board = by('board');
 function axis(symbol,label,set,i){
  const btn=makeButton(symbol,()=>toggleAxis(set,i,btn));
@@ -331,7 +399,9 @@ for(let r=0;r<8;r++){
  for(let c=0;c<8;c++){
   const spot=spots.find(item=>item.r===r && item.c===c);
   const tile=spot ? makeButton('',()=>place(spot)) : make('div');
-  tile.className='cell '+rooms[roomOf(r,c)].style+(spot?' play':'')+(c===3?' wall-right':'')+(r===3?' wall-bottom':'');
+  const code=LAYOUT[r][c], door=code==='E';
+  tile.className='cell '+rooms[roomOf(r,c)].style+(spot?' play':'')+((c===3&&!door)||c===7?' wall-right':'')+((r===3&&!door)||r===7?' wall-bottom':'')+(c===0?' wall-left':'')+(r===0?' wall-top':'');
+  if(spot) tile.innerHTML=PLAY[spot.feature]; else if(ART[code]) tile.innerHTML=ART[code];
   if(spot) tile.append(make('small',spot.feature),make('b'));
   drawn.push({tile,r,c,spot});
   board.append(tile);
