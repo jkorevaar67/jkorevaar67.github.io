@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dossier Middernacht · VWO 4</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--base:#101b28;--panel:#172635;--ink:#f4f3ec;--soft:#bfccd5;--line:#45596b;--amber:#ffd186;--blue:#bdeff7;--green:#b7e9be;--red:#ffc5bb;font:16px/1.5 system-ui,sans-serif}
+body{margin:0;background:radial-gradient(ellipse at 87% 2%,#284459 0,transparent 37rem),var(--base);color:var(--ink)}
+header,main,.nav-inner{width:min(1200px,100%);margin:auto;padding-inline:clamp(.65rem,3vw,2rem)}
+header{padding-top:2rem;padding-bottom:1.55rem}
+header small{color:var(--blue);font:700 .83rem/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.14em}
+h1,h2,p{margin:0 0 .65rem}
+h1{font:900 clamp(2.4rem,7.5vw,5.75rem)/.95 system-ui,sans-serif;letter-spacing:-.07em;margin:.4rem 0 1rem}
+h1 span{color:var(--amber)}
+header p{max-width:62ch;color:var(--soft)}
+nav{position:sticky;top:0;z-index:5;background:#101b28f7;border-block:1px solid var(--line)}
+.nav-inner{display:flex;flex-wrap:wrap;gap:.45rem;padding-block:.4rem}
+nav a,.button,button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:#24394b;border:1px solid #657a8b;border-radius:8px;color:var(--ink);padding:.38rem .72rem;font:700 1rem/1.25 system-ui,sans-serif;text-decoration:none;cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+button:disabled{opacity:.55;cursor:default}
+.primary{background:var(--amber);border-color:var(--amber);color:#292017}
+main{padding-top:1rem;padding-bottom:2rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:start;gap:1rem}
+.panel{padding:clamp(.65rem,2.1vw,1.15rem);background:var(--panel);border:1px solid var(--line);border-radius:16px;scroll-margin-top:74px;margin-bottom:1rem}
+h2{font-size:clamp(1.2rem,4vw,1.65rem);line-height:1.15}
+ol.rules{padding-left:1.4rem;margin:.5rem 0}
+.note{color:var(--soft);font-size:.92rem}
+.questions{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin:.7rem 0}
+.questions button{padding:0;min-width:0}
+.questions button[aria-current=true],.people button[aria-pressed=true],.axis[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#142a35}
+.questions button.done:not([aria-current=true]){background:#315642;border-color:#76a990}
+.question{border-top:1px solid var(--line);padding-top:.75rem}
+.heading{color:var(--amber);font-size:.86rem;font-weight:800}
+form{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:.6rem 0}
+input,select{min-height:44px;min-width:0;padding:.4rem .55rem;border:1px solid #768b9b;border-radius:8px;background:#101b28;color:var(--ink);font:inherit}
+input{width:min(12rem,100%)}
+.feedback{color:var(--amber);font-weight:650}
+.success{color:var(--green)}.error{color:var(--red)}
+.clues{margin:.5rem 0 0;padding-left:1.65rem}.clues li{padding:.32rem 0}
+.clues li::marker{color:var(--amber);font-weight:750}
+.people{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:.6rem 0}
+.people button{padding:.25rem .1rem;font-size:.81rem;flex-direction:column;gap:.1rem}
+.people button:last-child{grid-column:1/-1;justify-self:start;padding:.25rem .6rem}
+.people b{font:800 1rem ui-monospace,monospace}
+.legend{display:flex;flex-wrap:wrap;gap:.35rem;margin:.55rem 0}
+.legend span{border:1px solid #6c8495;border-radius:5px;padding:.13rem .38rem;font-size:.82rem}
+.gallery{background:#2e405b}.salon{background:#254c50}.orangery{background:#374c3f}.office{background:#55433b}
+.board{display:grid;grid-template-columns:1.55rem repeat(8,minmax(0,1fr));gap:1px}
+.cell{background-image:linear-gradient(145deg,#ffffff05,transparent);color:var(--ink);min-width:0;min-height:clamp(36px,6.6vw,54px);position:relative;display:grid;place-items:center;border:0;border-radius:0;padding:0;text-align:center}
+.cell.play{box-shadow:inset 0 0 0 2px #a5b8c5}
+.cell small{font-size:clamp(.52rem,1.35vw,.79rem);line-height:1.05;overflow-wrap:anywhere}
+.cell b{position:absolute;inset:auto 2px 2px auto;border-radius:4px;padding:0 .2rem;background:var(--amber);color:#292017;font-size:.8rem;z-index:1}
+.cell b:empty{display:none}
+.cell.mark::after{content:'';inset:0;position:absolute;pointer-events:none;background:repeating-linear-gradient(135deg,transparent 0 4px,#080c1399 4px 7px)}
+.wall-right{border-right:3px solid #0b1420}.wall-bottom{border-bottom:3px solid #0b1420}
+.axis{min-height:26px;border-radius:4px;padding:0;font:700 .9rem ui-monospace,monospace}
+#board-status{margin:.55rem 0 0;min-height:1.4em}
+[hidden]{display:none!important}
+@media(max-width:850px){main{grid-template-columns:1fr}}
+@media(max-width:400px){nav a{font-size:.82rem;padding:.3rem .46rem}.board{grid-template-columns:1.2rem repeat(8,minmax(0,1fr))}}
+/* Responsive light scene */
+header{position:relative;display:grid;grid-template-columns:1fr minmax(13rem,30%);align-items:center;gap:1.2rem}
+header .intro{min-width:0}
+.scene{position:relative;min-height:180px;overflow:hidden;border:1px solid #53667c;border-radius:20px;isolation:isolate;background:radial-gradient(ellipse at 29% 56%,#8150336b,transparent 58%),linear-gradient(145deg,#243851,#0a1422 75%)}
+.scene::before{content:"";position:absolute;inset:auto 0 0;height:32%;background:repeating-linear-gradient(169deg,#5b4b4d40 0 1px,transparent 1px 12px),linear-gradient(#263346,#0f1824)}
+.scene::after{content:"";position:absolute;inset:5px;border:1px solid #ffffff0f;border-radius:15px;pointer-events:none}
+.lamps{position:absolute;inset:0 12% auto;display:flex;justify-content:space-between}
+.lamps i{width:3px;height:30px;background:#627187;position:relative}
+.lamps i::after{content:"";position:absolute;top:24px;left:-7px;width:17px;height:12px;border-radius:60% 60% 46% 46%;background:#ffe5a7;box-shadow:0 0 13px 5px #ffbd6170,0 6px 26px 8px #f0ad5b42}
+.candle{position:absolute;bottom:15%;left:25%;width:30px;height:49px;border-radius:7px 7px 4px 4px;background:linear-gradient(90deg,#9d644b,#fff0cc 42%,#c88a5b 100%);box-shadow:0 1px 16px #f8aa6555}
+.candle::before{content:"";position:absolute;bottom:100%;left:9px;width:12px;height:24px;border-radius:65% 35% 51% 49%;background:radial-gradient(ellipse at 53% 70%,#fffbe6 10%,#ffdd72 55%,#f78143 80%);box-shadow:0 0 17px 6px #ffc27580,0 0 35px 12px #ec895638;transform-origin:50% 100%;animation:flicker 2.8s ease-in-out infinite alternate}
+.candle::after{content:"";position:absolute;bottom:-5px;left:-13px;width:56px;height:7px;border-radius:50%;background:#594449;z-index:-1}
+.torch{position:absolute;z-index:2;right:9%;bottom:18%;width:58px;height:19px;border-radius:5px 11px 11px 5px;transform:rotate(22deg);background:repeating-linear-gradient(90deg,#8796a2 0 3px,#435367 4px 7px);box-shadow:0 3px 4px #0008}
+.torch::before{content:"";position:absolute;left:-11px;top:-4px;width:19px;height:27px;border-radius:5px;background:linear-gradient(#bac3c8,#56677b 54%,#263549);border-left:4px solid #cfb17a}
+.beam{position:absolute;inset:16% 27% 28% 17%;clip-path:polygon(0 0,100% 83%,95% 100%,0 66%);opacity:0;background:linear-gradient(280deg,#fff1adba,#ffe2a012 92%);pointer-events:none;transition:opacity .25s ease}
+.scene.lit .beam{opacity:1}.scene.lit .torch::before{border-left-color:#fff2b0;box-shadow:-8px -2px 17px #ffe6a290}
+.light-control{display:flex;justify-content:flex-end;margin-top:.5rem}
+#torch-toggle[aria-pressed=true]{background:var(--amber);color:#281c13;border-color:var(--amber)}
+.questions button{position:relative;padding-left:.3rem}
+.questions button::before{content:"";width:.43rem;height:.43rem;border-radius:50%;background:#788b98;margin-right:.23rem}
+.questions button.done::before{background:#ffdf80;box-shadow:0 0 8px 2px #ffc74d}
+.questions button.done:not([aria-current=true]){background:#493c31;border-color:#ad873f;color:#fff4d2}
+.eureka{display:inline-flex;align-items:center;gap:.45rem;margin:.5rem 0;padding:.24rem .65rem;background:#49361d;color:#ffe7a4;border:1px solid #d5a750;border-radius:8px;font-weight:850;box-shadow:0 0 15px #f9b74d40}
+.eureka::before{content:"✦";color:#ffdc7f}
+.eureka.flash{animation:discover .38s ease-out both}
+@keyframes discover{from{transform:translateY(4px) scale(.93);opacity:.2}to{transform:none;opacity:1}}
+@keyframes flicker{0%,43%,100%{transform:scale(.92,1.04) rotate(3deg)}37%,72%{transform:scale(1.05,.86) rotate(-8deg)}}
+@media(max-width:640px){header{grid-template-columns:1fr;gap:.55rem}.scene{min-height:125px}.light-control{margin-top:.35rem}}
+@media(max-width:400px){.questions button{font-size:.87rem}.questions button::before{margin-right:.12rem;width:.32rem;height:.32rem}}
+@media(prefers-reduced-motion:reduce){.candle::before,.eureka.flash{animation:none}.beam{transition:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="intro"><small>4 vwo B · afgeleiden en meetkunde</small>
+<h1>Dossier <span>Middernacht</span></h1>
+<p>Even na middernacht valt de muziek stil in het landhuis van de familie Van Loon. Vera is dood gevonden. Ze was in een kamer met precies één andere persoon. Uit zestien opgaven haal je de verklaringen waarmee je vaststelt wie bij haar was.</p>
+</div>
+<div>
+  <div id="light-scene" class="scene" aria-hidden="true">
+    <div class="lamps"><i></i><i></i><i></i><i></i></div>
+    <div class="candle"></div><div class="beam"></div><div class="torch"></div>
+  </div>
+  <div class="light-control"><button type="button" id="torch-toggle" aria-pressed="false">Zaklamp aanzetten</button></div>
+</div>
+</header>
+<nav aria-label="Onderdelen"><div class="nav-inner">
+<a href="#opgaven">Opgaven</a><a href="#plattegrond">Plattegrond</a><a href="#aanwijzingen">Aanwijzingen</a><a href="#dader">Dader</a>
+</div></nav>
+<main>
+<div>
+<section class="panel" id="opgaven">
+<h2>Open de verklaringen</h2>
+<p class="note">Geef exacte antwoorden zonder eenheid. Je mag een breuk of wortel typen, bijvoorbeeld <code>3/4</code> of <code>2√5</code>. Na twee foute pogingen krijg je een andere opgave voor dezelfde aanwijzing.</p>
+<p id="progress" class="heading" aria-live="polite"></p>
+<div id="questions" class="questions" role="group" aria-label="Kies een opgave"></div>
+<div class="question">
+<p id="topic" class="heading"></p>
+<p id="prompt"></p>
+<details id="math-hint"><summary>Rekenhint</summary><p id="hint"></p></details>
+<form id="answer-form" novalidate>
+<input id="answer" aria-label="Exact antwoord" aria-describedby="prompt" autocomplete="off">
+<button id="root-key" type="button" aria-label="Voeg wortelteken in" hidden>√</button>
+<button id="fraction-key" type="button" aria-label="Voeg breukstreep in">/</button>
+<button id="check-answer" class="primary">Controleer</button>
+</form>
+<p id="answer-status" class="feedback" aria-live="polite"></p>
+<p class="eureka" id="eureka" hidden>Eureka! Aanwijzing ontdekt.</p>
+<p id="opened-clue" class="success" hidden></p>
+<button type="button" id="next-question">Volgende ongeopende opgave</button>
+</div>
+</section>
+<section class="panel" id="aanwijzingen">
+<h2>Geopende aanwijzingen</h2>
+<p class="note">Boven, onder, links en rechts gelden voor de hele plattegrond, ook als personen in verschillende kamers staan. Bij «hetzelfde soort plek» vergelijk je het woord dat in het vak staat.</p>
+<p id="no-clues">Hier verschijnen je aanwijzingen zodra je een opgave goed hebt.</p>
+<ol id="clues" class="clues"></ol>
+</section>
+</div>
+<div>
+<section class="panel" id="plattegrond">
+<h2>Plattegrond van het landhuis</h2>
+<p class="note">Zet elke persoon in één omlijnd vak. In elke rij en kolom komt precies één persoon. Kies eerst een naam en tik dan op een vak. Met ↓ en → arceer je tijdelijk een kolom of rij.</p>
+<div class="people" id="people" aria-label="Kies een persoon"></div>
+<div class="legend" aria-label="Kamers">
+<span class="gallery">Galerij</span><span class="salon">Muziekkamer</span><span class="orangery">Oranjerie</span><span class="office">Bibliotheek</span>
+</div>
+<div class="board" id="board" aria-label="Plattegrond met acht rijen en acht kolommen"></div>
+<p class="note" id="board-status" role="status"></p>
+</section>
+<section class="panel" id="dader">
+<h2>Wie bleef bij Vera achter?</h2>
+<p id="gate" role="status">Open eerst alle zestien aanwijzingen en plaats iedereen correct.</p>
+<form id="accuse" hidden>
+<label for="suspect">De dader</label>
+<select id="suspect" required><option value="">Kies een naam</option></select>
+<button class="primary">Controleer de dader</button>
+</form>
+<p id="verdict" aria-live="polite"></p>
+</section>
+</div>
+</main>
+<script>
+const people = {N:'Naomi',J:'Jasper',I:'Ilse',R:'Rens',M:'Maya',S:'Silas',B:'Bibi',V:'Vera'};
+const ids = Object.keys(people);
+const rooms = [
+ {name:'Galerij',style:'gallery'}, {name:'Muziekkamer',style:'salon'},
+ {name:'Oranjerie',style:'orangery'}, {name:'Bibliotheek',style:'office'}
+];
+const features = [
+ ['Tapijt','Raam'],['Stoel','Tapijt'],['Raam','Stoel'],['Vloer','Raam'],
+ ['Stoel','Vloer'],['Tapijt','Stoel'],['Vloer','Tapijt'],['Vloer','Raam']
+];
+const roomOf = (r,c) => 2 * Number(r >= 4) + Number(c >= 4);
+const spots = features.flatMap((pair,r) => pair.map((feature,i) => {
+ const c = r % 4 + 4*i;
+ return {r,c,room:roomOf(r,c),feature};
+}));
+const clues = [
+ 'Naomi en Ilse waren in dezelfde kamer.',
+ 'Jasper en Rens waren in dezelfde kamer.',
+ 'Maya en Bibi waren in dezelfde kamer.',
+ 'Vera deelde haar kamer met precies één andere persoon.',
+ 'Naomi stond hoger op de plattegrond dan Ilse.',
+ 'Jasper stond hoger op de plattegrond dan Rens.',
+ 'Maya stond hoger op de plattegrond dan Bibi.',
+ 'Van boven naar beneden stonden Ilse, Silas en Vera in die volgorde, met eventueel andere personen ertussen.',
+ 'Naomi en Jasper stonden op hetzelfde soort plek.',
+ 'Ilse en Rens stonden op hetzelfde soort plek.',
+ 'Bibi en Jasper stonden op hetzelfde soort plek.',
+ 'Maya en Vera stonden op hetzelfde soort plek.',
+ 'Naomi stond links van Jasper.',
+ 'Ilse stond links van Rens.',
+ 'Maya stond rechts van Silas.',
+ 'Vera stond niet bij een raam.'
+];
+function facts(map){
+ const {N,J,I,R,M,S,B,V} = map;
+ return [
+  N.room === I.room, J.room === R.room, M.room === B.room,
+  Object.values(map).filter(spot => spot.room === V.room).length === 2,
+  N.r < I.r, J.r < R.r, M.r < B.r, I.r < S.r && S.r < V.r,
+  N.feature === J.feature, I.feature === R.feature, B.feature === J.feature, M.feature === V.feature,
+  N.c < J.c, I.c < R.c, M.c > S.c, V.feature !== 'Raam'
+ ];
+}
+const rational = (numerator,denominator=1) => ({numerator,denominator});
+const radical = square => ({square});
+const tasks = [
+ {topic:'Instapper · Machtsregel', start:3, make:n=>[
+  'Voor f(x) = x². Bereken f′(' + n + ').','De afgeleide van x² is 2x.',rational(2*n)]},
+ {topic:'Afgeleiden · Productregel', start:5, make:n=>[
+  'Gegeven g(x) = (x² + '+n+')(3x − 2). Bereken g′(2).','Bereken in x = 2 de waarden en afgeleiden van beide factoren.',rational(28+3*n)]},
+ {topic:'Afgeleiden · Quotiëntregel', start:6, make:n=>[
+  'Gegeven h(x) = (x² + '+n+')/(x + 1). Bereken h′(1) exact.','De teller wordt teller′ × noemer − teller × noemer′.',rational(3-n,4)]},
+ {topic:'Afgeleiden · Raaklijn', start:2, make:n=>[
+  'Gegeven f(x) = x³ − 3x + 2. De raaklijn bij x = '+n+' snijdt de y-as. Bereken de y-waarde van dat snijpunt.','Gebruik y = f(a) + f′(a)(x − a) en neem daarna x = 0.',rational(2-2*n**3)]},
+ {topic:'Afgeleiden · Horizontale raaklijn', start:8, make:n=>[
+  'Voor p(x) = '+n+'x² − 12x + 5. Bereken exact bij welke x-waarde de raaklijn horizontaal is.','Een horizontale raaklijn heeft richtingscoëfficiënt nul.',rational(6,n)]},
+ {topic:'Afgeleiden · Parameter', start:7, make:n=>[
+  'Gegeven fₚ(x) = px² − '+n+'x. De raaklijn bij x = 2 heeft helling 3. Bereken p exact.','Vul x = 2 in de afgeleide in en stel de uitkomst gelijk aan 3.',rational(n+3,4)]},
+ {topic:'Afgeleiden · Gemiddelde snelheid', start:7, make:n=>[
+  'De plaats van een fietser is s(t) = 2t² + '+n+'t meter. Bereken de gemiddelde snelheid tussen t = 1 en t = 5, in m/s.','Deel de verandering in plaats door de verandering in tijd.',rational(12+n)]},
+ {topic:'Afgeleiden · Differentiequotiënt', start:4, make:n=>[
+  'Voor f(x) = x³. Bereken het differentiequotiënt op het interval ['+n+', '+(n+2)+'].','Gebruik (f(b) − f(a))/(b − a).',rational(3*n*n+6*n+4)]},
+ {topic:'Meetkunde · Sinusregel', start:7, make:n=>[
+  'In driehoek ABC zijn A = 30° en B = 45°. BC = '+n+' cm. Bereken AC exact in cm.','Gebruik de sinusregel met de zijden tegenover A en B.',radical(2*n*n)]},
+ {topic:'Meetkunde · Cosinusregel', start:5, make:n=>[
+  'Vanuit één hoekpunt lopen twee zijden van '+n+' cm en '+(n+2)+' cm, met een hoek van 60° ertussen. Bereken de overstaande zijde exact in cm.','Gebruik de cosinusregel. cos 60° = 1/2.',radical(n*n+2*n+4)]},
+ {topic:'Meetkunde · Oppervlakte', start:9, make:n=>[
+  'Twee zijden van een driehoek zijn 8 cm en '+n+' cm. De ingesloten hoek is 45°. Bereken de exacte oppervlakte in cm².','Neem 8 als basis en gebruik de sinus om de bijbehorende hoogte te berekenen.',radical(8*n*n)]},
+ {topic:'Meetkunde · Gelijkvormigheid', start:5, make:n=>[
+  'In driehoek ABC ligt D op AB en E op AC. DE ∥ BC. AD = '+n+' cm, DB = 3 cm en BC = '+(n+4)+' cm. Bereken DE exact in cm.','Vergelijk DE/BC met AD/AB. AB is de hele zijde.',rational(n*(n+4),n+3)]},
+ {topic:'Meetkunde · Hoogtelijn', start:5, make:n=>[
+  'Een gelijkbenige driehoek heeft benen van '+(n+2)+' cm en een basis van '+(2*n)+' cm. Bereken de hoogte op de basis exact in cm.','De hoogtelijn halveert de basis. Gebruik Pythagoras in één helft.',radical(4*n+4)]},
+ {topic:'Meetkunde · Cosinus van een hoek', start:7, make:n=>[
+  'Een gelijkbenige driehoek heeft benen van '+n+' cm en een basis van 6 cm. Bereken de cosinus van de tophoek exact.','De tophoek ligt tegenover de basis. Isoleer de cosinus in de cosinusregel.',rational(n*n-18,n*n)]},
+ {topic:'Meetkunde · Oppervlakteverhouding', start:6, make:n=>[
+  'Twee gelijkvormige driehoeken hebben overeenkomstige zijden van '+n+' cm en '+(n+2)+' cm. De grote driehoek heeft een oppervlakte van '+(n+2)**2+' cm². Bereken de oppervlakte van de kleine driehoek.','De verhouding van de oppervlakten is het kwadraat van de verhouding van de zijden.',rational(n*n)]},
+ {topic:'Afgeleiden · Snelheid en afstand', start:6, make:n=>[
+  'Tot t = 4 geldt s(t) = t³/8 + '+n+'t, met s in meter. Daarna rijdt het voorwerp met de snelheid van t = 4 door. Bereken de afgelegde afstand na 7 seconden, in meter.','Bereken eerst s(4) en s′(4). Na vier seconden is de snelheid drie seconden lang constant.',rational(26+7*n)]}
+];
+function problem(index,version){
+ const task = tasks[index];
+ const n = task.start + version;
+ const [prompt,hint,answer] = task.make(n);
+ return {prompt,hint,answer};
+}
+function parseRational(raw){
+ const value = raw.trim().replace(/−/g,'-').replace(',','.');
+ const frac = value.match(/^([+-]?\d{1,15})\s*\/\s*(\d{1,15})$/);
+ if(frac && BigInt(frac[2]) !== 0n) return [BigInt(frac[1]),BigInt(frac[2])];
+ const decimal = value.match(/^([+-]?)(\d{1,15})(?:\.(\d{1,15}))?$/);
+ if(!decimal) return null;
+ const decimals = decimal[3] || '';
+ return [(decimal[1] === '-' ? -1n : 1n)*BigInt(decimal[2]+decimals),10n**BigInt(decimals.length)];
+}
+function accepts(raw,expected){
+ if(expected.square === undefined){
+  const pair = parseRational(raw);
+  return !!pair && pair[0]*BigInt(expected.denominator) === pair[1]*BigInt(expected.numerator);
+ }
+ const clean = raw.replace(/\s+/g,'').replace(/[×·]/g,'*');
+ const root = clean.match(/^(?:(\d{1,10})\*?)?(?:√(\d{1,12})|(?:sqrt|wortel|√)\((\d{1,12})\))$/i);
+ if(root){
+  const coefficient = BigInt(root[1] || 1);
+  return coefficient**2n * BigInt(root[2] || root[3]) === BigInt(expected.square);
+ }
+ const pair = parseRational(raw);
+ return !!pair && pair[0] > 0n && pair[0]**2n === BigInt(expected.square)*pair[1]**2n;
+}
+function safePlacement(map,id,spot){
+ return !Object.entries(map).some(([other,pos]) =>
+  other !== id && (pos.r === spot.r || pos.c === spot.c));
+}
+function boardFits(map){
+ return ids.every(id=>map[id]) && ids.every(id=>safePlacement(map,id,map[id])) && facts(map).every(Boolean);
+}
+const by = id => document.getElementById(id);
+const torchToggle = by('torch-toggle');
+torchToggle.addEventListener('click',()=>{
+ const on=by('light-scene').classList.toggle('lit');
+ torchToggle.setAttribute('aria-pressed',String(on));
+ torchToggle.textContent=on?'Zaklamp uitzetten':'Zaklamp aanzetten';
+});
+const state = tasks.map(()=>({version:0,wrong:0,done:false,message:'',draft:''}));
+const placed = {};
+const markedRows = new Set(), markedCols = new Set(), drawn = [];
+let current = 0, selected = null;
+const make = (tag,text) => {const node=document.createElement(tag); if(text) node.textContent=text; return node;};
+const makeButton = (text,click) => {const button=make('button',text);button.type='button';button.addEventListener('click',click);return button;};
+const navButtons = tasks.map((_,i)=>{
+ const btn = makeButton(String(i+1),()=>{current=i;drawQuestion();});
+ btn.setAttribute('aria-label','Opgave '+(i+1));
+ by('questions').append(btn);
+ return btn;
+});
+const cast = [...ids,'erase'].map(id=>{
+ const btn = makeButton('',()=>{
+  selected=id;
+  cast.forEach(({button,id:key})=>button.setAttribute('aria-pressed',String(key===selected)));
+  by('board-status').textContent = id==='erase' ? 'Wissen geselecteerd.' : people[id]+' geselecteerd. Kies een omlijnd vak.';
+ });
+ btn.setAttribute('aria-pressed','false');
+ if(id==='erase'){btn.textContent='Wissen';}
+ else {
+  btn.append(make('b',id),make('span',people[id]));
+  if(id!=='V') by('suspect').append(new Option(people[id],id));
+ }
+ by('people').append(btn);
+ return {id,button:btn};
+});
+function toggleAxis(set,i,button){
+ if(set.has(i)) set.delete(i); else set.add(i);
+ button.setAttribute('aria-pressed',String(set.has(i)));
+ drawBoard();
+}
+const board = by('board');
+function axis(symbol,label,set,i){
+ const btn=makeButton(symbol,()=>toggleAxis(set,i,btn));
+ btn.className='axis';
+ btn.setAttribute('aria-label',label);
+ btn.setAttribute('aria-pressed','false');
+ board.append(btn);
+}
+board.append(make('span'));
+for(let c=0;c<8;c++) axis('↓','Arceer kolom',markedCols,c);
+for(let r=0;r<8;r++){
+ axis('→','Arceer rij',markedRows,r);
+ for(let c=0;c<8;c++){
+  const spot=spots.find(item=>item.r===r && item.c===c);
+  const tile=spot ? makeButton('',()=>place(spot)) : make('div');
+  tile.className='cell '+rooms[roomOf(r,c)].style+(spot?' play':'')+(c===3?' wall-right':'')+(r===3?' wall-bottom':'');
+  if(spot) tile.append(make('small',spot.feature),make('b'));
+  drawn.push({tile,r,c,spot});
+  board.append(tile);
+ }
+}
+function drawBoard(){
+ for(const {tile,r,c,spot} of drawn){
+  tile.classList.toggle('mark',markedRows.has(r)||markedCols.has(c));
+  if(!spot) continue;
+  const id=ids.find(name=>placed[name]===spot);
+  tile.querySelector('b').textContent=id||'';
+  tile.setAttribute('aria-label',rooms[spot.room].name+', '+spot.feature+(id?', '+people[id]:''));
+ }
+}
+function place(spot){
+ const status=by('board-status');
+ const occupant=ids.find(id=>placed[id]===spot);
+ if(!selected){status.textContent='Kies eerst een persoon.';return;}
+ if(selected==='erase'){
+  if(occupant) delete placed[occupant];
+ }else{
+  if(occupant && occupant!==selected){status.textContent='Dit vak is bezet. Wis de letter eerst.';return;}
+  if(!safePlacement(placed,selected,spot)){status.textContent='In deze rij of kolom staat al iemand.';return;}
+  placed[selected]=spot;
+ }
+ status.textContent=Object.keys(placed).length+' van de 8 personen geplaatst.';
+ drawBoard();
+ updateGate();
+}
+function updateGate(){
+ const complete=state.every(item=>item.done);
+ const ready=complete && boardFits(placed);
+ by('accuse').hidden=!ready;
+ by('verdict').textContent='';
+ by('gate').textContent=ready?'De plattegrond klopt. Kies de dader.'
+  : !complete ? 'Open eerst alle zestien aanwijzingen en plaats iedereen correct.'
+  : 'Alle verklaringen zijn open. Controleer of alle acht personen op de juiste plek staan.';
+ if(!ready) by('suspect').value='';
+}
+function drawQuestion(){
+ const item=state[current];
+ const question=problem(current,item.version);
+ by('topic').textContent='Opgave '+(current+1)+' · '+tasks[current].topic;
+ by('prompt').textContent=question.prompt;
+ by('hint').textContent=question.hint;
+ by('math-hint').open=false;
+ by('answer').value=item.draft;
+ by('answer').disabled=item.done;
+ by('check-answer').disabled=item.done;
+ by('fraction-key').disabled=item.done;
+ by('root-key').disabled=item.done;
+ by('root-key').hidden=question.answer.square===undefined;
+ by('answer-status').textContent=item.message;
+ by('eureka').hidden=!item.done;
+ by('eureka').classList.remove('flash');
+ by('opened-clue').hidden=!item.done;
+ by('opened-clue').textContent=item.done?clues[current]:'';
+ navButtons.forEach((btn,i)=>{
+  btn.setAttribute('aria-current',String(i===current));
+  btn.setAttribute('aria-label','Opgave '+(i+1)+(state[i].done?', geopend':''));
+  btn.classList.toggle('done',state[i].done);
+ });
+ const solved=state.filter(item=>item.done).length;
+ by('progress').textContent=solved+' van 16 aanwijzingen geopend';
+ by('next-question').hidden=solved===tasks.length;
+}
+function drawClues(){
+ by('clues').replaceChildren();
+ state.forEach((item,i)=>{
+  if(item.done){
+   const li=make('li',clues[i]);
+   li.value=i+1;
+   by('clues').append(li);
+  }
+ });
+ by('no-clues').hidden=state.some(item=>item.done);
+}
+function insert(text){
+ const input=by('answer');
+ input.setRangeText(text,input.selectionStart,input.selectionEnd,'end');
+ state[current].draft=input.value;
+ input.focus();
+}
+by('root-key').addEventListener('click',()=>insert('√'));
+by('fraction-key').addEventListener('click',()=>insert('/'));
+by('answer').addEventListener('input',()=>{state[current].draft=by('answer').value;});
+by('answer-form').addEventListener('submit',event=>{
+ event.preventDefault();
+ const item=state[current];
+ if(item.done) return;
+ const answer=by('answer').value;
+ if(!answer.trim()){
+  by('answer-status').textContent='Vul eerst een antwoord in.';
+  return;
+ }
+ item.draft=answer;
+ if(accepts(answer,problem(current,item.version).answer)){
+  item.done=true;
+  item.message='Goed. De aanwijzing is geopend.';
+  drawClues();
+  updateGate();
+ }else if(++item.wrong===2){
+  item.version++;
+  item.wrong=0;
+  item.draft='';
+  item.message='Je krijgt een nieuwe opgave voor dezelfde aanwijzing.';
+ }else{
+  item.message='Nog niet juist. Controleer je berekening.';
+ }
+ drawQuestion();
+ if(item.done) by('eureka').classList.add('flash');
+ if(!item.done) by('answer').focus();
+});
+by('next-question').addEventListener('click',()=>{
+ for(let offset=1;offset<=tasks.length;offset++){
+  const next=(current+offset)%tasks.length;
+  if(!state[next].done){current=next;drawQuestion();break;}
+ }
+});
+by('accuse').addEventListener('submit',event=>{
+ event.preventDefault();
+ if(!state.every(item=>item.done) || !boardFits(placed)) return;
+ const id=by('suspect').value;
+ if(id==='V' || !placed[id]) return;
+ const correct=placed[id].room===placed.V.room;
+ by('verdict').className=correct?'success':'error';
+ by('verdict').textContent=correct?'Zaak opgelost! Geef de naam van de dader door aan je docent.':'Deze persoon was in een andere kamer. Kijk nog eens wie bij Vera stond.';
+});
+drawQuestion();
+drawBoard();
+</script>
+</body>
+</html>
