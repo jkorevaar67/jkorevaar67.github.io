@@ -141,8 +141,11 @@ h1 em{background-size:300% 100%;animation:flow 7s linear infinite}@keyframes flo
 @media (prefers-reduced-motion: reduce) {
   .hero-waves canvas { animation: none; }
 }
-.inspector-home{margin-top:16px;padding:18px 22px;background:#f5efdf;color:#272420;border-left:5px solid #a03732;border-radius:12px}
-.inspector-home .kicker{color:#87322f}.inspector-home h3{margin:.25rem 0;font-size:1.55rem}.inspector-home p:last-child{margin-bottom:0}
+ .spel-raster{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:1rem;margin-top:1rem}
+.spel-raster .spel-tegel{display:flex;flex-direction:column;gap:0;min-width:0;padding:0;overflow:hidden;border:1px solid #ded5ed;border-radius:18px;background:#fff;color:#252035;text-decoration:none;box-shadow:0 4px 0 #e7dff0}
+.spel-cover{display:grid;place-items:center;min-height:82px;padding:.6rem;text-align:center;background:var(--game-cover);color:var(--game-ink);font-weight:850;font-size:clamp(1.15rem,4vw,1.8rem)}
+.spel-info{display:grid;gap:.25rem;padding:.8rem 1rem 1rem}.spel-info strong{font-size:1.1rem}.spel-info small{color:#654a84;font-weight:750}.spel-tegel:hover .spel-info strong{text-decoration:underline}
+.spel-tegel:focus-visible{outline:3px solid #573583;outline-offset:3px}
 </style>
 </head>
 <body>
@@ -248,17 +251,11 @@ h1 em{background-size:300% 100%;animation:flow 7s linear infinite}@keyframes flo
 </section>
 
 <section id="spellen" aria-labelledby="spellen-titel">
-<div class="section-title"><h2 id="spellen-titel">Wiskundespellen</h2><a href="/spellen/">Bekijk de spellen →</a></div>
-<div class="tiles teachers">
-<a href="/spellen/"><strong>Getallenlab en Metrolijn 3</strong><span aria-hidden="true">↗</span><small>Reken met Groep 8 of stap in de metro van HAVO 2.</small></a>
-</div>
-<article class="inspector-home">
-<p class="kicker">Villa Meridian · VWO 4</p>
-<h3>Inspector Meridian</h3>
-<p>Het licht valt uit. Als het weer aangaat, is Victor dood. Wie was bij hem?</p>
-<p><a class="cta" href="/inspector-meridian/">Open het dossier</a></p>
-<p><a href="/inspector-meridian/beheer/">Docententoegang</a></p>
-</article>
+<div class="section-title"><h2 id="spellen-titel">Wiskundespellen</h2><a href="/spellen/">Alle spellen →</a></div>
+<div class="spel-raster"><a href="/getallenlab/" class="spel-tegel" style="--game-cover:#ffdda0;--game-ink:#713c17"><span class="spel-cover" aria-hidden="true">+ × −</span><span class="spel-info"><small>Groep 8</small><strong>Getallenlab</strong><span>Gooi de dobbelsteen en reken je een weg over het bord.</span></span></a>
+<a href="/wiznova/HAVO2-H3-metrolijn.html" class="spel-tegel" style="--game-cover:#bce9dd;--game-ink:#145447"><span class="spel-cover" aria-hidden="true">● ━ ● ━ ●</span><span class="spel-info"><small>HAVO 2</small><strong>Metrolijn 3</strong><span>Oefen lineaire formules terwijl je de metrolijn aflegt.</span></span></a>
+<a href="/inspector-meridian/" class="spel-tegel" style="--game-cover:#f2d5bf;--game-ink:#742e2f"><span class="spel-cover" aria-hidden="true">Villa Meridian</span><span class="spel-info"><small>VWO 4</small><strong>Inspector Meridian</strong><span>Kraak acht aanwijzingen in Villa Meridian.</span></span></a>
+<a href="/dossier-middernacht/" class="spel-tegel" style="--game-cover:#293e53;--game-ink:#ffe2a3"><span class="spel-cover" aria-hidden="true">✦ Middernacht</span><span class="spel-info"><small>VWO 4</small><strong>Dossier Middernacht</strong><span>Los zestien opgaven op en open de verklaringen.</span></span></a></div>
 </section>
 <section id="onderzoekend-leren"><div class="section-title"><h2>Onderzoekend leren met WON</h2></div>
 <div class="tiles teachers"><a href="/won/#schooltuin"><strong>Hoe groot kan je schooltuin worden?</strong><span aria-hidden="true">↗</span><small>Voorspel, test en vergelijk met 24 meter hek.</small></a>
