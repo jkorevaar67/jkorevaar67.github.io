@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kas 17 · Het laatste logboek</title>
+<style>
+*{box-sizing:border-box}
+:root{color:#26364b;background:#f7f3e8;font:16px/1.53 system-ui,sans-serif;--ink:#26364b;--muted:#435668;--border:#b8cacf;--navy:#263e59;--cream:#fffaf0;--aqua:#bee9de;--gold:#ffda8b}
+body{margin:0;background:radial-gradient(ellipse at 92% 38%,#e0f0ee,transparent 36rem),#f7f3e8}
+header{background:#deeee9;border-bottom:1px solid #b1c9c4}
+.hero,main,.nav{width:min(1280px,100%);margin:auto;padding-inline:clamp(.65rem,3vw,2rem)}
+.hero{display:grid;grid-template-columns:1.04fr 1fr;align-items:center;gap:clamp(.6rem,3vw,2rem);padding-block:clamp(1.05rem,3vw,2.4rem)}
+.tag{font:800 .81rem/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.085em;color:#3e5874}
+h1,h2,h3,p{margin:0 0 .65rem}
+h1{font:900 clamp(3rem,9vw,7.2rem)/.87 system-ui,sans-serif;letter-spacing:-.088em;margin:.5rem 0 1rem}
+h1 span{display:block;color:#64455c;font:750 clamp(1.2rem,4vw,2.45rem)/1.13 Georgia,serif;letter-spacing:normal;margin-top:.62rem}
+header p{max-width:60ch}
+.scene{height:clamp(145px,26vw,310px);position:relative;overflow:hidden;border:1px solid #8da6b6;border-radius:20px;isolation:isolate;background:radial-gradient(circle at 79% 23%,#ffe4a3 0 8%,transparent 8.5%),linear-gradient(155deg,#7387ad,#b9a2c2 57%,#f3c8a9)}
+.scene::before{content:"";position:absolute;inset:auto -12% -23% -12%;height:55%;border-radius:49% 45% 0 0;background:#4f7771;box-shadow:-90px -24px 0 #668f83,95px -7px 0 #668f83}
+.glasshouse{position:absolute;left:15%;bottom:16%;width:70%;height:56%;background:repeating-linear-gradient(90deg,transparent 0 17%,#385866 17% 18.5%),linear-gradient(120deg,#5d8799db,#eddb8fcf);border:4px solid #385866;box-shadow:0 6px 6px #30425942;z-index:2}
+.glasshouse::before{content:"";position:absolute;inset:auto -4% 100%;height:60%;clip-path:polygon(0 100%,50% 0,100% 100%);background:repeating-linear-gradient(90deg,#f9df9e 0 17%,#577987 17% 19%);border-bottom:5px solid #385866}
+.glasshouse::after{content:"";position:absolute;inset:30% 11% 22%;background:radial-gradient(ellipse at 16% 74%,#527f64 0 9%,transparent 10%),radial-gradient(ellipse at 28% 58%,#286651 0 11%,transparent 12%),radial-gradient(ellipse at 72% 54%,#527d62 0 12%,transparent 13%),radial-gradient(ellipse at 83% 81%,#31634f 0 14%,transparent 15%);border-bottom:4px solid #385866}
+.door{position:absolute;bottom:0;left:44%;height:74%;width:15%;border:3px solid #385866;background:#eed79591;z-index:3}
+nav{position:sticky;top:0;z-index:6;background:#fffaf3f7;border-bottom:1px solid var(--border)}
+.nav{display:flex;gap:.45rem;flex-wrap:wrap;padding-block:.42rem}
+nav a,button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:white;border:1px solid #8ba9ae;border-radius:10px;color:var(--ink);padding:.38rem .72rem;font:750 1rem/1.22 system-ui,sans-serif;text-decoration:none;cursor:pointer}
+button.primary{background:#294b63;border-color:#294b63;color:#fff}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #9a4c26;outline-offset:3px}
+main{padding-top:1rem;padding-bottom:2rem;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:start;gap:1rem}
+.panel{padding:clamp(.68rem,2vw,1.12rem);background:#fffdfa;border:1px solid var(--border);border-radius:17px;box-shadow:0 4px 0 #dce1d7;margin-bottom:1rem;scroll-margin-top:70px}
+h2{font:750 clamp(1.42rem,4vw,1.9rem)/1.12 Georgia,serif}h3{font-size:clamp(1.08rem,4vw,1.35rem);line-height:1.2}
+.note{font-size:.92rem;color:var(--muted)}
+.tabs{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:.65rem 0 .85rem}
+.tabs button{padding:0}.tabs button[aria-current="true"],.cast [aria-pressed="true"],.axis[aria-pressed="true"]{background:#365873;color:white}
+.tabs button.opened:not([aria-current="true"]){background:#d4ede0;color:#265344}
+.tagline{color:#674461;font-size:.86rem;font-weight:800}
+.table-wrap{overflow:auto;border:1px solid #c4d2cc;border-radius:10px;margin:.65rem 0}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+td,th{text-align:left;padding:.4rem .5rem;vertical-align:top}
+th{background:#ddeee9;font-weight:800}tbody tr:nth-child(even){background:#f4efe6}
+th[scope=row]{background:inherit}
+fieldset{border:0;margin:.45rem 0;padding:0;min-width:0}legend{font-weight:750;margin:.3rem 0}
+.choice{display:flex;align-items:flex-start;gap:.45rem;border:1px solid #cedad1;border-radius:8px;padding:.44rem;margin:.33rem 0;background:#f7faf6;cursor:pointer}
+.choice input{margin:.32rem .15rem 0;accent-color:#305a71}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem;margin:.55rem 0}
+input[type=text],select{font:inherit;color:inherit;min-height:44px;padding:.42rem .55rem;min-width:0;border:1px solid #93aab1;border-radius:8px;background:#fff}
+input[type=text]{width:min(12rem,100%)}
+details{margin:.52rem 0}summary{font-weight:750;cursor:pointer}
+.feedback{color:#834129;font-weight:720;min-height:1.35em}
+.clue{background:#e2f2e7;border:1px solid #aac9b5;border-left:5px solid #3c8767;border-radius:9px;padding:.6rem .72rem;font-weight:680}
+.clues{margin:.5rem 0 0;padding-left:1.65rem}.clues li{padding:.26rem 0}
+.legend{display:flex;flex-wrap:wrap;gap:5px;margin:.52rem 0}.legend span{font-size:.82rem;font-weight:750;border-radius:6px;padding:.16rem .35rem;border:1px solid #819292}
+.gallery{--tile:#b7c8e3;background-color:#b7c8e3}.lab{--tile:#bde6da;background-color:#bde6da}.winter{--tile:#f7d8a8;background-color:#f7d8a8}.archive{--tile:#dfc4df;background-color:#dfc4df}
+.cast{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:.5rem 0}
+.cast button{padding:.25rem .1rem;font-size:.8rem;flex-direction:column;gap:.15rem;background:#fff7e7}
+.cast button:last-child{grid-column:1/-1;justify-self:start;padding:.3rem .6rem}
+.portrait{display:block;position:relative;width:2.6rem;max-width:100%;height:2.08rem;border-radius:7px;overflow:hidden;background:var(--face-bg,#c1d9e3)}
+.portrait::before{content:"";position:absolute;inset:14% 34% 26%;background:#c78d63;border-radius:48%;box-shadow:0 -4px 0 var(--hair,#5c3c4b)}
+.portrait::after{content:"";position:absolute;inset:68% 13% -28%;border-radius:50%;background:var(--coat,#486954)}
+.cast button:nth-child(3n+2) .portrait{--face-bg:#f2d5a5;--hair:#463548;--coat:#994e59}
+.cast button:nth-child(3n+3) .portrait{--face-bg:#ddc8e8;--hair:#944850;--coat:#415979}
+.cast button:nth-child(4n) .portrait::before{background:#99684e}
+.board{display:grid;grid-template-columns:1.45rem repeat(8,minmax(0,1fr));gap:1px}
+.cell{display:grid;align-content:center;justify-items:center;gap:2px;position:relative;min-width:0;min-height:clamp(34px,6.45vw,55px);padding:1px;color:#262630;border:0;border-radius:0;text-align:center;background-image:repeating-linear-gradient(90deg,#56496e19 0 1px,transparent 1px 9px)}
+.cell.lab,.cell.winter{background-image:conic-gradient(#ffffff32 0 25%,#63364a12 0 50%,#ffffff32 0 75%,#63364a12 0);background-size:16px 16px}
+.cell.play{box-shadow:inset 0 0 0 2px #4d5267}.cell.play:hover{box-shadow:inset 0 0 0 3px #935354}
+.cell.play:focus-visible{z-index:2;outline-offset:-3px}
+.cell small{background:#fff9eb;color:#232b3e;font-weight:750;font-size:clamp(.48rem,1.27vw,.73rem);line-height:1.12;border-radius:3px;padding:1px 2px;max-width:100%;overflow-wrap:anywhere}
+.cell b{position:absolute;right:2px;top:2px;color:white;background:#583f63;font-size:.73rem;border-radius:3px;padding:0 .2rem;z-index:2}.cell b:empty{display:none}
+.cell.mark::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(135deg,transparent 0 5px,#3c385369 5px 8px);z-index:1}
+.wall-right{border-right:3px solid #484a59}.wall-bottom{border-bottom:3px solid #484a59}
+.axis{min-height:24px;padding:0;border-radius:5px;font:800 .83rem ui-monospace,monospace}
+.prop{position:relative;display:block;width:68%;max-width:41px;height:clamp(13px,3vw,25px);border-radius:4px;box-shadow:0 2px 2px #302c4255;pointer-events:none}
+.prop::before,.prop::after{content:"";position:absolute}
+.chair{width:56%;border:1px solid #8c4c64;background:linear-gradient(90deg,#af657b 0 17%,#e0a6a7 17% 83%,#af657b 83%);border-radius:45% 45% 25% 25%;box-shadow:0 2px #6b4056,inset 0 4px #ac5875}
+.cabinet{border:2px solid #654734;background:repeating-linear-gradient(90deg,#8b6044 0 5px,#bf895a 5px 9px)}
+.cabinet::before{inset:14%;border:1px solid #eabb88;background:linear-gradient(90deg,#72513e 46%,#cda377 48% 52%,#72513e 54%)}
+.cabinet::after{inset:39% 39%;border-inline:2px solid #f9d59e}
+.table{border:2px solid #805136;border-radius:43%;background:repeating-linear-gradient(17deg,#a16a49 0 4px,#c99569 4px 8px)}
+.table::before{inset:15%;border:1px solid #f4cba3;border-radius:50%}
+.plant{box-shadow:none;background:radial-gradient(ellipse at 20% 39%,#539561 0 18%,transparent 21%),radial-gradient(ellipse at 46% 22%,#397953 0 22%,transparent 25%),radial-gradient(ellipse at 79% 37%,#6aa768 0 19%,transparent 22%),radial-gradient(ellipse at 49% 52%,#437f4e 0 23%,transparent 26%)}
+.plant::before{inset:60% 27% 0;background:#c58566;border:1px solid #855747;clip-path:polygon(0 0,100% 0,85% 100%,15% 100%)}
+.window{border:2px solid #596584;background:linear-gradient(90deg,transparent 46%,#f4fcff 47% 54%,transparent 55%),linear-gradient(0deg,#82b9d1 46%,#f4fcff 47% 54%,#c5e0eb 55%);border-radius:43% 43% 5% 5%}
+.rug{outline:1px solid #91546f;border:3px double #f9dfb1;background:repeating-linear-gradient(45deg,#a35672 0 4px,#d08f85 4px 8px);border-radius:14%;transform:rotate(-5deg)}
+#board-status{margin:.5rem 0 0;min-height:1.4em}
+[hidden]{display:none!important}
+@media(max-width:850px){main{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:550px){.hero{grid-template-columns:1fr}.scene{height:145px}.tabs{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:390px){.board{grid-template-columns:1.17rem repeat(8,minmax(0,1fr))}nav a{font-size:.84rem;padding-inline:.39rem}.cell small{padding-inline:1px}}
+/* Warm, light case-file layout. */
+body{background:radial-gradient(ellipse at 9% 0,#ffe7b284,transparent 31rem),radial-gradient(ellipse at 97% 12%,#c9eeeb8f,transparent 34rem),#f9f1e4;border-top:6px solid #799e91}
+header{background:linear-gradient(112deg,#fff1ce,#e0f3e7 84%);border-bottom-color:#b9cbbf}
+h1{color:#293b52}h1 span{color:#8f4b51}
+.hero .tag{display:inline-block;padding:.18rem .62rem;background:#fff9ed;border:1px solid #d5c6a9;border-radius:20px}
+.scene{background:radial-gradient(circle at 79% 23%,#fff5b4 0 8%,transparent 8.5%),linear-gradient(145deg,#bedee7,#e9deef 54%,#fce4b5);box-shadow:0 6px 20px #6b6b5533}
+.glasshouse{background:repeating-linear-gradient(90deg,transparent 0 17%,#5f8385 17% 18.5%),linear-gradient(120deg,#9ecfd6,#fff1a7);border-color:#5f8385}
+.glasshouse::before{background:repeating-linear-gradient(90deg,#ffedb7 0 17%,#76a0a9 17% 19%);border-color:#5f8385}
+.glasshouse::after{border-color:#5f8385}
+.door{border-color:#5f8385}
+.lamps{position:absolute;inset:23% 10% auto;display:flex;justify-content:space-between;z-index:2}
+.lamps i{height:5px;width:10%;background:#ffe5a0;border-radius:4px;box-shadow:0 0 12px 4px #fff3a7}
+.candle{position:absolute;z-index:4;bottom:10%;left:10%;width:17px;height:29px;border-radius:5px 5px 2px 2px;background:linear-gradient(90deg,#b87955,#fff4d0 50%,#d89c64);box-shadow:0 2px 5px #604d4677}
+.candle::before{content:"";position:absolute;bottom:100%;left:5px;width:8px;height:15px;border-radius:65% 35% 51% 49%;background:#ffd46e;box-shadow:0 0 8px 4px #ffe2a2;transform-origin:50% 100%;animation:flame 2.8s ease-in-out infinite alternate}
+@keyframes flame{0%,100%{transform:rotate(3deg)}52%{transform:scale(.88,1.08) rotate(-6deg)}}
+.torch{position:absolute;z-index:4;right:9%;bottom:11%;width:43px;height:13px;border-radius:4px 8px 8px 4px;transform:rotate(18deg);background:repeating-linear-gradient(90deg,#65939a 0 3px,#416576 3px 6px);box-shadow:0 2px 4px #604d4680}
+.torch::before{content:"";position:absolute;left:-7px;top:-3px;width:12px;height:19px;border-radius:4px;background:#a4a8a0;border-left:3px solid #d8c18d}
+.beam{position:absolute;inset:19% 23% 12% 11%;z-index:3;clip-path:polygon(0 0,100% 84%,98% 100%,0 58%);opacity:0;background:linear-gradient(280deg,#fff8c4de,#fff3ac50);transition:opacity .2s ease}
+.scene.lit .beam{opacity:1}.scene.lit .torch::before{border-left-color:#fff8bc;box-shadow:0 0 10px 4px #ffe7a0}
+.lamp-control{display:flex;justify-content:flex-end;margin-top:.4rem}
+#lamp-toggle[aria-pressed=true]{background:#ffdf91;color:#4f3924;border-color:#ac843a}
+.panel{border-top:5px solid var(--accent,#799e91)}
+#onderzoek{--accent:#70a49a}#plattegrond{--accent:#c79362}#verklaringen{--accent:#aa86ae}#dader{--accent:#ca837e}
+.tabs button::before{content:"";height:.4rem;width:.4rem;border-radius:50%;background:#a9b5b4;margin-right:.26rem}
+.tabs button.opened::before{background:#ffcc4a;box-shadow:0 0 6px 2px #eab64880}
+.eureka{display:inline-block;margin:.35rem 0;padding:.24rem .55rem;border-radius:7px;background:#fff1b7;border:1px solid #b68b3b;color:#674322;font-weight:850}
+.eureka.flash{animation:discovery .34s ease-out both}
+@keyframes discovery{from{transform:scale(.92);opacity:.28}to{transform:none;opacity:1}}
+@media(max-width:550px){.lamp-control{margin-top:.3rem}}
+@media(prefers-reduced-motion:reduce){.candle::before,.eureka.flash{animation:none}.beam{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="hero">
+<div><p class="tag">WON · klas 1 havo/vwo</p><h1>Kas 17<span>Het laatste logboek</span></h1>
+<p>De avond vóór de onderzoeksexpo wordt Vera dood gevonden in proefkas 17. Acht mensen waren in het gebouw. In tien onderzoeksdossiers ligt telkens één verklaring verborgen. Onderzoek de gegevens en achterhaal wie bij Vera was.</p></div>
+<div><div class="scene" id="light-scene" aria-hidden="true">
+<div class="glasshouse"><div class="door"></div><div class="lamps"><i></i><i></i><i></i><i></i></div></div>
+<div class="beam"></div><div class="candle"></div><div class="torch"></div></div>
+<div class="lamp-control"><button type="button" id="lamp-toggle" aria-pressed="false">Zaklamp aanzetten</button></div></div>
+</div></header>
+<nav aria-label="Onderdelen"><div class="nav">
+<a href="#onderzoek">Dossiers</a><a href="#plattegrond">Plattegrond</a><a href="#verklaringen">Aanwijzingen</a><a href="#dader">Dader</a>
+</div></nav>
+<main>
+<div>
+<section class="panel" id="onderzoek">
+<h2>Onderzoek de dossiers</h2>
+<p class="note">Speel alleen of in een tweetal. Dit zijn fictieve onderzoeksgegevens. Noteer per dossier het getal of de vergelijking die jullie antwoord onderbouwt. Elk goed antwoord opent één aanwijzing. Gebruik de rekenhint als je vastloopt.</p>
+<p id="progress" class="tag" aria-live="polite"></p>
+<div id="tabs" class="tabs" role="group" aria-label="Kies een dossier"></div>
+<p class="tagline" id="skill"></p>
+<h3 id="title"></h3>
+<p id="info"></p>
+<div class="table-wrap" id="measurements"></div>
+<form id="answer-form" novalidate>
+<fieldset id="fields"><legend id="question"></legend><div id="options"></div></fieldset>
+<div class="actions"><button id="submit-answer" class="primary">Controleer antwoord</button><button type="button" id="next">Volgend ongeopend dossier</button></div>
+</form>
+<p class="feedback" id="status" role="status"></p>
+<p id="eureka" class="eureka" hidden>Eureka! Aanwijzing ontdekt.</p>
+<p class="clue" id="new-clue" hidden></p>
+<details id="hint-box"><summary>Bekijk de onderzoekshint</summary><p id="hint"></p></details>
+<details id="follow-box"><summary>Onderzoek verder</summary><p id="follow"></p></details>
+</section>
+<section class="panel" id="verklaringen">
+<h2>Geopende aanwijzingen</h2>
+<p class="note">Boven, onder, links en rechts gelden voor de hele plattegrond. Bij «hetzelfde soort plek» vergelijk je het woord dat in een vak staat.</p>
+<p id="empty">Hier komen je aanwijzingen te staan.</p>
+<ol id="clues" class="clues"></ol>
+</section>
+</div>
+<aside>
+<section class="panel" id="plattegrond">
+<h2>Plattegrond van Kas 17</h2>
+<p class="note">Kies een persoon en tik op een omlijnd vak. In elke rij en elke kolom staat precies één persoon. De meubels in vakken zonder omlijning zijn aankleding. Met ↓ en → arceer je een kolom of rij tijdelijk.</p>
+<div id="cast" class="cast" aria-label="Kies een persoon"></div>
+<div id="legend" class="legend" aria-label="Kamers"></div>
+<div id="board" class="board" aria-label="Plattegrond met acht rijen en acht kolommen"></div>
+<p id="board-status" class="note" role="status"></p>
+</section>
+<section class="panel" id="dader">
+<h2>Wie was bij Vera?</h2>
+<p id="gate" role="status">Open alle tien aanwijzingen en plaats daarna iedereen op de juiste plek.</p>
+<form id="accuse" class="actions" hidden><label for="suspect">Dader</label><select id="suspect" required><option value="">Kies een persoon</option></select><button class="primary">Controleer de dader</button></form>
+<p id="verdict" aria-live="polite"></p>
+</section>
+</aside>
+</main>
+<script type="application/json" id="dossier-data">[{"title": "Licht door het schaduwdoek", "skill": "Meten en vergelijken", "question": "Hoeveel lux lager is het gemiddelde met schaduwdoek dan zonder doek?", "info": "Dezelfde lamp, lichtmeter en meetafstand zijn gebruikt. De metingen zijn in drie rondes herhaald. Lux is een maat voor de verlichtingssterkte.", "head": ["Ronde", "Zonder doek (lux)", "Met doek (lux)"], "rows": [[1, 580, 470], [2, 600, 490], [3, 620, 510]], "hint": "Tel de drie metingen per situatie op en deel elk totaal door drie. Vergelijk daarna de gemiddelden.", "follow": "Stel een proef voor om het effect van twee lagen schaduwdoek te onderzoeken. Welke afstand en lamp moeten gelijk blijven?", "answer": 110, "clue": "Evi en Mila waren in dezelfde kamer. Evi stond hoger dan Mila."}, {"title": "De papierbrug", "skill": "Eerlijk vergelijken", "question": "Bij welke bruglengte levert vouwen de grootste extra draagkracht op, gemeten in extra muntjes?", "info": "Hier betekent bruglengte de afstand tussen de steunen. Alle bruggen hebben hetzelfde papierformaat. De tabel toont hoeveel muntjes de brug hield vlak voordat die inzakte.", "head": ["Afstand tussen steunen", "Plat papier", "Gevouwen papier"], "rows": [["10 cm", 9, 15], ["20 cm", 4, 8]], "options": ["Bij 10 cm", "Bij 20 cm", "Bij beide afstanden evenveel", "De tabel bevat geen vergelijkbare proeven"], "hint": "Vergelijk per rij gevouwen en plat papier. Vergelijk vervolgens die twee verschillen.", "follow": "Maak vier nieuwe bruggen van hetzelfde papier. Voorspel welke uitkomst bij een tweede meting kan veranderen.", "answer": 0, "clue": "Finn en Noor waren in dezelfde kamer."}, {"title": "Water dat verdwijnt", "skill": "Begin- en eindmetingen", "question": "Hoeveel milliliter méér water verdween uit bak A dan uit bak B?", "info": "De bakken hebben dezelfde vorm en staan 45 minuten in hetzelfde lokaal. Een ventilator blaast langs bak A. De beginhoeveelheden verschillen. De wateroppervlakken hebben dezelfde grootte.", "head": ["Bak", "Tijd", "Begin (mL)", "Einde (mL)"], "rows": [["A · met ventilator", "45 min", 160, 123], ["B · zonder ventilator", "45 min", 135, 108]], "hint": "De hoeveelheid die verdwijnt is begin minus einde. Bereken dat voor beide bakken.", "follow": "Hoe zou je een tweede proef opzetten met gelijke beginhoeveelheden? Beschrijf wat je verandert, meet en gelijk houdt.", "answer": 10, "clue": "Omar en Saar waren in dezelfde kamer."}, {"title": "Wie volg je?", "skill": "Bronnen gebruiken", "question": "Welke bron kun je het best als eerste gebruiken om te onderzoeken of lamp X méér licht geeft dan lamp Y op 30 cm afstand?", "info": "Je zoekt een vergelijking bij precies dezelfde afstand. Let op wie de proef deed, welke gegevens er zijn en wat je kunt controleren.", "head": ["Bron", "Wat staat er in?"], "rows": [["A · Verkooppagina", "De fabrikant noemt X de felste lamp, zonder meetwaarden."], ["B · Meetverslag", "X en Y zijn beide vijf keer gemeten op 30 cm met dezelfde meter. Alle meetwaarden en de opstelling staan erbij."], ["C · Ervaringsbericht", "Een leerling vindt X feller. De afstand is niet vermeld."]], "options": ["Bron A, want de maker kent de lamp.", "Bron B, want je kunt de metingen en meetopstelling vergelijken.", "Bron C, want het bericht komt van een leerling.", "Alle drie bewijzen hetzelfde."], "hint": "Zoek de bron die beide lampen onder dezelfde omstandigheden meet én de resultaten toont.", "follow": "Welke gegevens zou je aan bron C vragen om de vergelijking bruikbaar te maken?", "answer": 1, "clue": "Vera stond bij een kast. In haar kamer was precies één andere persoon."}, {"title": "De langzame rit", "skill": "Spreiding en uitschieters", "question": "Wat is de mediaan van alle vijf rijtijden, in seconden?", "info": "Een speelgoedauto legt telkens hetzelfde traject af. In rit 5 lag er tijdelijk een blaadje op de baan. De mediaan is de middelste waarde nadat je de tijden van klein naar groot hebt gezet.", "head": ["Rit", 1, 2, 3, 4, 5], "rows": [["Tijd (s)", 8, 7, 9, 8, 23]], "hint": "Sorteer alle vijf tijden en neem de derde waarde. Laat rit 5 in deze berekening staan.", "follow": "Bespreek wanneer het eerlijk is om een verstoorde meting apart te melden. Bereken ook het gemiddelde en vergelijk beide maten.", "answer": 8, "clue": "Van boven naar beneden stonden Evi, Ravi en Vera in die volgorde, met eventueel anderen ertussen."}, {"title": "Beweging en concentratie", "skill": "Verband of oorzaak?", "question": "Welke conclusie kun je verdedigen met deze gegevens?", "info": "De leerlingen kozen zelf of ze voor de puzzel een korte wandelpauze namen. Beide groepen maakten dezelfde puzzel. Je weet niet hoe goed ze vóór die pauze in puzzelen waren.", "head": ["Groep", "Aantal leerlingen", "Gemiddeld aantal goede antwoorden (van 10)"], "rows": [["Met wandelpauze", 12, 8], ["Zonder wandelpauze", 12, 6]], "options": ["De wandelpauze veroorzaakte zeker twee extra goede antwoorden.", "De wandelgroep scoorde gemiddeld hoger; de proef laat niet zien of de pauze daarvan de oorzaak was.", "Een wandelpauze helpt precies evenveel bij iedere leerling.", "De twee groepen scoorden gemiddeld gelijk."], "hint": "Onderscheid wat je meet van de verklaring die je ervoor bedenkt. De leerlingen zijn niet willekeurig verdeeld.", "follow": "Ontwerp een vervolgproef waarbij leerlingen door loting in de groepen komen. Wat meet je vóór en na de pauze?", "answer": 1, "clue": "Finn en Ravi stonden op hetzelfde soort plek."}, {"title": "De beste weegschaal", "skill": "Nauwkeurigheid en spreiding", "question": "Welke weegschaal kies je met de afgesproken beslisregel?", "info": "Een controlegewicht is precies 100 g. Kies eerst de weegschaal waarvan het gemiddelde het dichtst bij 100 g ligt. Is er gelijkspel? Kies dan de kleinste spreiding: hoogste min laagste meting.", "head": ["Weegschaal", "Meting 1 (g)", "Meting 2 (g)", "Meting 3 (g)"], "rows": [["A", 91, 91, 92], ["B", 96, 101, 103], ["C", 98, 100, 102]], "options": ["Weegschaal A", "Weegschaal B", "Weegschaal C", "B en C blijven gelijk volgens beide regels"], "hint": "Bereken eerst elk gemiddelde. Vergelijk de spreiding alleen als twee gemiddelden even dicht bij 100 liggen.", "follow": "Meet ook een controlegewicht van 50 g. Waarom kun je met één gewicht de hele weegschaal niet beoordelen?", "answer": 2, "clue": "Evi stond hoger dan Finn. Evi en Saar stonden op hetzelfde soort plek."}, {"title": "Welke helling haalt de lijn?", "skill": "Verhoudingen en percentages", "question": "Hoeveel procent van de ritten haalde de lijn bij de helling met het hoogste slagingspercentage?", "info": "Bij drie hellingen rolt dezelfde speelgoedauto zonder duw van hetzelfde startpunt op de helling. Per helling is een ander aantal ritten uitgevoerd.", "head": ["Helling", "Ritten", "Ritten die de lijn haalden"], "rows": [["Laag", 20, 12], ["Midden", 10, 8], ["Hoog", 25, 16]], "hint": "Deel per helling het aantal geslaagde ritten door het totale aantal ritten. Vergelijk de percentages.", "follow": "Plan dertig ritten per helling. Waarom is tien keer proberen minder overtuigend dan dertig keer?", "answer": 80, "clue": "Noor stond op tapijt, lager dan Finn en links van Mila."}, {"title": "De route naar de kas", "skill": "Beslissen met criteria", "question": "Welke route wint volgens beide voorwaarden en de beslisregel?", "info": "Een route komt alleen in aanmerking bij hoogstens één druk kruispunt en een mediaantijd van hoogstens 100 seconden. Van de geschikte routes wint de route met de laagste mediaantijd.", "head": ["Route", "Tijden in seconden", "Drukke kruispunten"], "rows": [["A", "88, 99, 110", 2], ["B", "105, 96, 98", 1], ["C", "100, 105, 107", 0], ["D", "91, 94, 96", 1]], "options": ["Route A", "Route B", "Route C", "Route D"], "hint": "Sorteer bij iedere route de drie tijden. Streep af op beide voorwaarden voordat je de overblijvers vergelijkt.", "follow": "Hoe zou de keuze kunnen uitpakken als je alleen de snelste losse looptijd vergelijkt?", "answer": 3, "clue": "Omar stond bij een raam, hoger dan Saar en links van Finn."}, {"title": "Welke planten groeiden harder?", "skill": "Verandering en conclusie", "question": "Welke conclusie past bij de gemeten verandering?", "info": "Dezelfde plantensoort kreeg evenveel water en groeide zeven dagen onder lamp A of B. De planten hadden bij de start verschillende hoogtes. Vergelijk per plant de groei: eindhoogte min beginhoogte.", "head": ["Plant", "Lamp", "Begin (cm)", "Einde (cm)"], "rows": [[1, "A", 10, 16], [2, "A", 11, 17], [3, "A", 9, 15], [4, "B", 16, 19], [5, "B", 17, 20], [6, "B", 15, 18]], "options": ["De planten bij lamp B groeiden gemiddeld meer, want ze waren op dag zeven langer.", "Beide groepen groeiden gemiddeld evenveel.", "De planten bij lamp A groeiden in deze proef gemiddeld 3 cm meer.", "Lamp A zorgt bij elke plantensoort altijd voor extra groei."], "hint": "Bereken eerst hoeveel elke plant in zeven dagen langer werd. Gebruik pas daarna het groepsgemiddelde.", "follow": "Bedenk hoe je planten van ongeveer gelijke starthoogte eerlijk verdeelt en hoe je de meetonzekerheid verkleint.", "answer": 2, "clue": "Mila en Omar stonden op hetzelfde soort plek. Ravi stond rechts van Noor."}]</script>
+<script>
+const people={E:'Evi',F:'Finn',M:'Mila',N:'Noor',O:'Omar',R:'Ravi',S:'Saar',V:'Vera'};
+const ids=Object.keys(people);
+const rooms=[
+ ['Galerij','gallery'],['Lichtlab','lab'],['Wintertuin','winter'],['Archief','archive']
+];
+const features={rug:'Tapijt',chair:'Stoel',plant:'Plant',window:'Raam',cabinet:'Kast'};
+const layout=[
+ [[0,'rug'],[1,'chair'],[4,'plant']],
+ [[1,'chair'],[2,'window'],[5,'rug']],
+ [[2,'plant'],[3,'cabinet'],[6,'window']],
+ [[3,'rug'],[4,'chair'],[7,'cabinet']],
+ [[0,'window'],[4,'rug'],[5,'chair']],
+ [[1,'plant'],[5,'chair'],[6,'window']],
+ [[2,'plant'],[6,'cabinet'],[7,'chair']],
+ [[0,'cabinet'],[3,'rug'],[7,'cabinet']]
+];
+const roomOf=(r,c)=>2*Number(r>=4)+Number(c>=4);
+const spots=layout.flatMap((row,r)=>row.map(([c,feature])=>({r,c,room:roomOf(r,c),feature})));
+const decoration=[
+ [0,2,'cabinet'],[0,6,'table'],[1,0,'plant'],[1,7,'cabinet'],
+ [2,0,'table'],[2,5,'chair'],[3,1,'plant'],[3,6,'plant'],
+ [4,2,'plant'],[4,7,'cabinet'],[5,3,'table'],[6,0,'chair'],
+ [6,4,'table'],[7,1,'plant'],[7,5,'chair']
+];
+function sameLine(map,id,spot){
+ return Object.entries(map).some(([other,pos])=>other!==id && (pos.r===spot.r||pos.c===spot.c));
+}
+const rules=[
+ ['EM',(E,M)=>E.room===M.room&&E.r<M.r],
+ ['FN',(F,N)=>F.room===N.room],
+ ['OS',(O,S)=>O.room===S.room],
+ ['V',V=>V.feature==='cabinet'],
+ ['ERV',(E,R,V)=>E.r<R.r&&R.r<V.r],
+ ['FR',(F,R)=>F.feature===R.feature],
+ ['EFS',(E,F,S)=>E.r<F.r&&E.feature===S.feature],
+ ['NMF',(N,M,F)=>N.c<M.c&&F.r<N.r&&N.feature==='rug'],
+ ['OSF',(O,S,F)=>O.r<S.r&&O.c<F.c&&O.feature==='window'],
+ ['MONR',(M,O,N,R)=>M.feature===O.feature&&N.c<R.c]
+];
+function followsKnownClues(map){
+ return rules.every(([letters,test])=>{
+  const involved=[...letters].map(id=>map[id]);
+  return !involved.every(Boolean)||test(...involved);
+ });
+}
+function boardFits(map){
+ return ids.every(id=>map[id]&&!sameLine(map,id,map[id]))
+  && followsKnownClues(map)
+  && Object.values(map).filter(spot=>spot.room===map.V.room).length===2;
+}
+function accepts(dossier,value){
+ if(dossier.options)return value.trim()!=='' && String(dossier.answer)===value;
+ const number=value.trim().replace(',','.');
+ return /^\d+(?:\.\d+)?$/.test(number)&&Number(number)===dossier.answer;
+}
+const by=id=>document.getElementById(id);
+const lamp=by('lamp-toggle');
+lamp.addEventListener('click',()=>{
+ const on=by('light-scene').classList.toggle('lit');
+ lamp.setAttribute('aria-pressed',String(on));
+ lamp.textContent=on?'Zaklamp uitzetten':'Zaklamp aanzetten';
+});
+const dossiers=JSON.parse(by('dossier-data').textContent);
+const make=(tag,text)=>{const node=document.createElement(tag);if(text!==undefined)node.textContent=text;return node;};
+const button=(text,action)=>{
+ const node=make('button',text);
+ node.type='button';
+ node.addEventListener('click',action);
+ return node;
+};
+const opened=new Set(), placed={}, marksR=new Set(), marksC=new Set(), tiles=[];
+let current=0,selected=null;
+const storageKey='kas17-won-v1';
+try{
+ const progress=JSON.parse(sessionStorage.getItem(storageKey));
+ for(const index of progress?.opened??[]) if(Number.isInteger(index)&&dossiers[index])opened.add(index);
+ for(const id of ids){
+  const spot=spots[progress?.placed?.[id]];
+  if(spot&&!sameLine(placed,id,spot))placed[id]=spot;
+ }
+ if(Number.isInteger(progress?.current)&&dossiers[progress.current])current=progress.current;
+}catch{}
+function save(){
+ try{sessionStorage.setItem(storageKey,JSON.stringify({opened:[...opened],current,
+  placed:Object.fromEntries(Object.entries(placed).map(([id,spot])=>[id,spots.indexOf(spot)]))
+ }));}catch{}
+}
+const tabButtons=dossiers.map((_,i)=>{
+ const btn=button(String(i+1),()=>{current=i;drawDossier();save();});
+ by('tabs').append(btn);return btn;
+});
+function drawTable(data){
+ const table=make('table'),thead=make('thead'),titles=make('tr'),tbody=make('tbody');
+ for(const heading of data.head){
+  const th=make('th',String(heading));th.scope='col';titles.append(th);
+ }
+ thead.append(titles);
+ for(const row of data.rows){
+  const tr=make('tr');
+  row.forEach((value,i)=>{
+   const cell=make(i===0?'th':'td',String(value));
+   if(i===0)cell.scope='row';
+   tr.append(cell);
+  });
+  tbody.append(tr);
+ }
+ table.append(thead,tbody);
+ by('measurements').replaceChildren(table);
+}
+function drawDossier(){
+ const d=dossiers[current],done=opened.has(current),options=by('options');
+ by('progress').textContent=opened.size+' van 10 aanwijzingen geopend';
+ by('skill').textContent='Dossier '+(current+1)+' · '+d.skill;
+ by('title').textContent=d.title;by('info').textContent=d.info;by('question').textContent=d.question;
+ by('hint').textContent=d.hint;by('follow').textContent=d.follow;
+ by('hint-box').open=false;by('follow-box').open=false;
+ by('status').textContent='';
+ by('eureka').hidden=!done;
+ by('eureka').classList.remove('flash');
+ by('new-clue').hidden=!done;
+ by('new-clue').textContent=done?d.clue:'';
+ by('fields').disabled=done;
+ by('submit-answer').disabled=done;
+ by('next').hidden=opened.size===dossiers.length;
+ drawTable(d);
+ options.replaceChildren();
+ if(d.options){
+  d.options.forEach((text,i)=>{
+   const label=make('label'),input=make('input');
+   label.className='choice';input.type='radio';input.name='option';input.value=String(i);
+   input.checked=done&&i===d.answer;
+   label.append(input,make('span',text));options.append(label);
+  });
+ }else{
+  const input=make('input');
+  input.id='number';input.type='text';input.inputMode='decimal';input.autocomplete='off';
+  input.setAttribute('aria-label','Vul alleen het getal in');
+  input.placeholder='Vul alleen het getal in';input.value=done?String(d.answer):'';
+  options.append(input);
+ }
+ tabButtons.forEach((btn,i)=>{
+  btn.setAttribute('aria-current',String(i===current));
+  btn.setAttribute('aria-label','Dossier '+(i+1)+(opened.has(i)?', geopend':''));
+  btn.classList.toggle('opened',opened.has(i));
+ });
+}
+function drawClues(){
+ by('empty').hidden=opened.size>0;
+ by('clues').replaceChildren();
+ dossiers.forEach((d,i)=>{if(opened.has(i)){const li=make('li',d.clue);li.value=i+1;by('clues').append(li);}});
+}
+by('answer-form').addEventListener('submit',event=>{
+ event.preventDefault();
+ if(opened.has(current))return;
+ const d=dossiers[current];
+ const marked=by('options').querySelector('input:checked');
+ const value=d.options?(marked?.value??''):by('number').value;
+ if(!accepts(d,value)){
+  by('status').textContent=value.trim()?'Nog niet juist. Controleer je vergelijking of lees de onderzoekshint.':'Kies of vul eerst een antwoord in.';
+  return;
+ }
+ opened.add(current);save();drawDossier();drawClues();updateGate();
+ by('eureka').classList.add('flash');
+ by('status').textContent='Goed onderzocht. Aanwijzing geopend.';
+});
+by('next').addEventListener('click',()=>{
+ for(let offset=1;offset<=dossiers.length;offset++){
+  const i=(current+offset)%dossiers.length;
+  if(!opened.has(i)){current=i;drawDossier();save();tabButtons[i].focus();break;}
+ }
+});
+const cast=[...ids,'erase'].map(id=>{
+ const btn=button('',()=>{
+  selected=id;
+  cast.forEach(([key,node])=>node.setAttribute('aria-pressed',String(key===selected)));
+  by('board-status').textContent=id==='erase'?'Wissen geselecteerd.':people[id]+' geselecteerd. Kies een omlijnd vak.';
+ });
+ btn.setAttribute('aria-pressed','false');
+ if(id==='erase')btn.textContent='Wissen';
+ else {
+  const shape=make('span');shape.className='portrait';shape.setAttribute('aria-hidden','true');
+  btn.append(shape,make('span',people[id]+(id==='V'?' · V':' · '+id)));
+  if(id!=='V')by('suspect').append(new Option(people[id],id));
+ }
+ by('cast').append(btn);
+ return [id,btn];
+});
+for(const [name,style] of rooms){
+ const marker=make('span',name);marker.className=style;by('legend').append(marker);
+}
+const board=by('board');
+function axis(symbol,label,set,index){
+ const node=button(symbol,()=>{
+  if(set.has(index))set.delete(index);else set.add(index);
+  node.setAttribute('aria-pressed',String(set.has(index)));drawBoard();
+ });
+ node.className='axis';node.setAttribute('aria-label',label);node.setAttribute('aria-pressed','false');
+ board.append(node);
+}
+function icon(kind){
+ const node=make('span');node.className='prop '+kind;node.setAttribute('aria-hidden','true');return node;
+}
+board.append(make('span'));
+for(let c=0;c<8;c++)axis('↓','Arceer kolom',marksC,c);
+for(let r=0;r<8;r++){
+ axis('→','Arceer rij',marksR,r);
+ for(let c=0;c<8;c++){
+  const spot=spots.find(item=>item.r===r&&item.c===c);
+  const tile=spot?button('',()=>place(spot)):make('div');
+  tile.className='cell '+rooms[roomOf(r,c)][1]+(spot?' play':'')+(c===3?' wall-right':'')+(r===3?' wall-bottom':'');
+  if(spot)tile.append(icon(spot.feature),make('small',features[spot.feature]),make('b'));
+  else{
+   const item=decoration.find(([row,col])=>r===row&&c===col);
+   if(item)tile.append(icon(item[2]));
+  }
+  tiles.push({tile,r,c,spot});board.append(tile);
+ }
+}
+function drawBoard(){
+ for(const {tile,r,c,spot} of tiles){
+  tile.classList.toggle('mark',marksR.has(r)||marksC.has(c));
+  if(!spot)continue;
+  const person=ids.find(id=>placed[id]===spot);
+  tile.querySelector('b').textContent=person??'';
+  tile.setAttribute('aria-label',rooms[spot.room][0]+', '+features[spot.feature]+(person?', '+people[person]:''));
+ }
+}
+function place(spot){
+ const status=by('board-status');
+ const occupant=ids.find(id=>placed[id]===spot);
+ if(!selected){status.textContent='Kies eerst een persoon.';return;}
+ if(selected==='erase'){if(occupant)delete placed[occupant];}
+ else{
+  if(occupant&&occupant!==selected){status.textContent='Dit vak is bezet. Wis de letter eerst.';return;}
+  if(sameLine(placed,selected,spot)){status.textContent='In die rij of kolom staat al iemand.';return;}
+  placed[selected]=spot;
+ }
+ status.textContent=Object.keys(placed).length+' van 8 personen geplaatst.';
+ save();drawBoard();updateGate();
+}
+function updateGate(){
+ const complete=opened.size===dossiers.length;
+ const ready=complete&&boardFits(placed);
+ by('accuse').hidden=!ready;
+ by('gate').textContent=ready?'De plattegrond klopt. Kies de dader.'
+  : complete?'Controleer de acht plaatsen met alle aanwijzingen.'
+  : 'Open alle tien aanwijzingen en plaats iedereen op de juiste plek.';
+ by('verdict').textContent='';
+ if(!ready)by('suspect').value='';
+}
+by('accuse').addEventListener('submit',event=>{
+ event.preventDefault();
+ if(opened.size!==dossiers.length||!boardFits(placed))return;
+ const id=by('suspect').value;
+ if(id==='V'||!Object.hasOwn(placed,id))return;
+ const right=placed[id].room===placed.V.room;
+ by('verdict').className=right?'clue':'feedback';
+ by('verdict').textContent=right?'Zaak opgelost! Leg je docent uit met welke aanwijzingen je de dader vond.':'Deze persoon was in een andere kamer. Kijk opnieuw wie bij Vera stond.';
+});
+drawDossier();drawClues();drawBoard();updateGate();
+</script>
+</body>
+</html>
