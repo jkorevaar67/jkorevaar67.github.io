@@ -1,9 +1,31 @@
 <!doctype html>
-<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Inspector Meridian | Wiznova</title></head>
-<body><main><h1>Inspector Meridian</h1><p><a id="open" href="https://murdoku-voor-de-klas.jko67.chatgpt.site/">Open het dossier</a></p></main>
-<script>
-const destination = new URL(document.getElementById('open').href);
-const round = new URLSearchParams(location.search).get('ronde');
-if (round && /^[A-Z0-9]{4,16}$/.test(round)) destination.searchParams.set('ronde',round);
-location.replace(destination.href);
-</script></body></html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Inspector Meridian | Wiznova</title>
+  <link rel="icon" href="/wiznova-icon-v3.png">
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; height: 100vh; height: 100dvh; display: flex; flex-direction: column; background: #f5efdf; color: #272420; font: 1rem system-ui, sans-serif }
+    header { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .5rem max(1rem,env(safe-area-inset-left)); border-bottom: 2px solid #a03732 }
+    header a { color: #79312f; font-weight: 750; padding: .3rem 0 }
+    main { flex: 1; min-height: 0; display: flex }
+    iframe { flex: 1; width: 100%; min-width: 0; border: 0 }
+  </style>
+</head>
+<body>
+  <header><a href="/">← Wiznova</a><strong>Inspector Meridian</strong></header>
+  <main>
+    <iframe id="game" title="Inspector Meridian · Wiskundespel"></iframe>
+    <noscript><p>Schakel JavaScript in om Inspector Meridian te spelen.</p></noscript>
+  </main>
+  <script>
+    const destination = new URL('https://murdoku-voor-de-klas.jko67.chatgpt.site/');
+    const round = new URLSearchParams(location.search).get('ronde')?.trim().toUpperCase();
+    if (round && /^[A-Z0-9]{4,16}$/.test(round)) destination.searchParams.set('ronde', round);
+    document.getElementById('game').src = destination.href;
+  </script>
+</body>
+</html>
