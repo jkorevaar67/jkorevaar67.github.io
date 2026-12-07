@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spellen | Wiznova</title>
+<link rel="icon" href="/wiznova-icon-v3.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f6fc;color:#292344;font:1rem/1.55 system-ui,sans-serif}
+header,main{padding:clamp(1.15rem,4vw,2.4rem);max-width:67rem;margin:auto}
+header a{color:#482a72;font-weight:750}h1{font-size:clamp(2.4rem,8vw,5.25rem);line-height:1;margin:.75rem 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1.15rem}
+.card{display:flex;flex-direction:column;overflow:hidden;background:white;border:1px solid #dcd0ee;border-radius:22px;box-shadow:0 6px 0 #e7dff0;color:inherit;text-decoration:none}
+.cover{min-height:8rem;display:grid;place-items:center;background:var(--cover);color:var(--ink);font-weight:900;font-size:clamp(2rem,7vw,3.8rem);letter-spacing:.13em}
+.numbers{background:radial-gradient(circle at 24% 38%,#fff5cf 0 11%,transparent 11.6%),radial-gradient(circle at 63% 65%,#efe2ff 0 10%,transparent 10.6%),var(--cover)}
+.rail{display:flex;align-items:center;width:67%;justify-content:space-between;background:linear-gradient(var(--ink),var(--ink)) center/100% 6px no-repeat}.rail i{width:24px;height:24px;border:5px solid var(--ink);background:white;border-radius:50%}
+.copy{display:grid;gap:.45rem;padding:1.15rem}.copy h2,.copy p{margin:0}.level,.play{font-weight:800;color:var(--ink)}
+.play{margin-top:.35rem}a:focus-visible{outline:3px solid #55247a;outline-offset:4px}a:hover .play{text-decoration:underline}
+</style>
+</head>
+<body>
+<header><a href="/">← Terug naar Wiznova</a><h1>Wiskundespellen</h1></header>
+<main><div class="grid">
+<a class="card" href="/getallenlab/" style="--cover:#ffdda0;--ink:#713c17"><div class="cover numbers" aria-hidden="true">+ × −</div><div class="copy"><span class="level">Groep 8</span><h2>Getallenlab</h2><p>Gooi de dobbelsteen en reken je een weg over het bord.</p><span class="play">Naar Getallenlab →</span></div></a>
+<a class="card" href="/wiznova/HAVO2-H3-metrolijn.html" style="--cover:#bce9dd;--ink:#145447"><div class="cover" aria-hidden="true"><div class="rail"><i></i><i></i><i></i><i></i></div></div><div class="copy"><span class="level">HAVO 2 · Hoofdstuk 3</span><h2>Metrolijn 3</h2><p>Oefen lineaire formules terwijl je de metrolijn aflegt.</p><span class="play">Stap in de metro →</span></div></a>
+</div></main>
+</body></html>
