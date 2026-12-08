@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The Observatory Affair · TVWO 1</title><style>
+*{box-sizing:border-box}
+:root{color:#26364b;background:#f7f3e8;font:16px/1.53 system-ui,sans-serif;--ink:#26364b;--muted:#435668;--border:#b8cacf;--navy:#263e59;--cream:#fffaf0;--aqua:#bee9de;--gold:#ffda8b}
+body{margin:0;background:radial-gradient(ellipse at 92% 38%,#e0f0ee,transparent 36rem),#f7f3e8}
+header{background:#deeee9;border-bottom:1px solid #b1c9c4}
+.hero,main,.nav{width:min(1280px,100%);margin:auto;padding-inline:clamp(.65rem,3vw,2rem)}
+.hero{display:grid;grid-template-columns:1.04fr 1fr;align-items:center;gap:clamp(.6rem,3vw,2rem);padding-block:clamp(1.05rem,3vw,2.4rem)}
+.tag{font:800 .81rem/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.085em;color:#3e5874}
+h1,h2,h3,p{margin:0 0 .65rem}
+h1{font:900 clamp(3rem,9vw,7.2rem)/.87 system-ui,sans-serif;letter-spacing:-.088em;margin:.5rem 0 1rem}
+h1 span{display:block;color:#64455c;font:750 clamp(1.2rem,4vw,2.45rem)/1.13 Georgia,serif;letter-spacing:normal;margin-top:.62rem}
+header p{max-width:60ch}
+.scene{height:clamp(145px,26vw,310px);position:relative;overflow:hidden;border:1px solid #8da6b6;border-radius:20px;isolation:isolate;background:radial-gradient(circle at 79% 23%,#ffe4a3 0 8%,transparent 8.5%),linear-gradient(155deg,#7387ad,#b9a2c2 57%,#f3c8a9)}
+.scene::before{content:"";position:absolute;inset:auto -12% -23% -12%;height:55%;border-radius:49% 45% 0 0;background:#4f7771;box-shadow:-90px -24px 0 #668f83,95px -7px 0 #668f83}
+.glasshouse{position:absolute;left:15%;bottom:16%;width:70%;height:56%;background:repeating-linear-gradient(90deg,transparent 0 17%,#385866 17% 18.5%),linear-gradient(120deg,#5d8799db,#eddb8fcf);border:4px solid #385866;box-shadow:0 6px 6px #30425942;z-index:2}
+.glasshouse::before{content:"";position:absolute;inset:auto -4% 100%;height:60%;clip-path:polygon(0 100%,50% 0,100% 100%);background:repeating-linear-gradient(90deg,#f9df9e 0 17%,#577987 17% 19%);border-bottom:5px solid #385866}
+.glasshouse::after{content:"";position:absolute;inset:30% 11% 22%;background:radial-gradient(ellipse at 16% 74%,#527f64 0 9%,transparent 10%),radial-gradient(ellipse at 28% 58%,#286651 0 11%,transparent 12%),radial-gradient(ellipse at 72% 54%,#527d62 0 12%,transparent 13%),radial-gradient(ellipse at 83% 81%,#31634f 0 14%,transparent 15%);border-bottom:4px solid #385866}
+.door{position:absolute;bottom:0;left:44%;height:74%;width:15%;border:3px solid #385866;background:#eed79591;z-index:3}
+nav{position:sticky;top:0;z-index:6;background:#fffaf3f7;border-bottom:1px solid var(--border)}
+.nav{display:flex;gap:.45rem;flex-wrap:wrap;padding-block:.42rem}
+nav a,button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:white;border:1px solid #8ba9ae;border-radius:10px;color:var(--ink);padding:.38rem .72rem;font:750 1rem/1.22 system-ui,sans-serif;text-decoration:none;cursor:pointer}
+button.primary{background:#294b63;border-color:#294b63;color:#fff}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #9a4c26;outline-offset:3px}
+main{padding-top:1rem;padding-bottom:2rem;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:start;gap:1rem}
+.panel{padding:clamp(.68rem,2vw,1.12rem);background:#fffdfa;border:1px solid var(--border);border-radius:17px;box-shadow:0 4px 0 #dce1d7;margin-bottom:1rem;scroll-margin-top:70px}
+h2{font:750 clamp(1.42rem,4vw,1.9rem)/1.12 Georgia,serif}h3{font-size:clamp(1.08rem,4vw,1.35rem);line-height:1.2}
+.note{font-size:.92rem;color:var(--muted)}
+.tabs{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:.65rem 0 .85rem}
+.tabs button{padding:0}.tabs button[aria-current="true"],.cast [aria-pressed="true"],.axis[aria-pressed="true"]{background:#365873;color:white}
+.tabs button.opened:not([aria-current="true"]){background:#d4ede0;color:#265344}
+.tagline{color:#674461;font-size:.86rem;font-weight:800}
+.table-wrap{overflow:auto;border:1px solid #c4d2cc;border-radius:10px;margin:.65rem 0}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+td,th{text-align:left;padding:.4rem .5rem;vertical-align:top}
+th{background:#ddeee9;font-weight:800}tbody tr:nth-child(even){background:#f4efe6}
+th[scope=row]{background:inherit}
+fieldset{border:0;margin:.45rem 0;padding:0;min-width:0}legend{font-weight:750;margin:.3rem 0}
+.choice{display:flex;align-items:flex-start;gap:.45rem;border:1px solid #cedad1;border-radius:8px;padding:.44rem;margin:.33rem 0;background:#f7faf6;cursor:pointer}
+.choice input{margin:.32rem .15rem 0;accent-color:#305a71}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem;margin:.55rem 0}
+input[type=text],select{font:inherit;color:inherit;min-height:44px;padding:.42rem .55rem;min-width:0;border:1px solid #93aab1;border-radius:8px;background:#fff}
+input[type=text]{width:min(12rem,100%)}
+details{margin:.52rem 0}summary{font-weight:750;cursor:pointer}
+.feedback{color:#834129;font-weight:720;min-height:1.35em}
+.clue{background:#e2f2e7;border:1px solid #aac9b5;border-left:5px solid #3c8767;border-radius:9px;padding:.6rem .72rem;font-weight:680}
+.clues{margin:.5rem 0 0;padding-left:1.65rem}.clues li{padding:.26rem 0}
+.legend{display:flex;flex-wrap:wrap;gap:5px;margin:.52rem 0}.legend span{font-size:.82rem;font-weight:750;border-radius:6px;padding:.16rem .35rem;border:1px solid #819292}
+.gallery{--tile:#b7c8e3;background-color:#b7c8e3}.lab{--tile:#bde6da;background-color:#bde6da}.winter{--tile:#f7d8a8;background-color:#f7d8a8}.archive{--tile:#dfc4df;background-color:#dfc4df}
+.cast{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:.5rem 0}
+.cast button{padding:.25rem .1rem;font-size:.8rem;flex-direction:column;gap:.15rem;background:#fff7e7}
+.cast button:last-child{grid-column:1/-1;justify-self:start;padding:.3rem .6rem}
+.portrait{display:block;position:relative;width:2.6rem;max-width:100%;height:2.08rem;border-radius:7px;overflow:hidden;background:var(--face-bg,#c1d9e3)}
+.portrait::before{content:"";position:absolute;inset:14% 34% 26%;background:#c78d63;border-radius:48%;box-shadow:0 -4px 0 var(--hair,#5c3c4b)}
+.portrait::after{content:"";position:absolute;inset:68% 13% -28%;border-radius:50%;background:var(--coat,#486954)}
+.cast button:nth-child(3n+2) .portrait{--face-bg:#f2d5a5;--hair:#463548;--coat:#994e59}
+.cast button:nth-child(3n+3) .portrait{--face-bg:#ddc8e8;--hair:#944850;--coat:#415979}
+.cast button:nth-child(4n) .portrait::before{background:#99684e}
+.board{display:grid;grid-template-columns:1.45rem repeat(8,minmax(0,1fr));gap:1px}
+.cell{display:grid;align-content:center;justify-items:center;gap:2px;position:relative;min-width:0;min-height:clamp(34px,6.45vw,55px);padding:1px;color:#262630;border:0;border-radius:0;text-align:center;background-image:repeating-linear-gradient(90deg,#56496e19 0 1px,transparent 1px 9px)}
+.cell.lab,.cell.winter{background-image:conic-gradient(#ffffff32 0 25%,#63364a12 0 50%,#ffffff32 0 75%,#63364a12 0);background-size:16px 16px}
+.cell.play{box-shadow:inset 0 0 0 2px #4d5267}.cell.play:hover{box-shadow:inset 0 0 0 3px #935354}
+.cell.play:focus-visible{z-index:2;outline-offset:-3px}
+.cell small{background:#fff9eb;color:#232b3e;font-weight:750;font-size:clamp(.48rem,1.27vw,.73rem);line-height:1.12;border-radius:3px;padding:1px 2px;max-width:100%;overflow-wrap:anywhere}
+.cell b{position:absolute;right:2px;top:2px;color:white;background:#583f63;font-size:.73rem;border-radius:3px;padding:0 .2rem;z-index:2}.cell b:empty{display:none}
+.cell.mark::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(135deg,transparent 0 5px,#3c385369 5px 8px);z-index:1}
+.wall-right{border-right:3px solid #484a59}.wall-bottom{border-bottom:3px solid #484a59}
+.axis{min-height:24px;padding:0;border-radius:5px;font:800 .83rem ui-monospace,monospace}
+.prop{position:relative;display:block;width:68%;max-width:41px;height:clamp(13px,3vw,25px);border-radius:4px;box-shadow:0 2px 2px #302c4255;pointer-events:none}
+.prop::before,.prop::after{content:"";position:absolute}
+.chair{width:56%;border:1px solid #8c4c64;background:linear-gradient(90deg,#af657b 0 17%,#e0a6a7 17% 83%,#af657b 83%);border-radius:45% 45% 25% 25%;box-shadow:0 2px #6b4056,inset 0 4px #ac5875}
+.cabinet{border:2px solid #654734;background:repeating-linear-gradient(90deg,#8b6044 0 5px,#bf895a 5px 9px)}
+.cabinet::before{inset:14%;border:1px solid #eabb88;background:linear-gradient(90deg,#72513e 46%,#cda377 48% 52%,#72513e 54%)}
+.cabinet::after{inset:39% 39%;border-inline:2px solid #f9d59e}
+.table{border:2px solid #805136;border-radius:43%;background:repeating-linear-gradient(17deg,#a16a49 0 4px,#c99569 4px 8px)}
+.table::before{inset:15%;border:1px solid #f4cba3;border-radius:50%}
+.plant{box-shadow:none;background:radial-gradient(ellipse at 20% 39%,#539561 0 18%,transparent 21%),radial-gradient(ellipse at 46% 22%,#397953 0 22%,transparent 25%),radial-gradient(ellipse at 79% 37%,#6aa768 0 19%,transparent 22%),radial-gradient(ellipse at 49% 52%,#437f4e 0 23%,transparent 26%)}
+.plant::before{inset:60% 27% 0;background:#c58566;border:1px solid #855747;clip-path:polygon(0 0,100% 0,85% 100%,15% 100%)}
+.window{border:2px solid #596584;background:linear-gradient(90deg,transparent 46%,#f4fcff 47% 54%,transparent 55%),linear-gradient(0deg,#82b9d1 46%,#f4fcff 47% 54%,#c5e0eb 55%);border-radius:43% 43% 5% 5%}
+.rug{outline:1px solid #91546f;border:3px double #f9dfb1;background:repeating-linear-gradient(45deg,#a35672 0 4px,#d08f85 4px 8px);border-radius:14%;transform:rotate(-5deg)}
+#board-status{margin:.5rem 0 0;min-height:1.4em}
+[hidden]{display:none!important}
+@media(max-width:850px){main{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:550px){.hero{grid-template-columns:1fr}.scene{height:145px}.tabs{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:390px){.board{grid-template-columns:1.17rem repeat(8,minmax(0,1fr))}nav a{font-size:.84rem;padding-inline:.39rem}.cell small{padding-inline:1px}}
+/* Warm, light case-file layout. */
+body{background:radial-gradient(ellipse at 9% 0,#ffe7b284,transparent 31rem),radial-gradient(ellipse at 97% 12%,#c9eeeb8f,transparent 34rem),#f9f1e4;border-top:6px solid #799e91}
+header{background:linear-gradient(112deg,#fff1ce,#e0f3e7 84%);border-bottom-color:#b9cbbf}
+h1{color:#293b52}h1 span{color:#8f4b51}
+.hero .tag{display:inline-block;padding:.18rem .62rem;background:#fff9ed;border:1px solid #d5c6a9;border-radius:20px}
+.scene{background:radial-gradient(circle at 79% 23%,#fff5b4 0 8%,transparent 8.5%),linear-gradient(145deg,#bedee7,#e9deef 54%,#fce4b5);box-shadow:0 6px 20px #6b6b5533}
+.glasshouse{background:repeating-linear-gradient(90deg,transparent 0 17%,#5f8385 17% 18.5%),linear-gradient(120deg,#9ecfd6,#fff1a7);border-color:#5f8385}
+.glasshouse::before{background:repeating-linear-gradient(90deg,#ffedb7 0 17%,#76a0a9 17% 19%);border-color:#5f8385}
+.glasshouse::after{border-color:#5f8385}
+.door{border-color:#5f8385}
+.lamps{position:absolute;inset:23% 10% auto;display:flex;justify-content:space-between;z-index:2}
+.lamps i{height:5px;width:10%;background:#ffe5a0;border-radius:4px;box-shadow:0 0 12px 4px #fff3a7}
+.candle{position:absolute;z-index:4;bottom:10%;left:10%;width:17px;height:29px;border-radius:5px 5px 2px 2px;background:linear-gradient(90deg,#b87955,#fff4d0 50%,#d89c64);box-shadow:0 2px 5px #604d4677}
+.candle::before{content:"";position:absolute;bottom:100%;left:5px;width:8px;height:15px;border-radius:65% 35% 51% 49%;background:#ffd46e;box-shadow:0 0 8px 4px #ffe2a2;transform-origin:50% 100%;animation:flame 2.8s ease-in-out infinite alternate}
+@keyframes flame{0%,100%{transform:rotate(3deg)}52%{transform:scale(.88,1.08) rotate(-6deg)}}
+.torch{position:absolute;z-index:4;right:9%;bottom:11%;width:43px;height:13px;border-radius:4px 8px 8px 4px;transform:rotate(18deg);background:repeating-linear-gradient(90deg,#65939a 0 3px,#416576 3px 6px);box-shadow:0 2px 4px #604d4680}
+.torch::before{content:"";position:absolute;left:-7px;top:-3px;width:12px;height:19px;border-radius:4px;background:#a4a8a0;border-left:3px solid #d8c18d}
+.beam{position:absolute;inset:19% 23% 12% 11%;z-index:3;clip-path:polygon(0 0,100% 84%,98% 100%,0 58%);opacity:0;background:linear-gradient(280deg,#fff8c4de,#fff3ac50);transition:opacity .2s ease}
+.scene.lit .beam{opacity:1}.scene.lit .torch::before{border-left-color:#fff8bc;box-shadow:0 0 10px 4px #ffe7a0}
+.lamp-control{display:flex;justify-content:flex-end;margin-top:.4rem}
+#lamp-toggle[aria-pressed=true]{background:#ffdf91;color:#4f3924;border-color:#ac843a}
+.panel{border-top:5px solid var(--accent,#799e91)}
+#onderzoek{--accent:#70a49a}#plattegrond{--accent:#c79362}#verklaringen{--accent:#aa86ae}#dader{--accent:#ca837e}
+.tabs button::before{content:"";height:.4rem;width:.4rem;border-radius:50%;background:#a9b5b4;margin-right:.26rem}
+.tabs button.opened::before{background:#ffcc4a;box-shadow:0 0 6px 2px #eab64880}
+.eureka{display:inline-block;margin:.35rem 0;padding:.24rem .55rem;border-radius:7px;background:#fff1b7;border:1px solid #b68b3b;color:#674322;font-weight:850}
+.eureka.flash{animation:discovery .34s ease-out both}
+@keyframes discovery{from{transform:scale(.92);opacity:.28}to{transform:none;opacity:1}}
+@media(max-width:550px){.lamp-control{margin-top:.3rem}}
+@media(prefers-reduced-motion:reduce){.candle::before,.eureka.flash{animation:none}.beam{transition:none}}
+
+/* Villa floor plan and station selectors. */
+.hero .tag{color:#734343}
+header{background:linear-gradient(112deg,#f7e4c4,#dedee9 84%)}
+h1{font-size:clamp(2.6rem,8vw,5.75rem);letter-spacing:-.07em}
+.villa{position:absolute;left:15%;bottom:16%;width:70%;height:52%;border:4px solid #6f5752;border-radius:4px 4px 0 0;background:repeating-linear-gradient(0deg,#dbc7a8 0 9px,#e6d3b6 9px 11px);box-shadow:0 6px 6px #57474b55;z-index:2}
+.villa::before{content:"";position:absolute;inset:auto -7% 100%;height:58%;clip-path:polygon(0 100%,30% 0,70% 0,100% 100%);background:repeating-linear-gradient(0deg,#71555b 0 6px,#8c6263 6px 9px);border-bottom:4px solid #594d59}
+.villa::after{content:"";position:absolute;bottom:15%;left:10%;width:19%;height:50%;background:repeating-linear-gradient(90deg,transparent 0 44%,#725f5a 45% 55%,transparent 56%),repeating-linear-gradient(0deg,#ffeab0 0 44%,#725f5a 46% 53%,#ffeab0 55%);border:3px solid #826b61;box-shadow:inset 0 0 12px #fff3ae}
+.villa .door{left:42%;height:68%;border-color:#73534b;background:linear-gradient(90deg,#7e5551,#a67764);box-shadow:0 3px 4px #523f3577}
+.scope{position:absolute;right:9%;bottom:100%;width:26%;height:22%;border:3px solid #5b6176;border-radius:60% 60% 8% 8%;background:repeating-linear-gradient(68deg,#9aa9bb 0 8px,#bec9d5 8px 10px);z-index:2;transform:translateY(-56%)}
+.scope::after{content:"";position:absolute;inset:30% auto auto 37%;width:42%;height:27%;transform:rotate(-25deg);border:1px solid #555769;background:#59627a;border-radius:3px;box-shadow:0 2px 3px #76899bb0}
+.villa .lamps{inset:38% 11% auto 67%}.villa .lamps i{width:24%;height:clamp(9px,1.8vw,20px);border:1px solid #a48b6b;background:#ffedab}
+.tabs{grid-template-columns:repeat(9,minmax(0,1fr))}
+.chapters{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 0}
+.chapters a{color:#37566b;font-size:.88rem;font-weight:750}
+.cell.gallery{background-color:#c5d0e2}.cell.lab{background-color:#efcfaf}.cell.archive{background-color:#d6b8bf}.cell.winter{background-color:#d0dfc5}
+.cell.play{box-shadow:inset 0 0 0 2px #faf6ea,inset 0 0 0 3px #665950}
+.cell.play:hover{box-shadow:inset 0 0 0 2px #fff3cb,inset 0 0 0 4px #91634c}
+.legend{gap:.4rem}
+.board{background:#e2d6c3;border:1px solid #aa927e;border-radius:12px;padding:4px;box-shadow:inset 0 1px 5px #76645f30}
+.cell.wall-right{border-right:4px solid #665554}.cell.wall-bottom{border-bottom:4px solid #665554}
+.cell.door-east{border-right:4px solid #f1dfb6}.cell.door-south{border-bottom:4px solid #f1dfb6}
+.legend .gallery{background:#c5d0e2}.legend .lab{background:#efcfaf}.legend .archive{background:#d6b8bf}.legend .winter{background:#d0dfc5}
+@media(max-width:550px){.tabs{grid-template-columns:repeat(6,minmax(0,1fr))}}
+</style></head><body><header><div class="hero">
+<div><p class="tag">TVWO 1 · Chapter 4 · Sections 4.1–4.3</p><h1>The Observatory Affair<span>A mystery at Ashwick House</span></h1>
+<p>On the evening of a meteor shower, Violet is found dead at Ashwick House. Eight people were in the villa. The culprit was the only other person in Violet’s room. Solve 18 maths tasks and piece together the witness statements.</p></div>
+<div><div class="scene" id="light-scene" aria-hidden="true">
+<div class="villa"><div class="door"></div><div class="scope"></div><div class="lamps"><i></i><i></i><i></i></div></div>
+<div class="beam"></div><div class="candle"></div><div class="torch"></div></div>
+<div class="lamp-control"><button type="button" id="lamp-toggle" aria-pressed="false">Switch torch on</button></div></div>
+</div></header>
+<nav aria-label="Game sections"><div class="nav">
+<a href="#tasks">Tasks</a><a href="#floor-plan">Floor plan</a><a href="#clue-book">Clue book</a><a href="#accusation">Culprit</a>
+</div></nav>
+<main><div>
+<section class="panel" id="tasks">
+<h2>Open the evidence files</h2>
+<p class="note">Work on paper, without a calculator. Use the decimal point in English answers and leave out units. When a task asks for two decimal places, write both digits.</p>
+<p class="note"><strong>1–6</strong> Decimals and rounding · <strong>7–12</strong> Calculating and estimating · <strong>13–18</strong> Maths in practical situations</p>
+<p id="progress" class="tag" aria-live="polite"></p>
+<div id="tabs" class="tabs" role="group" aria-label="Choose a task"></div>
+<p class="tagline" id="skill"></p><h3 id="title"></h3><p id="info"></p>
+<form id="answer-form" novalidate>
+<fieldset id="fields"><legend id="question"></legend><div id="options"></div></fieldset>
+<div class="actions"><button id="submit-answer" class="primary">Check answer</button><button type="button" id="next">Next unopened task</button></div>
+</form>
+<p class="feedback" id="status" role="status"></p><p id="eureka" class="eureka" hidden>Eureka! Clue discovered.</p>
+<p class="clue" id="new-clue" hidden></p>
+<details id="hint-box"><summary>Open a maths hint</summary><p id="hint"></p></details>
+</section>
+<section class="panel" id="clue-book"><h2>Clue book</h2>
+<p class="note">Above, below, left and right refer to the whole plan. The same type of spot means the labels on the squares match.</p>
+<p id="empty">Unlocked clues will appear here.</p><ol id="clues" class="clues"></ol></section>
+</div>
+<aside>
+<section class="panel" id="floor-plan">
+<h2>Ashwick House floor plan</h2>
+<p class="note">Choose a person and tap an outlined square. Place exactly one person in each row and column. The furniture outside the outlined squares is part of the room. Use ↓ and → to shade a column or row temporarily.</p>
+<div id="cast" class="cast" aria-label="Choose a person"></div>
+<div id="legend" class="legend" aria-label="Rooms"></div>
+<div id="board" class="board" aria-label="Eight-by-eight villa floor plan"></div>
+<p id="board-status" class="note" role="status"></p>
+</section>
+<section class="panel" id="accusation">
+<h2>Who was with Violet?</h2>
+<p id="gate" role="status">Unlock all 18 clues and place everyone correctly.</p>
+<form id="accuse" class="actions" hidden><label for="suspect">Culprit</label><select id="suspect" required><option value="">Choose a person</option></select><button class="primary">Check the culprit</button></form>
+<p id="verdict" aria-live="polite"></p>
+</section>
+</aside></main>
+<script type="application/json" id="dossier-data">[{"title": "Four telescope readings", "skill": "4.1 · Ordering decimals", "question": "Put these readings in order from smallest to largest. Enter the four letters in order.", "info": "A: 6.09 m · B: 6.909 m · C: 6.19 m · D: 6.099 m", "hint": "Write every reading with three decimal places before comparing.", "answer": "ADCB", "clue": "Eliza and Mae were in the same room. Eliza was higher up on the plan than Mae."}, {"title": "The decimal shift", "skill": "4.1 · Powers of ten", "question": "Multiply 0.04736 by 1,000, then divide the result by 10. What is the final number?", "info": "Keep every digit. Do not round your answer.", "hint": "Multiplying by 1,000 and dividing by 10 is the same as multiplying by 100.", "answer": 4.736, "clue": "Felix and Nora were in the same room."}, {"title": "The missing digit", "skill": "4.1 · Place value and rounding", "question": "The number 0.4?7 rounds to 0.46 to the nearest hundredth. What digit replaces the question mark?", "info": "The question mark represents exactly one digit.", "hint": "The thousandths digit is 7, so the hundredths digit is increased by one.", "answer": 5, "clue": "Oscar and Stella were in the same room."}, {"title": "Across the decimal point", "skill": "4.1 · Rounding decimals", "question": "Round 19.995 to two decimal places. Write both decimal places in your answer.", "info": "", "hint": "When the hundredths digit increases past 9, carry into the tenths and continue if necessary.", "answer": 20, "places": 2, "clue": "Violet was at a cabinet. Exactly one other person was in her room."}, {"title": "The visitor counter", "skill": "4.1 · Rounding large numbers", "question": "Round 2,849,500 to the nearest thousand.", "info": "The commas separate groups of three digits.", "hint": "The number is exactly halfway between two consecutive multiples of 1,000. Round upwards.", "answer": 2850000, "clue": "From top to bottom, Eliza, Robin and Violet stood in that order. Other people may have stood between them."}, {"title": "The lower boundary", "skill": "4.1 · Rounding backwards", "question": "Which is the smallest of these readings that rounds to 31.7 to one decimal place?", "info": "Compare only the four readings below.", "options": ["31.649", "31.650", "31.749", "31.750"], "hint": "Round each reading to one decimal place before comparing the ones that fit.", "answer": 1, "clue": "Felix and Robin stood at the same type of spot."}, {"title": "The control panel", "skill": "4.2 · Order of operations", "question": "Work out 17.45 + 6 × 3.75 − 24.6 ÷ 3.", "info": "Give the exact result.", "hint": "Do the multiplication and division before the addition and subtraction.", "answer": 31.75, "clue": "Eliza was higher up than Felix. Eliza and Stella stood at the same type of spot."}, {"title": "Two pairs of brackets", "skill": "4.2 · Grouped calculations", "question": "Work out (48.6 − 7.8) ÷ (2.4 + 0.8).", "info": "Give the exact result.", "hint": "Work out each bracket first. You can multiply both numbers in the division by 10.", "answer": 12.75, "clue": "Nora was on a rug, below Felix and to the right of Mae."}, {"title": "The calibration report", "skill": "4.2 · Multi-step calculation", "question": "Work out 128.4 ÷ 6 + 7.35 × 4 − 3.9.", "info": "Give the exact result.", "hint": "Find the quotient and the product separately before combining them.", "answer": 46.9, "clue": "Oscar stood at a window, above Stella and to the right of Felix."}, {"title": "Estimate the signal count", "skill": "4.2 · Estimating", "question": "Estimate 398 × 5.12 ÷ 19.8 using the specified rounded values.", "info": "Round 398 to the nearest hundred and round each of 5.12 and 19.8 to the nearest whole number. Then calculate.", "hint": "Use 400, 5 and 20. Divide by 20 before multiplying by 5 if that is easier.", "answer": 100, "clue": "Mae and Oscar stood at the same type of spot. Robin stood to the left of Nora."}, {"title": "A small factor", "skill": "4.2 · Estimating with decimals", "question": "Estimate 0.198 × 51.4 using the specified rounded values.", "info": "Round the first factor to the nearest tenth and the second to the nearest ten. Then multiply.", "hint": "One factor is close to one fifth. The other is close to 50.", "answer": 10, "clue": "Eliza was higher up on the plan than Nora."}, {"title": "Catch the keying error", "skill": "4.2 · Checking the size of an answer", "question": "Which answer is closest to 623.8 ÷ (19.8 × 0.49)?", "info": "Use a rough estimate to identify the right order of magnitude.", "options": ["6", "60", "600", "6,000"], "hint": "Estimate with 600 ÷ (20 × 0.5). Keep the brackets.", "answer": 1, "clue": "Felix stood to the right of Mae."}, {"title": "The last shuttle", "skill": "4.3 · Rounding up in context", "question": "What is the minimum number of shuttles needed?", "info": "There are 287 pupils and 9 adults. Each shuttle has 48 passenger seats. Every person needs a seat.", "hint": "Add the adults first. Check how many seats six shuttles offer, then decide whether you need another one.", "answer": 7, "clue": "Nora was higher up than Oscar."}, {"title": "Complete lengths only", "skill": "4.3 · Rounding down in context", "question": "How many complete 7.5 m lengths can be cut from 149.4 m of cable?", "info": "No cable is lost in cutting, but you cannot join shorter pieces.", "hint": "Twenty lengths would require 150 m. Only complete lengths count.", "answer": 19, "clue": "Robin stood below Mae and to the left of Stella."}, {"title": "Paying for the tour", "skill": "4.3 · Money", "question": "How much change does the group get from £225? Give the amount in pounds to two decimal places.", "info": "Eight tickets cost £23.95 each. The booking fee is £19.80 in total.", "hint": "Eight tickets at £24 would cost £192. Subtract eight lots of £0.05, then add the fee.", "answer": 13.6, "places": 2, "clue": "Stella stood to the right of Mae."}, {"title": "A large data transfer", "skill": "4.3 · Large numbers", "question": "How many kilobytes do the cameras send altogether?", "info": "Twelve cameras each send 2,048 kB per minute for 125 minutes. Give the exact number of kB.", "hint": "Pair 125 with a factor of 8, because 125 × 8 = 1,000.", "answer": 3072000, "clue": "Violet stood lower down than Stella."}, {"title": "Every started half-hour", "skill": "4.3 · Rounding a charge", "question": "What is the total parking charge, in pounds?", "info": "Parking costs £3.60 for each started half-hour. The car stayed for 2 hours and 13 minutes.", "hint": "A started half-hour counts even if only part of it was used.", "answer": 18, "clue": "There were exactly two people in the Workshop."}, {"title": "The annual report", "skill": "4.3 · Large numbers and reporting", "question": "What total should appear in the report, rounded to the nearest hundred thousand?", "info": "There are 48 batches of 125,750 records, plus 365,800 extra records. Calculate the exact total first.", "hint": "Calculate 50 batches minus two batches. Add the extra records before rounding.", "answer": 6400000, "clue": "Violet stood to the left of everyone else in her room."}]</script>
+<script>
+const people={E:'Eliza',F:'Felix',M:'Mae',N:'Nora',O:'Oscar',R:'Robin',S:'Stella',V:'Violet'};
+const ids=Object.keys(people);
+const rooms=[
+ ['Observatory','gallery'],['Drawing room','lab'],['Library','archive'],['Workshop','winter']
+];
+const features={rug:'Rug',chair:'Chair',plant:'Plant',window:'Window',cabinet:'Cabinet'};
+const layout=[
+ [[0,'rug'],[1,'chair'],[4,'plant']],
+ [[1,'chair'],[2,'window'],[5,'rug']],
+ [[2,'plant'],[3,'cabinet'],[6,'window']],
+ [[3,'rug'],[4,'chair'],[7,'cabinet']],
+ [[0,'window'],[4,'rug'],[5,'chair']],
+ [[1,'plant'],[5,'chair'],[6,'window']],
+ [[2,'plant'],[6,'cabinet'],[7,'chair']],
+ [[0,'cabinet'],[3,'rug'],[7,'cabinet']]
+];
+const roomOf=(r,c)=>2*Number(r>=4)+Number(c>=4);
+const spots=layout.flatMap((row,r)=>row.map(([c,feature])=>({r,c:7-c,room:roomOf(r,7-c),feature})));
+const decoration=[
+ [0,2,'cabinet'],[0,6,'table'],[1,0,'plant'],[1,7,'cabinet'],
+ [2,0,'table'],[2,5,'chair'],[3,1,'plant'],[3,6,'plant'],
+ [4,2,'plant'],[4,7,'cabinet'],[5,3,'table'],[6,0,'chair'],
+ [6,4,'table'],[7,1,'plant'],[7,5,'chair']
+];
+function sameLine(map,id,spot){
+ return Object.entries(map).some(([other,pos])=>other!==id && (pos.r===spot.r||pos.c===spot.c));
+}
+const rules=[
+ ['EM',(E,M)=>E.room===M.room&&E.r<M.r],
+ ['FN',(F,N)=>F.room===N.room],
+ ['OS',(O,S)=>O.room===S.room],
+ ['V',V=>V.feature==='cabinet'],
+ ['ERV',(E,R,V)=>E.r<R.r&&R.r<V.r],
+ ['FR',(F,R)=>F.feature===R.feature],
+ ['EFS',(E,F,S)=>E.r<F.r&&E.feature===S.feature],
+ ['NMF',(N,M,F)=>N.c>M.c&&F.r<N.r&&N.feature==='rug'],
+ ['OSF',(O,S,F)=>O.r<S.r&&O.c>F.c&&O.feature==='window'],
+ ['MONR',(M,O,N,R)=>M.feature===O.feature&&N.c>R.c],
+ ['EN',(E,N)=>E.r<N.r],
+ ['FM',(F,M)=>F.c>M.c],
+ ['NO',(N,O)=>N.r<O.r],
+ ['RMS',(R,M,S)=>R.r>M.r&&R.c<S.c],
+ ['SM',(S,M)=>S.c>M.c],
+ ['VS',(V,S)=>V.r>S.r]
+];
+function followsKnownClues(map){
+ return rules.every(([letters,test])=>{
+  const involved=[...letters].map(id=>map[id]);
+  return !involved.every(Boolean)||test(...involved);
+ });
+}
+function boardFits(map){
+ return ids.every(id=>map[id]&&!sameLine(map,id,map[id]))
+  && followsKnownClues(map)
+  && Object.values(map).filter(spot=>spot.room===map.V.room).length===2
+  && Object.values(map).filter(spot=>spot.room===3).length===2
+  && ids.every(id=>id==='V'||map[id].room!==map.V.room||map.V.c<map[id].c);
+}
+function normaliseNumber(raw){
+ const value=raw.trim().replace(/\s+/g,'');
+ if(/^\d{1,3}(?:,\d{3})+(?:\.\d+)?$/.test(value))return value.replace(/,/g,'');
+ return value;
+}
+function accepts(dossier,value){
+ if(dossier.options)return value.trim()!==''&&String(dossier.answer)===value;
+ if(typeof dossier.answer==='string')return value.toUpperCase().replace(/[\s,;\-→]/g,'')===dossier.answer;
+ const number=normaliseNumber(value);
+ if(!/^\d+(?:\.\d+)?$/.test(number)||Number(number)!==dossier.answer)return false;
+ return dossier.places===undefined||(number.split('.')[1]?.length??0)===dossier.places;
+}
+const by=id=>document.getElementById(id);
+const lamp=by('lamp-toggle');
+lamp.addEventListener('click',()=>{
+ const on=by('light-scene').classList.toggle('lit');
+ lamp.setAttribute('aria-pressed',String(on));
+ lamp.textContent=on?'Switch torch off':'Switch torch on';
+});
+const dossiers=JSON.parse(by('dossier-data').textContent);
+const make=(tag,text)=>{const node=document.createElement(tag);if(text!==undefined)node.textContent=text;return node;};
+const button=(text,action)=>{
+ const node=make('button',text);
+ node.type='button';
+ node.addEventListener('click',action);
+ return node;
+};
+const opened=new Set(), placed={}, marksR=new Set(), marksC=new Set(), tiles=[];
+let current=0,selected=null;
+const storageKey='observatory-affair-v1';
+try{
+ const progress=JSON.parse(sessionStorage.getItem(storageKey));
+ for(const index of progress?.opened??[]) if(Number.isInteger(index)&&dossiers[index])opened.add(index);
+ for(const id of ids){
+  const spot=spots[progress?.placed?.[id]];
+  if(spot&&!sameLine(placed,id,spot))placed[id]=spot;
+ }
+ if(Number.isInteger(progress?.current)&&dossiers[progress.current])current=progress.current;
+}catch{}
+function save(){
+ try{sessionStorage.setItem(storageKey,JSON.stringify({opened:[...opened],current,
+  placed:Object.fromEntries(Object.entries(placed).map(([id,spot])=>[id,spots.indexOf(spot)]))
+ }));}catch{}
+}
+const tabButtons=dossiers.map((_,i)=>{
+ const btn=button(String(i+1),()=>{current=i;drawDossier();save();});
+ by('tabs').append(btn);return btn;
+});
+function drawDossier(){
+ const d=dossiers[current],done=opened.has(current),options=by('options');
+ by('progress').textContent=opened.size+' of '+dossiers.length+' clues unlocked';
+ by('skill').textContent='Task '+(current+1)+' · '+d.skill;
+ by('title').textContent=d.title;by('info').textContent=d.info;by('question').textContent=d.question;
+ by('hint').textContent=d.hint;
+ by('hint-box').open=false;
+ by('status').textContent='';
+ by('eureka').hidden=!done;
+ by('eureka').classList.remove('flash');
+ by('new-clue').hidden=!done;
+ by('new-clue').textContent=done?d.clue:'';
+ by('fields').disabled=done;
+ by('submit-answer').disabled=done;
+ by('next').hidden=opened.size===dossiers.length;
+ options.replaceChildren();
+ if(d.options){
+  d.options.forEach((text,i)=>{
+   const label=make('label'),input=make('input');
+   label.className='choice';input.type='radio';input.name='option';input.value=String(i);
+   input.checked=done&&i===d.answer;
+   label.append(input,make('span',text));options.append(label);
+  });
+ }else{
+  const input=make('input');
+  input.id='number';input.type='text';input.inputMode=typeof d.answer==='string'?'text':'decimal';input.autocomplete='off';
+  input.placeholder=typeof d.answer==='string'?'Enter the letters':'Enter the number only';
+  input.setAttribute('aria-label',input.placeholder);input.value=done?(d.places===undefined?String(d.answer):d.answer.toFixed(d.places)):'';
+  options.append(input);
+ }
+ tabButtons.forEach((btn,i)=>{
+  btn.setAttribute('aria-current',String(i===current));
+  btn.setAttribute('aria-label','Task '+(i+1)+(opened.has(i)?', unlocked':''));
+  btn.classList.toggle('opened',opened.has(i));
+ });
+}
+function drawClues(){
+ by('empty').hidden=opened.size>0;
+ by('clues').replaceChildren();
+ dossiers.forEach((d,i)=>{if(opened.has(i)){const li=make('li',d.clue);li.value=i+1;by('clues').append(li);}});
+}
+by('answer-form').addEventListener('submit',event=>{
+ event.preventDefault();
+ if(opened.has(current))return;
+ const d=dossiers[current];
+ const marked=by('options').querySelector('input:checked');
+ const value=d.options?(marked?.value??''):by('number').value;
+ if(!accepts(d,value)){
+  if(d.places!==undefined && Number(normaliseNumber(value))===d.answer){
+   by('status').textContent='The value is correct. Write exactly '+d.places+' decimal places.';
+   return;
+  }
+  by('status').textContent=value.trim()?'Not quite. Check your working or open the maths hint.':'Choose or enter an answer first.';
+  return;
+ }
+ opened.add(current);save();drawDossier();drawClues();updateGate();
+ by('eureka').classList.add('flash');
+ by('status').textContent='Correct. Clue unlocked.';
+});
+by('next').addEventListener('click',()=>{
+ for(let offset=1;offset<=dossiers.length;offset++){
+  const i=(current+offset)%dossiers.length;
+  if(!opened.has(i)){current=i;drawDossier();save();tabButtons[i].focus();break;}
+ }
+});
+const cast=[...ids,'erase'].map(id=>{
+ const btn=button('',()=>{
+  selected=id;
+  cast.forEach(([key,node])=>node.setAttribute('aria-pressed',String(key===selected)));
+  by('board-status').textContent=id==='erase'?'Erase selected.':people[id]+' selected. Choose an outlined square.';
+ });
+ btn.setAttribute('aria-pressed','false');
+ if(id==='erase')btn.textContent='Erase';
+ else {
+  const shape=make('span');shape.className='portrait';shape.setAttribute('aria-hidden','true');
+  btn.append(shape,make('span',people[id]+(id==='V'?' · V':' · '+id)));
+  if(id!=='V')by('suspect').append(new Option(people[id],id));
+ }
+ by('cast').append(btn);
+ return [id,btn];
+});
+for(const [name,style] of rooms){
+ const marker=make('span',name);marker.className=style;by('legend').append(marker);
+}
+const board=by('board');
+function axis(symbol,label,set,index){
+ const node=button(symbol,()=>{
+  if(set.has(index))set.delete(index);else set.add(index);
+  node.setAttribute('aria-pressed',String(set.has(index)));drawBoard();
+ });
+ node.className='axis';node.setAttribute('aria-label',label);node.setAttribute('aria-pressed','false');
+ board.append(node);
+}
+function icon(kind){
+ const node=make('span');node.className='prop '+kind;node.setAttribute('aria-hidden','true');return node;
+}
+board.append(make('span'));
+for(let c=0;c<8;c++)axis('↓','Shade column',marksC,c);
+for(let r=0;r<8;r++){
+ axis('→','Shade row',marksR,r);
+ for(let c=0;c<8;c++){
+  const spot=spots.find(item=>item.r===r&&item.c===c);
+  const tile=spot?button('',()=>place(spot)):make('div');
+  tile.className='cell '+rooms[roomOf(r,c)][1]+(spot?' play':'')+(c===3?' wall-right':'')+(r===3?' wall-bottom':'');
+  if(c===3&&(r===1||r===6))tile.classList.add('door-east');
+  if(r===3&&(c===2||c===5))tile.classList.add('door-south');
+  if(spot)tile.append(icon(spot.feature),make('small',features[spot.feature]),make('b'));
+  else{
+   const item=decoration.find(([row,col])=>r===row&&c===7-col);
+   if(item)tile.append(icon(item[2]));
+  }
+  tiles.push({tile,r,c,spot});board.append(tile);
+ }
+}
+function drawBoard(){
+ for(const {tile,r,c,spot} of tiles){
+  tile.classList.toggle('mark',marksR.has(r)||marksC.has(c));
+  if(!spot)continue;
+  const person=ids.find(id=>placed[id]===spot);
+  tile.querySelector('b').textContent=person??'';
+  tile.setAttribute('aria-label',rooms[spot.room][0]+', '+features[spot.feature]+(person?', '+people[person]:''));
+ }
+}
+function place(spot){
+ const status=by('board-status');
+ const occupant=ids.find(id=>placed[id]===spot);
+ if(!selected){status.textContent='Choose a person first.';return;}
+ if(selected==='erase'){if(occupant)delete placed[occupant];}
+ else{
+  if(occupant&&occupant!==selected){status.textContent='This square is occupied. Erase the letter first.';return;}
+  if(sameLine(placed,selected,spot)){status.textContent='Someone is already in that row or column.';return;}
+  placed[selected]=spot;
+ }
+ status.textContent=Object.keys(placed).length+' of 8 people placed.';
+ save();drawBoard();updateGate();
+}
+function updateGate(){
+ const complete=opened.size===dossiers.length;
+ const ready=complete&&boardFits(placed);
+ by('accuse').hidden=!ready;
+ by('gate').textContent=ready?'The floor plan is correct. Choose the culprit.'
+  : complete?'Check the eight placements against all the clues.'
+  : 'Unlock all 18 clues and place everyone correctly.';
+ by('verdict').textContent='';
+ if(!ready)by('suspect').value='';
+}
+by('accuse').addEventListener('submit',event=>{
+ event.preventDefault();
+ if(opened.size!==dossiers.length||!boardFits(placed))return;
+ const id=by('suspect').value;
+ if(id==='V'||!Object.hasOwn(placed,id))return;
+ const right=placed[id].room===placed.V.room;
+ by('verdict').className=right?'clue':'feedback';
+ by('verdict').textContent=right?'Case closed! Explain to your teacher which clues prove your choice.':'This person was in a different room. Check who was with Violet.';
+});
+drawDossier();drawClues();drawBoard();updateGate();
+</script>
+</body></html>
