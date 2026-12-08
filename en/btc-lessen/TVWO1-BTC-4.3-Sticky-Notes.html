@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TVWO 1 · Maths in practical situations</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f1ff;color:#242048;font:1.08rem/1.5 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:clamp(16px,4vw,48px)}header{color:#463292}h1{font-size:clamp(2rem,5vw,3.8rem);line-height:1.05;margin:.25em 0 .45em}h2{font-size:clamp(1.6rem,4vw,2.7rem);margin:0}nav{display:flex;gap:.45rem;flex-wrap:wrap;margin:1.25rem 0}button,summary{cursor:pointer}button{background:white;border:2px solid #d5caed;color:#382776;border-radius:.65rem;padding:.45rem .8rem;font:inherit}button[aria-pressed=true]{background:#5639a5;color:white;border-color:#5639a5}.task{background:white;border-radius:1.15rem;border-top:8px solid #8658dc;padding:clamp(18px,4vw,42px);box-shadow:0 12px 30px #35227b12}.problem{font-size:clamp(1.35rem,3vw,2rem);line-height:1.35}details{margin:.5rem 0}summary{color:#5639a5;font-weight:700}details p{margin:.45rem 0 1rem}footer{margin-top:1.2rem}
+
+body {
+  background-color:#f5f2ff;
+  background-image:radial-gradient(#d7caec 1px, transparent 1px);
+  background-size:20px 20px;
+}
+header {
+  background:#e9ddff;
+  padding:clamp(20px,4vw,36px);
+  border-radius:1.35rem;
+  color:#342157;
+}
+header h1 {margin-bottom:0}
+.task {
+  position:relative;
+  border-top:0;
+  background:#fff3ab;
+  border-radius:.25rem .25rem 1.15rem .25rem;
+  box-shadow:0 10px 24px #35227b22;
+}
+.task:nth-of-type(even) {background:#ffe5ef}
+.task:nth-of-type(3n) {background:#ddf7e9}
+.task::before {
+  content:"";
+  position:absolute;
+  top:-.45rem;
+  left:45%;
+  width:5.5rem;
+  height:1.25rem;
+  background:#ccb6ffb8;
+  transform:rotate(-5deg);
+  pointer-events:none;
+}
+nav {margin-bottom:1.7rem}
+button {border-radius:.35rem; box-shadow:1px 3px 0 #dbd0ee}
+button:nth-child(even):not([aria-pressed=true]) {background:#fce5f0}
+.scene {
+  float:right;
+  display:grid;
+  place-items:center;
+  position:relative;
+  width:clamp(4.5rem,16vw,10rem);
+  aspect-ratio:1;
+  background:#ffffff7d;
+  border-radius:50%;
+  margin:0 0 .6rem 1rem;
+}
+.subject {
+  font-size:clamp(2rem,7vw,5.5rem);
+  animation:float 3s ease-in-out infinite alternate;
+}
+.accent {
+  position:absolute;
+  right:4%;
+  top:5%;
+  font-size:clamp(1rem,3vw,2.25rem);
+  animation:float 2s .35s ease-in-out infinite alternate-reverse;
+}
+@keyframes float {
+  from {transform:translate(-5%,5%) rotate(-5deg)}
+  to {transform:translate(5%,-8%) rotate(5deg)}
+}
+.task details {
+  clear:both;
+  max-width:42rem;
+  padding:.55rem .85rem;
+  background:#fffefa;
+  box-shadow:2px 3px 0 #2820441a;
+  border-left:5px solid #9777d5;
+}
+.task details:nth-of-type(2) {border-color:#d3598a}
+.motion {display:inline-flex;gap:.45rem;align-items:center;font-size:.95rem}
+main:has(#pause-motion:checked) .scene span {animation-play-state:paused}
+@media (prefers-reduced-motion: reduce) {.scene span {animation:none}}
+</style>
+<main><header><strong>TVWO 1 · Chapter 4 · §4.3</strong><h1>Maths in practical situations</h1></header>
+<p>Work in pairs at a vertical whiteboard. Share one marker and switch writers after each task. Show your calculation, use units and explain what your answer means.</p>
+<label class="motion"><input id="pause-motion" type="checkbox"> Pause animations</label>
+<nav aria-label="Select task"><button type="button" aria-pressed="true">Starter</button><button type="button" aria-pressed="false">Budget</button><button type="button" aria-pressed="false">Badges</button><button type="button" aria-pressed="false">Millions</button><button type="button" aria-pressed="false">Challenge</button><button type="button" aria-pressed="false">Exit ticket</button></nav>
+<section class="task" ><div class="scene" aria-hidden="true"><span class="subject">🚌</span><span class="accent">💨</span></div><h2>The school trip</h2><p class="problem">146 pupils are going on a school trip. Each coach has 48 seats. How many coaches do you need? How many seats will be empty?</p><details><summary>Hint 1</summary><p>What would happen if you booked three coaches?</p></details><details><summary>Hint 2</summary><p>Compare 3 × 48 and 4 × 48 with 146.</p></details></section><section class="task" hidden><div class="scene" aria-hidden="true"><span class="subject">🚌</span><span class="accent">🪙</span></div><h2>Seats and money</h2><p class="problem">A coach costs €485. The transport budget is €1,900. How many coaches can you book? How much money is left? Can all 146 pupils travel?</p><details><summary>Hint 1</summary><p>Can you use part of a coach?</p></details><details><summary>Hint 2</summary><p>Test the cost of three coaches and then four.</p></details></section><section class="task" hidden><div class="scene" aria-hidden="true"><span class="subject">🎟️</span><span class="accent">📦</span></div><h2>Badge packs</h2><p class="problem">You have €85 for badges. A pack of 18 costs €9.60. Can you give each of the 146 pupils a badge? What is the smallest increase to the budget that would make it possible?</p><details><summary>Hint 1</summary><p>Work out how many packs you can afford and how many packs you need.</p></details><details><summary>Hint 2</summary><p>Check 8 × 18 and 9 × €9.60.</p></details></section><section class="task" hidden><div class="scene" aria-hidden="true"><span class="subject">🎪</span><span class="accent">✨</span></div><h2>A festival with millions</h2><p class="problem">A festival website logged 2.4 million views on Friday, 875 thousand on Saturday and 1.65 million on Sunday. Find the exact total. The headline rounds the total to the nearest million. What should the headline say?</p><details><summary>Hint 1</summary><p>Write every amount in thousands first.</p></details><details><summary>Hint 2</summary><p>2.4 million equals 2,400 thousand. Add before rounding.</p></details></section><section class="task" hidden><div class="scene" aria-hidden="true"><span class="subject">💾</span><span class="accent">📸</span></div><h2>The storage challenge</h2><p class="problem">A photo archive has 1.24 million files. One drive holds 240 thousand files. Drives cost €78 each. A sponsor offers €400. What is the smallest extra amount the festival must raise to store all files? How much space will be left?</p><details><summary>Hint 1</summary><p>Use the same unit for the archive and each drive.</p></details><details><summary>Hint 2</summary><p>Compare 5 × 240 thousand and 6 × 240 thousand with 1.24 million.</p></details></section><section class="task" hidden><div class="scene" aria-hidden="true"><span class="subject">📦</span><span class="accent">📄</span></div><h2>Exit ticket</h2><p class="problem">Work on your own. A venue has 1.35 million flyers. Boxes hold 80,000 flyers each. How many boxes can be filled completely? How many are needed to store all the flyers? Explain why the answers differ.</p><details><summary>Hint 1</summary><p>What does the remainder represent?</p></details><details><summary>Hint 2</summary><p>Compare 16 × 80,000 and 17 × 80,000.</p></details></section>
+<footer><details lang="nl"><summary>Lesverloop voor de docent · 40 min</summary><p><strong>0–5 min</strong> Deel willekeurig tweetallen in met kaartjes (één drietal bij een oneven aantal). Geef de starter mondeling. Laat leerlingen meteen aan een verticaal bord denken en schrijven.</p><p><strong>5–28 min</strong> Geef de volgende opgaven zodra een groep haar redenering kan uitleggen. Geef hints mondeling per groep. Laat een vastgelopen groep eerst bij een ander bord kijken en één idee meenemen. Laat snelle groepen de challenge doen.</p><p><strong>28–36 min</strong> Bespreek twee leerlingborden. Vergelijk naar boven afronden bij benodigde stoelen met naar beneden afronden bij een maximaal budget. Laat daarna zien hoe je miljoenen en duizenden eerst in dezelfde eenheid schrijft. Bespreek het verschil tussen een exact totaal en een afgeronde krantenkop.</p><p><strong>36–40 min</strong> Laat de leerlingen het exit ticket individueel maken en hun keuze uitleggen.</p></details></footer></main>
+<script>
+const buttons = [...document.querySelectorAll('nav button')];
+const panels = [...document.querySelectorAll('.task')];
+buttons.forEach((button, index) => {
+  button.addEventListener('click', () => {
+    panels.forEach((panel, position) => {
+      panel.hidden = position !== index;
+      buttons[position].setAttribute('aria-pressed', String(position === index));
+      panel.querySelectorAll('details').forEach(detail => { detail.open = false; });
+    });
+  });
+});
+</script></html>
