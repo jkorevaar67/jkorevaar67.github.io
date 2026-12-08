@@ -126,7 +126,7 @@ h1{font-size:clamp(2.6rem,8vw,5.75rem);letter-spacing:-.07em}
 .scope{position:absolute;right:9%;bottom:100%;width:26%;height:22%;border:3px solid #5b6176;border-radius:60% 60% 8% 8%;background:repeating-linear-gradient(68deg,#9aa9bb 0 8px,#bec9d5 8px 10px);z-index:2;transform:translateY(-56%)}
 .scope::after{content:"";position:absolute;inset:30% auto auto 37%;width:42%;height:27%;transform:rotate(-25deg);border:1px solid #555769;background:#59627a;border-radius:3px;box-shadow:0 2px 3px #76899bb0}
 .villa .lamps{inset:38% 11% auto 67%}.villa .lamps i{width:24%;height:clamp(9px,1.8vw,20px);border:1px solid #a48b6b;background:#ffedab}
-.tabs{grid-template-columns:repeat(9,minmax(0,1fr))}
+.tabs{grid-template-columns:repeat(8,minmax(0,1fr))}
 .chapters{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 0}
 .chapters a{color:#37566b;font-size:.88rem;font-weight:750}
 .cell.gallery{background-color:#c5d0e2}.cell.lab{background-color:#efcfaf}.cell.archive{background-color:#d6b8bf}.cell.winter{background-color:#d0dfc5}
@@ -138,9 +138,16 @@ h1{font-size:clamp(2.6rem,8vw,5.75rem);letter-spacing:-.07em}
 .cell.door-east{border-right:4px solid #f1dfb6}.cell.door-south{border-bottom:4px solid #f1dfb6}
 .legend .gallery{background:#c5d0e2}.legend .lab{background:#efcfaf}.legend .archive{background:#d6b8bf}.legend .winter{background:#d0dfc5}
 @media(max-width:550px){.tabs{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+.cell.music,.legend .music{background-color:#eed5eb}
+.cell.kitchen,.legend .kitchen{background-color:#f5e49e}
+.cell.gallery-east,.legend .gallery-east{background-color:#a9dfd9}
+.cell.conservatory,.legend .conservatory{background-color:#dbd1f6}
+.clues li{background:#fff1b7;border-radius:4px;padding:.37rem .55rem;margin:.25rem 0}
+.cell.play small{opacity:.83}.cell b{font-size:.92rem}
 </style></head><body><header><div class="hero">
 <div><p class="tag">TVWO 1 · Chapter 4 · Sections 4.1–4.3</p><h1>The Observatory Affair<span>A mystery at Ashwick House</span></h1>
-<p>On the evening of a meteor shower, Violet is found dead at Ashwick House. Eight people were in the villa. The culprit was the only other person in Violet’s room. Solve 18 maths tasks and piece together the witness statements.</p></div>
+<p>On the evening of a meteor shower, Violet is found dead at Ashwick House. Eight people were in the villa. The culprit was the only other person in Violet’s room. Solve 8 maths tasks and piece together the witness statements.</p></div>
 <div><div class="scene" id="light-scene" aria-hidden="true">
 <div class="villa"><div class="door"></div><div class="scope"></div><div class="lamps"><i></i><i></i><i></i></div></div>
 <div class="beam"></div><div class="candle"></div><div class="torch"></div></div>
@@ -153,7 +160,7 @@ h1{font-size:clamp(2.6rem,8vw,5.75rem);letter-spacing:-.07em}
 <section class="panel" id="tasks">
 <h2>Open the evidence files</h2>
 <p class="note">Work on paper, without a calculator. Use the decimal point in English answers and leave out units. When a task asks for two decimal places, write both digits.</p>
-<p class="note"><strong>1–6</strong> Decimals and rounding · <strong>7–12</strong> Calculating and estimating · <strong>13–18</strong> Maths in practical situations</p>
+<p class="note">Each correct answer unlocks one witness statement.</p>
 <p id="progress" class="tag" aria-live="polite"></p>
 <div id="tabs" class="tabs" role="group" aria-label="Choose a task"></div>
 <p class="tagline" id="skill"></p><h3 id="title"></h3><p id="info"></p>
@@ -166,13 +173,13 @@ h1{font-size:clamp(2.6rem,8vw,5.75rem);letter-spacing:-.07em}
 <details id="hint-box"><summary>Open a maths hint</summary><p id="hint"></p></details>
 </section>
 <section class="panel" id="clue-book"><h2>Clue book</h2>
-<p class="note">Above, below, left and right refer to the whole plan. The same type of spot means the labels on the squares match.</p>
+<p class="note">Above, below, left and right refer to the whole plan. In a coordinate such as C3, C is the row and 3 is the column.</p>
 <p id="empty">Unlocked clues will appear here.</p><ol id="clues" class="clues"></ol></section>
 </div>
 <aside>
 <section class="panel" id="floor-plan">
 <h2>Ashwick House floor plan</h2>
-<p class="note">Choose a person and tap an outlined square. Place exactly one person in each row and column. The furniture outside the outlined squares is part of the room. Use ↓ and → to shade a column or row temporarily.</p>
+<p class="note">Choose a person and tap an outlined square. Place exactly one person in each row and column. Only the outlined floor squares can hold a person. The small labels are coordinates. Use ↓ and → to shade a column or row temporarily.</p>
 <div id="cast" class="cast" aria-label="Choose a person"></div>
 <div id="legend" class="legend" aria-label="Rooms"></div>
 <div id="board" class="board" aria-label="Eight-by-eight villa floor plan"></div>
@@ -180,70 +187,50 @@ h1{font-size:clamp(2.6rem,8vw,5.75rem);letter-spacing:-.07em}
 </section>
 <section class="panel" id="accusation">
 <h2>Who was with Violet?</h2>
-<p id="gate" role="status">Unlock all 18 clues and place everyone correctly.</p>
+<p id="gate" role="status">Unlock all 8 clues and place everyone correctly.</p>
 <form id="accuse" class="actions" hidden><label for="suspect">Culprit</label><select id="suspect" required><option value="">Choose a person</option></select><button class="primary">Check the culprit</button></form>
 <p id="verdict" aria-live="polite"></p>
 </section>
 </aside></main>
-<script type="application/json" id="dossier-data">[{"title": "Four telescope readings", "skill": "4.1 · Ordering decimals", "question": "Put these readings in order from smallest to largest. Enter the four letters in order.", "info": "A: 6.09 m · B: 6.909 m · C: 6.19 m · D: 6.099 m", "hint": "Write every reading with three decimal places before comparing.", "answer": "ADCB", "clue": "Eliza and Mae were in the same room. Eliza was higher up on the plan than Mae."}, {"title": "The decimal shift", "skill": "4.1 · Powers of ten", "question": "Multiply 0.04736 by 1,000, then divide the result by 10. What is the final number?", "info": "Keep every digit. Do not round your answer.", "hint": "Multiplying by 1,000 and dividing by 10 is the same as multiplying by 100.", "answer": 4.736, "clue": "Felix and Nora were in the same room."}, {"title": "The missing digit", "skill": "4.1 · Place value and rounding", "question": "The number 0.4?7 rounds to 0.46 to the nearest hundredth. What digit replaces the question mark?", "info": "The question mark represents exactly one digit.", "hint": "The thousandths digit is 7, so the hundredths digit is increased by one.", "answer": 5, "clue": "Oscar and Stella were in the same room."}, {"title": "Across the decimal point", "skill": "4.1 · Rounding decimals", "question": "Round 19.995 to two decimal places. Write both decimal places in your answer.", "info": "", "hint": "When the hundredths digit increases past 9, carry into the tenths and continue if necessary.", "answer": 20, "places": 2, "clue": "Violet was at a cabinet. Exactly one other person was in her room."}, {"title": "The visitor counter", "skill": "4.1 · Rounding large numbers", "question": "Round 2,849,500 to the nearest thousand.", "info": "The commas separate groups of three digits.", "hint": "The number is exactly halfway between two consecutive multiples of 1,000. Round upwards.", "answer": 2850000, "clue": "From top to bottom, Eliza, Robin and Violet stood in that order. Other people may have stood between them."}, {"title": "The lower boundary", "skill": "4.1 · Rounding backwards", "question": "Which is the smallest of these readings that rounds to 31.7 to one decimal place?", "info": "Compare only the four readings below.", "options": ["31.649", "31.650", "31.749", "31.750"], "hint": "Round each reading to one decimal place before comparing the ones that fit.", "answer": 1, "clue": "Felix and Robin stood at the same type of spot."}, {"title": "The control panel", "skill": "4.2 · Order of operations", "question": "Work out 17.45 + 6 × 3.75 − 24.6 ÷ 3.", "info": "Give the exact result.", "hint": "Do the multiplication and division before the addition and subtraction.", "answer": 31.75, "clue": "Eliza was higher up than Felix. Eliza and Stella stood at the same type of spot."}, {"title": "Two pairs of brackets", "skill": "4.2 · Grouped calculations", "question": "Work out (48.6 − 7.8) ÷ (2.4 + 0.8).", "info": "Give the exact result.", "hint": "Work out each bracket first. You can multiply both numbers in the division by 10.", "answer": 12.75, "clue": "Nora was on a rug, below Felix and to the right of Mae."}, {"title": "The calibration report", "skill": "4.2 · Multi-step calculation", "question": "Work out 128.4 ÷ 6 + 7.35 × 4 − 3.9.", "info": "Give the exact result.", "hint": "Find the quotient and the product separately before combining them.", "answer": 46.9, "clue": "Oscar stood at a window, above Stella and to the right of Felix."}, {"title": "Estimate the signal count", "skill": "4.2 · Estimating", "question": "Estimate 398 × 5.12 ÷ 19.8 using the specified rounded values.", "info": "Round 398 to the nearest hundred and round each of 5.12 and 19.8 to the nearest whole number. Then calculate.", "hint": "Use 400, 5 and 20. Divide by 20 before multiplying by 5 if that is easier.", "answer": 100, "clue": "Mae and Oscar stood at the same type of spot. Robin stood to the left of Nora."}, {"title": "A small factor", "skill": "4.2 · Estimating with decimals", "question": "Estimate 0.198 × 51.4 using the specified rounded values.", "info": "Round the first factor to the nearest tenth and the second to the nearest ten. Then multiply.", "hint": "One factor is close to one fifth. The other is close to 50.", "answer": 10, "clue": "Eliza was higher up on the plan than Nora."}, {"title": "Catch the keying error", "skill": "4.2 · Checking the size of an answer", "question": "Which answer is closest to 623.8 ÷ (19.8 × 0.49)?", "info": "Use a rough estimate to identify the right order of magnitude.", "options": ["6", "60", "600", "6,000"], "hint": "Estimate with 600 ÷ (20 × 0.5). Keep the brackets.", "answer": 1, "clue": "Felix stood to the right of Mae."}, {"title": "The last shuttle", "skill": "4.3 · Rounding up in context", "question": "What is the minimum number of shuttles needed?", "info": "There are 287 pupils and 9 adults. Each shuttle has 48 passenger seats. Every person needs a seat.", "hint": "Add the adults first. Check how many seats six shuttles offer, then decide whether you need another one.", "answer": 7, "clue": "Nora was higher up than Oscar."}, {"title": "Complete lengths only", "skill": "4.3 · Rounding down in context", "question": "How many complete 7.5 m lengths can be cut from 149.4 m of cable?", "info": "No cable is lost in cutting, but you cannot join shorter pieces.", "hint": "Twenty lengths would require 150 m. Only complete lengths count.", "answer": 19, "clue": "Robin stood below Mae and to the left of Stella."}, {"title": "Paying for the tour", "skill": "4.3 · Money", "question": "How much change does the group get from £225? Give the amount in pounds to two decimal places.", "info": "Eight tickets cost £23.95 each. The booking fee is £19.80 in total.", "hint": "Eight tickets at £24 would cost £192. Subtract eight lots of £0.05, then add the fee.", "answer": 13.6, "places": 2, "clue": "Stella stood to the right of Mae."}, {"title": "A large data transfer", "skill": "4.3 · Large numbers", "question": "How many kilobytes do the cameras send altogether?", "info": "Twelve cameras each send 2,048 kB per minute for 125 minutes. Give the exact number of kB.", "hint": "Pair 125 with a factor of 8, because 125 × 8 = 1,000.", "answer": 3072000, "clue": "Violet stood lower down than Stella."}, {"title": "Every started half-hour", "skill": "4.3 · Rounding a charge", "question": "What is the total parking charge, in pounds?", "info": "Parking costs £3.60 for each started half-hour. The car stayed for 2 hours and 13 minutes.", "hint": "A started half-hour counts even if only part of it was used.", "answer": 18, "clue": "There were exactly two people in the Workshop."}, {"title": "The annual report", "skill": "4.3 · Large numbers and reporting", "question": "What total should appear in the report, rounded to the nearest hundred thousand?", "info": "There are 48 batches of 125,750 records, plus 365,800 extra records. Calculate the exact total first.", "hint": "Calculate 50 batches minus two batches. Add the extra records before rounding.", "answer": 6400000, "clue": "Violet stood to the left of everyone else in her room."}]</script>
+<script type="application/json" id="dossier-data">[{"skill":"Decimals","title":"The damaged log","info":"The surviving readings are A = 4.085, B = 4.805, C = 4.058 and D = 4.508.","question":"Write the letters in order from the smallest reading to the largest.","hint":"Compare the digits from left to right, adding trailing zeroes if needed.","answer":"CADB","clue":"Violet was at A1."},{"skill":"Rounding","title":"The silver dial","info":"Three readings in seconds were 28.745, 12.086 and 3.914.","question":"Find their total, then round it to exactly two decimal places.","hint":"Add the exact readings before you round.","answer":44.75,"clue":"Eliza was at C3.","places":2},{"skill":"Estimation","title":"A missing receipt","info":"The receipt records 39 items at about €5.02 each and 21 items at about €2.98 each.","question":"Which estimate is closest to the total cost?","hint":"Round each price to a whole euro and estimate the two subtotals.","answer":2,"clue":"Felix was one square diagonally down and right from Eliza.","options":["€200","€240","€260","€320"]},{"skill":"Calculating with decimals","title":"Lamp supplies","info":"The house bought 16 lamps at €3.85 each and 12 batteries at €2.45 each. The buyer paid with €100.","question":"How much change did the buyer get? Give exactly two decimal places.","hint":"Find the cost of each group, then subtract the combined cost from €100.","answer":9,"clue":"Oscar was at E5.","places":2},{"skill":"Rounding in context","title":"The shuttle manifest","info":"180 visitors registered. Exactly 15 cancelled. A shuttle can carry 23 passengers per trip.","question":"What is the minimum number of trips needed?","hint":"Compare 7 × 23 with the actual number of visitors.","answer":8,"clue":"Stella was one square diagonally down and right from Oscar."},{"skill":"Large numbers","title":"The photo archive","info":"Three cameras recorded 1.275 million, 840 thousand and 2.035 million bytes. The damaged file takes up 95 thousand bytes of that total.","question":"How many bytes remain after the damaged file is deleted? Give the exact number.","hint":"Express every amount in thousands first.","answer":4055000,"clue":"Robin was at G7."},{"skill":"Rounding in context","title":"The supply order","info":"The team needs 197 batteries. They already have 29. Packs of 24 cost €18.75 each and there is a €4.90 delivery charge for the whole order.","question":"What is the least they must pay? Give exactly two decimal places.","hint":"Subtract the batteries already on hand before finding the number of whole packs.","answer":136.15,"clue":"Mae and Nora occupied B2 and H8, in an unknown order.","places":2},{"skill":"Large numbers and rounding","title":"The final time window","info":"A receiver stores 1.68 million readings. It needs room for 2.035 million readings plus 95 thousand test readings. Each expansion adds 120 thousand spaces.","question":"What is the minimum number of expansions needed?","hint":"Work in thousands. Add the test readings to the target, then subtract the existing spaces.","answer":4,"clue":"Mae was above Nora on the floor plan."}]</script>
 <script>
 const people={E:'Eliza',F:'Felix',M:'Mae',N:'Nora',O:'Oscar',R:'Robin',S:'Stella',V:'Violet'};
 const ids=Object.keys(people);
 const rooms=[
- ['Observatory','gallery'],['Drawing room','lab'],['Library','archive'],['Workshop','winter']
+ ['Observatory','gallery'],['Drawing room','lab'],
+ ['Library','archive'],['Music room','music'],
+ ['Kitchen','kitchen'],['Workshop','winter'],
+ ['Conservatory','conservatory'],['East Gallery','gallery-east']
 ];
-const features={rug:'Rug',chair:'Chair',plant:'Plant',window:'Window',cabinet:'Cabinet'};
-const layout=[
- [[0,'rug'],[1,'chair'],[4,'plant']],
- [[1,'chair'],[2,'window'],[5,'rug']],
- [[2,'plant'],[3,'cabinet'],[6,'window']],
- [[3,'rug'],[4,'chair'],[7,'cabinet']],
- [[0,'window'],[4,'rug'],[5,'chair']],
- [[1,'plant'],[5,'chair'],[6,'window']],
- [[2,'plant'],[6,'cabinet'],[7,'chair']],
- [[0,'cabinet'],[3,'rug'],[7,'cabinet']]
-];
-const roomOf=(r,c)=>2*Number(r>=4)+Number(c>=4);
-const spots=layout.flatMap((row,r)=>row.map(([c,feature])=>({r,c:7-c,room:roomOf(r,7-c),feature})));
-const decoration=[
- [0,2,'cabinet'],[0,6,'table'],[1,0,'plant'],[1,7,'cabinet'],
- [2,0,'table'],[2,5,'chair'],[3,1,'plant'],[3,6,'plant'],
- [4,2,'plant'],[4,7,'cabinet'],[5,3,'table'],[6,0,'chair'],
- [6,4,'table'],[7,1,'plant'],[7,5,'chair']
-];
+const roomOf=(r,c)=>2*Math.floor(r/2)+Number(c>=4);
+const coordinate=(r,c)=>String.fromCharCode(65+r)+(c+1);
+const spots=[];
+const decoration=[];
+for(let r=0;r<8;r++){
+ for(let c=0;c<8;c++){
+  if((r+c)%2===0)spots.push({r,c,room:roomOf(r,c)});
+  else if((r+c)%4===1)decoration.push([r,c,['cabinet','table','plant','chair'][Math.floor(r/2)]]);
+ }
+}
 function sameLine(map,id,spot){
  return Object.entries(map).some(([other,pos])=>other!==id && (pos.r===spot.r||pos.c===spot.c));
 }
+const at=(spot,r,c)=>spot.r===r&&spot.c===c;
+const nextDiagonal=(a,b)=>b.r===a.r+1&&b.c===a.c+1;
 const rules=[
- ['EM',(E,M)=>E.room===M.room&&E.r<M.r],
- ['FN',(F,N)=>F.room===N.room],
- ['OS',(O,S)=>O.room===S.room],
- ['V',V=>V.feature==='cabinet'],
- ['ERV',(E,R,V)=>E.r<R.r&&R.r<V.r],
- ['FR',(F,R)=>F.feature===R.feature],
- ['EFS',(E,F,S)=>E.r<F.r&&E.feature===S.feature],
- ['NMF',(N,M,F)=>N.c>M.c&&F.r<N.r&&N.feature==='rug'],
- ['OSF',(O,S,F)=>O.r<S.r&&O.c>F.c&&O.feature==='window'],
- ['MONR',(M,O,N,R)=>M.feature===O.feature&&N.c>R.c],
- ['EN',(E,N)=>E.r<N.r],
- ['FM',(F,M)=>F.c>M.c],
- ['NO',(N,O)=>N.r<O.r],
- ['RMS',(R,M,S)=>R.r>M.r&&R.c<S.c],
- ['SM',(S,M)=>S.c>M.c],
- ['VS',(V,S)=>V.r>S.r]
+ ['V',V=>at(V,0,0)],
+ ['E',E=>at(E,2,2)],
+ ['EF',nextDiagonal],
+ ['O',O=>at(O,4,4)],
+ ['OS',nextDiagonal],
+ ['R',R=>at(R,6,6)],
+ ['MN',(M,N)=>[M,N].every(spot=>at(spot,1,1)||at(spot,7,7))],
+ ['MN',(M,N)=>M.r<N.r]
 ];
-function followsKnownClues(map){
- return rules.every(([letters,test])=>{
-  const involved=[...letters].map(id=>map[id]);
-  return !involved.every(Boolean)||test(...involved);
- });
-}
 function boardFits(map){
  return ids.every(id=>map[id]&&!sameLine(map,id,map[id]))
-  && followsKnownClues(map)
-  && Object.values(map).filter(spot=>spot.room===map.V.room).length===2
-  && Object.values(map).filter(spot=>spot.room===3).length===2
-  && ids.every(id=>id==='V'||map[id].room!==map.V.room||map.V.c<map[id].c);
+  && rules.every(([letters,test])=>test(...[...letters].map(id=>map[id])))
+  && Object.values(map).filter(spot=>spot.room===map.V.room).length===2;
 }
 function normaliseNumber(raw){
  const value=raw.trim().replace(/\s+/g,'');
@@ -274,7 +261,7 @@ const button=(text,action)=>{
 };
 const opened=new Set(), placed={}, marksR=new Set(), marksC=new Set(), tiles=[];
 let current=0,selected=null;
-const storageKey='observatory-affair-v1';
+const storageKey='observatory-affair-eight-rooms';
 try{
  const progress=JSON.parse(sessionStorage.getItem(storageKey));
  for(const index of progress?.opened??[]) if(Number.isInteger(index)&&dossiers[index])opened.add(index);
@@ -396,12 +383,12 @@ for(let r=0;r<8;r++){
  for(let c=0;c<8;c++){
   const spot=spots.find(item=>item.r===r&&item.c===c);
   const tile=spot?button('',()=>place(spot)):make('div');
-  tile.className='cell '+rooms[roomOf(r,c)][1]+(spot?' play':'')+(c===3?' wall-right':'')+(r===3?' wall-bottom':'');
-  if(c===3&&(r===1||r===6))tile.classList.add('door-east');
-  if(r===3&&(c===2||c===5))tile.classList.add('door-south');
-  if(spot)tile.append(icon(spot.feature),make('small',features[spot.feature]),make('b'));
+  tile.className='cell '+rooms[roomOf(r,c)][1]+(spot?' play':'')+(c===3?' wall-right':'')+(r%2===1&&r<7?' wall-bottom':'');
+  if(c===3&&r%2===0)tile.classList.add('door-east');
+  if(r%2===1&&r<7&&(c===2||c===5))tile.classList.add('door-south');
+  if(spot)tile.append(make('small',coordinate(r,c)),make('b'));
   else{
-   const item=decoration.find(([row,col])=>r===row&&c===7-col);
+   const item=decoration.find(([row,col])=>r===row&&c===col);
    if(item)tile.append(icon(item[2]));
   }
   tiles.push({tile,r,c,spot});board.append(tile);
@@ -413,7 +400,7 @@ function drawBoard(){
   if(!spot)continue;
   const person=ids.find(id=>placed[id]===spot);
   tile.querySelector('b').textContent=person??'';
-  tile.setAttribute('aria-label',rooms[spot.room][0]+', '+features[spot.feature]+(person?', '+people[person]:''));
+  tile.setAttribute('aria-label',rooms[spot.room][0]+', '+coordinate(r,c)+(person?', '+people[person]:''));
  }
 }
 function place(spot){
@@ -435,7 +422,7 @@ function updateGate(){
  by('accuse').hidden=!ready;
  by('gate').textContent=ready?'The floor plan is correct. Choose the culprit.'
   : complete?'Check the eight placements against all the clues.'
-  : 'Unlock all 18 clues and place everyone correctly.';
+  : 'Unlock all 8 clues and place everyone correctly.';
  by('verdict').textContent='';
  if(!ready)by('suspect').value='';
 }
