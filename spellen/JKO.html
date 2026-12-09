@@ -131,8 +131,8 @@ button.axis[aria-pressed=true]{color:#fff3df;background:#662e2b;border-color:#b1
 <div id="rooms" aria-label="Kies een vraag per ruimte"></div>
 <form id="answer">
 <label id="question" for="response"></label>
-<p id="answer-length" class="answer-length"></p><p id="answer-instructions">Typ je antwoord en druk op Enter of Ga.</p>
-<div class="entry"><input id="response" type="text" required autocomplete="off" enterkeyhint="go" aria-describedby="answer-length answer-instructions"><button type="button" id="hint">Eerste letter of cijfer</button></div>
+<p id="answer-length" class="answer-length"></p><p id="answer-instructions">Typ je antwoord en druk op Enter of tik op Ga.</p>
+<div class="entry"><input id="response" type="text" required autocomplete="off" enterkeyhint="go" aria-describedby="answer-length answer-instructions"><button class="primary" type="submit" id="submit-answer">Ga</button><button type="button" id="hint">Eerste letter of cijfer</button></div>
 </form>
 <p class="status" id="answer-status" role="status"></p>
 </section>
@@ -238,8 +238,12 @@ function updateQuestion(){
     return b;
   }));
   $('question').textContent=q.prompt;
-  $('answer-length').textContent=answerLength(q.answer);
-  $('response').inputMode=/[0-9]/.test(q.answer)?'numeric':'text';
+  const isDate=/^\d{2}-\d{2}-\d{4}$/.test(q.answer);
+  const isNumber=/^\d+$/.test(q.answer);
+  $('response').inputMode=isDate || isNumber ? 'numeric' : 'text';
+  $('response').placeholder=isDate ? 'DDMMJJJJ' : '';
+  $('answer-length').textContent=isDate ? '8 cijfers · DDMMJJJJ' : answerLength(q.answer);
+  $('submit-answer').disabled=open.has(current);
   $('response').value=open.has(current)?q.answer:'';
   $('response').disabled=open.has(current);
   $('hint').disabled=open.has(current);
