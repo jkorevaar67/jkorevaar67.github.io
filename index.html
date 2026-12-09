@@ -195,6 +195,19 @@ if (location.protocol === 'file:' || location.hostname !== 'wiznova.nl') {
 .game-pawn{position:absolute;left:58%;bottom:18%;width:clamp(30px,5vw,53px);height:clamp(24px,4vw,47px);border-radius:65% 65% 26% 26%;background:#754894;box-shadow:0 5px 0 #4e275e}
 .game-pawn::before{content:"";position:absolute;left:23%;top:-37%;width:54%;aspect-ratio:1;border-radius:50%;background:#9367af}
 @media(max-width:700px){.getallenlab-feature .game-board-art{order:-1}}
+
+.body>.wizdoku-feature{background:linear-gradient(115deg,#e1f8f2,#e3f2ff 44%,#ede2ff);border-color:#b4cde5;color:#201b41}
+.wizdoku-feature .case-copy .kicker{color:#375482}
+.wizdoku-feature .case-copy h2{color:#28214d;font-family:inherit;font-weight:850;letter-spacing:-.055em}
+.wizdoku-feature .case-link{background:#45318d;color:white}
+.wizdoku-feature .case-link:hover{background:#32236c}
+.wizdoku-art{display:grid;place-items:center;position:relative;min-height:230px;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 63% 52%,#fff9,transparent 58%),linear-gradient(145deg,#9dcff7,#ad99ec 65%,#8874d3)}
+.wizdoku-grid{display:grid;grid-template-columns:repeat(5,1fr);aspect-ratio:1;width:clamp(128px,18vw,195px);gap:3px;padding:7px;border-radius:13px;background:#302653;transform:rotate(-9deg);box-shadow:6px 12px 0 #4b3b8190,8px 18px 30px #29214a48}
+.wizdoku-grid span{display:grid;place-items:center;border-radius:3px;font-weight:850;font-size:clamp(14px,2.1vw,25px);line-height:1;color:#312650}
+.wizdoku-symbol{position:absolute;font-weight:850;color:#33265d;line-height:1;text-shadow:0 2px 0 #fff6}
+.wizdoku-symbol:first-child{top:22%;left:10%;font-size:clamp(20px,3vw,42px);transform:rotate(-14deg)}
+.wizdoku-symbol:last-child{bottom:19%;right:9%;font-size:clamp(19px,2.9vw,38px);transform:rotate(12deg)}
+@media(max-width:780px){.wizdoku-art{order:-1;min-height:175px}.wizdoku-grid{width:128px}}
 </style>
 </head>
 <body>
@@ -227,6 +240,21 @@ if (location.protocol === 'file:' || location.hostname !== 'wiznova.nl') {
   </div>
   <div class="case-sky" aria-hidden="true"><i></i><div class="dome"></div><div class="tower"></div></div>
 </section>
+
+<section class="featured wizdoku-feature" aria-labelledby="wizdoku-title">
+  <div class="case-copy">
+    <p class="kicker">Logische puzzel · 500 levels</p>
+    <h2 id="wizdoku-title">Wizdoku XL</h2>
+    <p>Plaats de wiskundige speelstukken met logisch nadenken. Verdien hints met rekenraadsels en speel door tot het finalebord van 12 bij 12.</p>
+    <a class="case-link" href="/spellen/wizdoku-xl.html">Speel Wizdoku XL <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="wizdoku-art" aria-hidden="true">
+    <span class="wizdoku-symbol">√</span>
+    <div class="wizdoku-grid"><span style="background:#b2f3dd"></span><span style="background:#e3ceff"></span><span style="background:#e3ceff"></span><span style="background:#b2f3dd"></span><span style="background:#b2f3dd"></span><span style="background:#b2f3dd"></span><span style="background:#b2f3dd">×</span><span style="background:#b2f3dd"></span><span style="background:#b2f3dd"></span><span style="background:#ffdaa8"></span><span style="background:#b2f3dd"></span><span style="background:#abe0ff"></span><span style="background:#abe0ff"></span><span style="background:#ffd0df"></span><span style="background:#ffdaa8"></span><span style="background:#abe0ff"></span><span style="background:#abe0ff">π</span><span style="background:#ffd0df">×</span><span style="background:#ffd0df"></span><span style="background:#ffd0df"></span><span style="background:#abe0ff"></span><span style="background:#ffd0df">×</span><span style="background:#ffd0df"></span><span style="background:#ffd0df"></span><span style="background:#ffd0df"></span></div>
+    <span class="wizdoku-symbol">a²</span>
+  </div>
+</section>
+
 
 
 <section class="won-feature" id="onderzoekend-leren" aria-labelledby="won-title">
@@ -339,7 +367,8 @@ if (location.protocol === 'file:' || location.hostname !== 'wiznova.nl') {
 <a href="/inspector-meridian/" class="spel-tegel" style="--game-cover:#f2d5bf;--game-ink:#742e2f"><span class="spel-cover" aria-hidden="true">Villa Meridian</span><span class="spel-info"><small>VWO 4</small><strong>Inspector Meridian</strong><span>Kraak acht aanwijzingen in Villa Meridian.</span></span></a>
 <a href="/dossier-middernacht/" class="spel-tegel" style="--game-cover:#293e53;--game-ink:#ffe2a3"><span class="spel-cover" aria-hidden="true">✦ Middernacht</span><span class="spel-info"><small>VWO 4</small><strong>Dossier Middernacht</strong><span>Los zestien opgaven op en open de verklaringen.</span></span></a>
 <a href="/signal-crew/" class="spel-tegel" style="--game-cover:#c3efdf;--game-ink:#174b62"><span class="spel-cover" aria-hidden="true">Signal Crew</span><span class="spel-info"><small>TVWO 1 · Chapter 4</small><strong>Rescue at Tidewatch</strong><span>Deel radiosignalen en kies samen een reddingsroute. Zonder rekenmachine.</span></span></a>
-<a href="/spellen/the-observatory-affair/" class="spel-tegel" style="--game-cover:#f4dfbe;--game-ink:#614655"><span class="spel-cover" aria-hidden="true">Ashwick House</span><span class="spel-info"><small>TVWO 1 · §4.1–4.3</small><strong>The Observatory Affair</strong><span>Los 18 Engelse opgaven op en ontrafel het mysterie.</span></span></a></div>
+<a href="/spellen/the-observatory-affair/" class="spel-tegel" style="--game-cover:#f4dfbe;--game-ink:#614655"><span class="spel-cover" aria-hidden="true">Ashwick House</span><span class="spel-info"><small>TVWO 1 · §4.1–4.3</small><strong>The Observatory Affair</strong><span>Los 18 Engelse opgaven op en ontrafel het mysterie.</span></span></a>
+<a href="/spellen/wizdoku-xl.html" class="spel-tegel" style="--game-cover:#e4dcff;--game-ink:#473581"><span class="spel-cover" aria-hidden="true">√ π a²</span><span class="spel-info"><small>500 levels · Logische puzzel</small><strong>Wizdoku XL</strong><span>Van een klein puzzelbord naar de finale van 12 bij 12.</span></span></a></div>
 </section>
 
 <section><p class="kicker">Extra hulp</p><h2>Extra oefenen en bijles</h2><div class="tiles teachers">
