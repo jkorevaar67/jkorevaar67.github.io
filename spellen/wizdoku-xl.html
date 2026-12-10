@@ -100,7 +100,7 @@ main{width:min(1120px,100% - 20px);margin:8px auto 24px}
 <section aria-label="Speelbord">
 <div class="levels"><label for="level">Level</label><select id="level"></select><span id="level-size"></span></div>
 
-<div id="board" aria-label="Speelveld"></div>
+<div id="board" role="group" tabindex="-1" aria-label="Speelveld"></div>
 </section>
 <section class="level-result" id="result" aria-labelledby="result-title" hidden>
 <div class="result-medal" aria-hidden="true">★</div>
@@ -643,7 +643,7 @@ const result = byId('result');
 byId('next').onclick = () => {
   result.hidden = true;
   openLevel(current + 1);
-  picker.focus();
+  board.focus();
 };
 byId('exit').onclick = () => {
   result.hidden = true;
@@ -656,7 +656,7 @@ byId('resume').onclick = () => {
   byId('exit-screen').hidden = true;
   byId('game').hidden = false;
   openLevel(Math.min(current+1,levels.length-1));
-  picker.focus();
+  board.focus();
 };
 byId('undo').onclick = () => {
   finishTap();
