@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Percentages · TVWO 1 · §4.4</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#242342;background:#f8f6ff;font:clamp(16px,1.58vw,28px)/1.35 "Trebuchet MS",system-ui,sans-serif}
+.shell{min-height:100dvh;display:flex;flex-direction:column;background:radial-gradient(circle at 92% 10%,#ffffffcc,transparent 36%),radial-gradient(#53447722 1px,transparent 1px),var(--background,#efeaff);background-size:auto,21px 21px,auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px clamp(16px,4vw,70px);background:#fffD}
+header{border-bottom:1px solid #34274920}footer{border-top:1px solid #34274920;flex-wrap:wrap}
+.brand{font-weight:900}button,input{font:inherit;border:2px solid #302752;border-radius:12px;padding:.43em .72em}button{background:white;color:#292340;font-weight:800;cursor:pointer}button.primary{background:#39256b;color:white}button:disabled{opacity:.42;cursor:default}button:focus-visible,input:focus-visible{outline:3px solid #20766d;outline-offset:3px}
+main{width:100%;margin:auto;flex:1;display:grid;align-content:center;padding:clamp(20px,3vw,60px) clamp(16px,5vw,95px);gap:.8em}
+h1,p{margin:0}h1{font-size:clamp(40px,6.2vw,108px);line-height:.98;letter-spacing:-.055em} .intro{font-size:1.13em;font-weight:700;max-width:52ch}
+.board{display:grid;grid-template-columns:1fr 1fr 1fr;gap:clamp(12px,2.1vw,36px);align-items:stretch}
+.note{position:relative;padding:.9em 1em;background:#fff0a8;box-shadow:4px 8px 0 #35305a22;border-radius:4px 4px 16px 4px;transform:rotate(-1deg);animation:fly .58s both}
+.note:nth-child(2){background:#ffd9e7;transform:rotate(1deg);animation-delay:.11s}.note:nth-child(3){background:#c9f3df;transform:rotate(-.6deg);animation-delay:.22s}
+.note strong{display:block;margin-bottom:.3em}.art{display:grid;align-content:center;justify-items:center;min-height:5em;background:#ffffffa8;text-align:center;border:2px dashed #756695;border-radius:20px;gap:.45em;animation:fly .65s both}
+.visual{width:85%;max-width:320px;height:2.1em;display:flex;align-items:stretch;gap:4px;padding:4px;border:2px solid #554579;border-radius:10px;background:#fff}
+.visual i{flex:1;background:repeating-linear-gradient(130deg,#d9ccfc 0 7px,#e6dcff 7px 14px);border-radius:4px}
+.visual i:nth-child(even){background:#ffc9a9}
+.visual.v0 i:nth-child(2){background:#aee6c9}.visual.v0 i:last-child{background:#d1bafa}
+.visual.v1,.visual.v2,.visual.v5{border-style:dashed}
+.visual.v2 i:first-child,.visual.v2 i:last-child{background:#e8dcff}.visual.v2 i:nth-child(2){margin-right:12%;background:#ffcfb3}
+.visual.v3 i:first-child{flex:3;background:#c9b8fa}.visual.v3 i:nth-child(2){flex:2;background:#a9e3cb}
+.visual.v4 i:nth-child(-n+3){background:#b4e5cf}.visual.v4 i:last-child{background:#ffc89e}
+.visual.v5 i{background:radial-gradient(circle,#fff 2px,transparent 3px) left center/9px 9px repeat-y,#d5c7fc}.visual.v5 i:nth-child(even){background-color:#ffcaac}
+.chips{display:flex;align-items:center;justify-content:center;gap:.35em;flex-wrap:wrap}.chip{padding:.32em .45em;border:2px solid #534477;border-radius:12px;background:#fff;box-shadow:2px 3px #53447740;font-weight:900;white-space:nowrap}.chip:nth-of-type(even){background:#e5dcff}
+form{display:flex;align-items:end;gap:.45em;flex-wrap:wrap}label{display:grid;gap:.15em;font-weight:bold}input{width:9ch;background:white} .feedback:empty{display:none}.feedback{background:#fff;padding:.55em .75em;border-left:5px solid #6949a0;border-radius:8px}.feedback.good{border-color:#188056}.feedback.reveal{border-color:#b45124}
+nav{display:flex;gap:.4em;flex-wrap:wrap} .meta{font-size:.77em;font-weight:800;color:#574676}
+@keyframes fly{from{opacity:0;translate:0 40px;scale:.93}to{opacity:1;translate:0 0;scale:1}}
+@media(max-width:720px){.board{grid-template-columns:1fr}.note{transform:none} header,footer{font-size:.9em}}
+@media(prefers-reduced-motion:reduce){.note,.art{animation:none}}
+</style>
+<div class="shell">
+<header><span class="brand">Wiznova · TVWO 1 · §4.4</span><button id="full">Fullscreen</button></header>
+<main id="slide"></main>
+<footer><span id="position" class="meta"></span><nav aria-label="Slide navigation"><button id="back">← Back</button><button id="next" class="primary">Next →</button></nav></footer>
+</div>
+<script>
+const slides = [
+ {title:"Back to €100?", meta:"Whole-class starter · 5 min", background:"#eee7ff",
+  intro:"A €100 bike helmet goes up in price by 20%. The next week, its new price goes down by 20%. Is it back to €100, above €100 or below €100?",
+  art:["€100","↑ 20%","↓ 20%","€ ?"],
+  a:["Think silently","Pick a side. Which price counts as 100% in each step?"],
+  b:["Discuss as a class","Can two opposite percentage changes cancel out? Defend your prediction with a calculation."],
+  extra:"Then work in random pairs, or one group of three if needed. Use one marker per group and swap who writes after each task."},
+ {title:"The better deal", background:"#e9e3ff", intro:"Two shops sell the same €96 backpack. How many euros less do you pay at the cheaper shop?",
+  art:["€96","A: −25%, then −10%","B: −€28"],
+  a:["Partner A · Shop A","Find the final price after 25% off and then another 10% off the reduced price."],
+  b:["Partner B · Shop B","Find the final price with €28 off. Compare your calculation with A’s. Explain why adding 25% and 10% would change the comparison."],
+  label:"Price difference (€)", answer:3.2,
+  hints:["Work out the final price in each shop first.","Which amount is the starting point for the second discount at Shop A?","At Shop A you pay 75% of €96, then 90% of that amount. Compare the result with €96 − €28."],
+  solution:"€3.20. Shop A: €96 × 0.75 × 0.90 = €64.80. Shop B: €96 − €28 = €68. The difference is €3.20."},
+ {title:"The missing price", background:"#ffe7ec", intro:"A shop applied a 25% discount to a jacket. Then it took another €6 off. The customer paid €84. Find the original price.",
+  art:["Original € ?","−25%","−€6","Paid €84"],
+  a:["Partner A · Reverse the receipt","Work backwards from €84. Mark on the board which price represents 75%."],
+  b:["Partner B · Build a ratio table","Use A’s 75% amount to find 100%. Then pass the marker back and ask A to check your answer from the original price forwards."],
+  label:"Original price (€)", answer:120,
+  hints:["Reverse the two reductions in the opposite order.","Undo the €6 reduction first. That gives the discounted price before the extra reduction.","75% is three quarters. Find one quarter first, then build up to four quarters."],
+  solution:"€120. €84 + €6 = €90. That is 75%. One quarter is €30, so four quarters cost €120."},
+ {title:"One school vote", background:"#dff6f1", intro:"Every student in both classes voted. What percentage of all the students voted yes?",
+  art:["Class A · 30 voters","+","Class B · 20 voters","→ Combined %"],
+  a:["Partner A · Class A","60% of the 30 students voted yes. Find the number of yes votes and explain your method to B."],
+  b:["Partner B · Class B","85% of the 20 students voted yes. Find your class’s yes votes. Combine both results and explain why taking the mean of 60% and 85% would give a different result."],
+  label:"Yes votes (%)", answer:70,
+  hints:["Change each class percentage to a number of people.","For the combined vote, what is the new 100%?","Add the two numbers of yes votes. Find what percentage this total is of 50 students."],
+  solution:"70%. Class A has 18 yes votes and Class B has 17. Together that is 35 out of 50, or 70%."},
+ {title:"Reach the target", background:"#fff1d2", intro:"A club has 40 members. Of those, 24 cycle to the club. Every new member cycles. How many new members are needed to reach exactly 75% cyclists?",
+  art:["24 cyclists","16 others","Add cyclists →","75% cyclists"],
+  a:["Partner A · Keep something fixed","Draw a bar for the target mix. Work out how the number of cyclists relates to the number of non-cyclists at the target."],
+  b:["Partner B · Test a prediction","Pick a number of new members. Update both the cycling group and the total. Use A’s bar to refine your prediction. Verify the final percentage together."],
+  label:"New members", answer:24,
+  hints:["Which group keeps exactly the same number of people?","At the target, what percentage of all members are non-cyclists?","The 16 non-cyclists form one quarter of the final club. Find the final total, then compare it with the original total."],
+  solution:"24 new members. The 16 non-cyclists make up 25% of 64 members. The club grows from 40 to 64. Check: 48 out of 64 cycle."},
+ {title:"Crack the ticket total", background:"#e2efff", intro:"A school show sold 50 tickets and collected €331. Adult tickets cost €8 each and student tickets €5 each. What percentage of the tickets were adult tickets?",
+  art:["50 tickets","Adult €8","Student €5","Total €331"],
+  a:["Partner A · Start at €5","Imagine every ticket was a student ticket. Compare that revenue with the actual total. What happens to revenue when you swap one student ticket for one adult ticket?"],
+  b:["Partner B · Start at €8","Imagine every ticket was an adult ticket. Work back from that total. Compare the two methods, check the revenue and agree on the percentage."],
+  label:"Adult tickets (%)", answer:54,
+  hints:["Find the revenue at one of the two extremes first.","Each ticket swap changes the revenue by the same amount. How much?","From the all-student total, divide the extra revenue by the difference in ticket prices. Then convert the adult count out of 50 to a percentage."],
+  solution:"54%. All student tickets would bring in €250. The extra €81 comes from 27 swaps of €3. So 27 of 50 tickets were adult tickets."}
+];
+const state = slides.map(() => ({wrong:0, value:"", message:"", status:""}));
+let current = 0;
+const slide = document.querySelector("#slide");
+const back = document.querySelector("#back");
+const next = document.querySelector("#next");
+const full = document.querySelector("#full");
+function render() {
+ const s = slides[current];
+ const progress = state[current];
+ document.querySelector(".shell").style.setProperty("--background",s.background);
+ document.querySelector("#position").textContent = current ? `BTC task ${current} of 5` : "Class starter";
+ back.disabled = current === 0;
+ next.disabled = current === slides.length - 1;
+ slide.innerHTML = `
+ <div class="meta">${s.meta || "Building Thinking Classrooms · Work at your board"}</div>
+ <h1 tabindex="-1">${s.title}</h1>
+ <p class="intro">${s.intro}</p>
+ <div class="board">
+ <div class="art"><div class="visual v${current}" aria-hidden="true">${"<i></i>".repeat([3,2,3,2,4,5][current])}</div><div class="chips">${s.art.map(label => `<span class="chip">${label}</span>`).join("")}</div></div>
+ ${[s.a,s.b].map(([title,copy]) => `<div class="note"><strong>${title}</strong>${copy}</div>`).join("")}
+ </div>
+ ${current ? `<form novalidate><label>${s.label}<input inputmode="decimal" autocomplete="off"></label><button class="primary" type="submit">Check answer</button><span class="meta" id="attempts"></span></form>
+ <div class="feedback" aria-live="polite"></div>
+ <p class="meta">Agree on one answer. A different partner explains the reasoning each round. In a trio, the third partner checks and reports.</p>`
+ : `<p>${s.extra}</p><p class="meta">Lesson plan · Starter 5 min · Five tasks 30 min · Final discussion 5 min</p>`}
+ ${current === 5 ? '<p class="meta">Final discussion · Where did the amount representing 100% change today? Compare two tasks.</p>' : ''}
+ `;
+ if (!current) return;
+ const form = slide.querySelector("form");
+ const input = form.querySelector("input");
+ input.value = progress.value;
+ input.addEventListener("input", () => {progress.value = input.value;});
+ form.addEventListener("submit", event => {
+  event.preventDefault();
+  check(s, progress, input.value);
+  updateFeedback(progress);
+  if (!progress.status) { input.focus(); input.select(); }
+ });
+ updateFeedback(progress);
+}
+function check(question, progress, raw) {
+ if (progress.status) return;
+ const number = raw.trim().replace(/^€\s*/, "").replace(/\s*%$/, "").replace(",", ".");
+ if (!/^[-+]?(?:\d+(?:\.\d+)?|\.\d+)$/.test(number) || !Number.isFinite(Number(number))) {
+  progress.message = "Enter a number. You can use a decimal point or comma. This does not count as an attempt.";
+  return;
+ }
+ if (Math.abs(Number(number) - question.answer) < 1e-8) {
+  progress.status = "good";
+  progress.message = "Correct! Ask a partner to explain what 100% represents and how you checked your answer.";
+  return;
+ }
+ progress.wrong++;
+ if (progress.wrong === 4) {
+  progress.status = "reveal";
+  progress.message = "Worked answer · " + question.solution;
+  return;
+ }
+ progress.message = `Try again · Hint ${progress.wrong}: ${question.hints[progress.wrong - 1]}`;
+}
+function updateFeedback(progress) {
+ const feedback = slide.querySelector(".feedback");
+ feedback.className = "feedback " + progress.status;
+ feedback.textContent = progress.message;
+ slide.querySelector("#attempts").textContent = `${progress.wrong} of 4 incorrect attempts`;
+ const locked = Boolean(progress.status);
+ slide.querySelector("input").disabled = locked;
+ slide.querySelector("form button").disabled = locked;
+}
+function move(direction) {
+ const target = current + direction;
+ if (target < 0 || target >= slides.length) return;
+ current = target;
+ render();
+ slide.querySelector("h1").focus({preventScroll:true});
+ window.scrollTo(0,0);
+}
+back.onclick = () => move(-1);
+next.onclick = () => move(1);
+document.addEventListener("keydown", event => {
+ if (event.altKey || event.ctrlKey || event.metaKey || event.target.matches("input")) return;
+ if (event.key === "ArrowRight") move(1);
+ if (event.key === "ArrowLeft") move(-1);
+});
+full.onclick = async () => {
+ try {
+  if (document.fullscreenElement) await document.exitFullscreen();
+  else await document.documentElement.requestFullscreen();
+ } catch {
+  full.textContent = "Use F11 for fullscreen";
+ }
+};
+document.addEventListener("fullscreenchange", () => {
+ full.textContent = document.fullscreenElement ? "Exit fullscreen" : "Fullscreen";
+});
+render();
+</script>
+</html>
