@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Oefen wiskunde per klas, speel een rekenspel, probeer een denkstarter of ga op onderzoek uit met WON.">
+<title>Wiznova — nieuwsgierig verder</title>
+<link rel="icon" href="./wiznova-logo.jpg">
+<style>
+:root{--navy:#14395e;--ink:#172b44;--muted:#607187;--teal:#13a99f;--orange:#e98656;--cream:#fbf8ef;--paper:#fffefa;--line:#e4e6e3;--pale:#edf7f3}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.58 Inter,ui-sans-serif,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1160px,calc(100% - 44px));margin:auto}
+header{background:#fffefa;border-bottom:1px solid var(--line)}
+.nav{min-height:88px;display:flex;align-items:center;justify-content:space-between;gap:26px}
+.logo{display:block;width:94px;height:80px;object-fit:contain;mix-blend-mode:multiply}
+nav{display:flex;align-items:center;gap:22px;color:#425870;font-size:.88rem;font-weight:720}
+nav a:hover,.text-link:hover{text-decoration:underline;text-underline-offset:4px}
+.nav-cta{padding:9px 14px;border:1px solid #a9d8cd;border-radius:999px;background:#eef8f3;color:#0b655f}
+main{padding-bottom:54px}
+.hero{display:grid;grid-template-columns:1.04fr .96fr;gap:52px;align-items:center;padding:56px 0 42px}
+.kicker{display:flex;align-items:center;gap:9px;margin:0 0 13px;color:#08776e;font-size:.77rem;font-weight:850;letter-spacing:.11em;text-transform:uppercase}
+.kicker i{width:8px;height:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px #f8ebe0}
+h1,h2,h3,p{margin-top:0}
+h1{max-width:620px;margin-bottom:16px;font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.9rem,6vw,5.25rem);font-weight:500;line-height:.98;letter-spacing:-.055em;color:var(--navy)}
+h1 em{color:#078b83;font-style:normal}
+.lead{max-width:510px;margin-bottom:23px;color:#52667c;font-size:1.08rem}
+.btns{display:flex;gap:11px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:11px 16px;border:1px solid #c9d2d7;border-radius:9px;background:#fff;font-size:.89rem;font-weight:800}
+.btn-main{border-color:var(--navy);background:var(--navy);color:white;box-shadow:0 4px 0 #0e2d4d}
+.hero-note{display:flex;align-items:center;gap:10px;margin-top:22px;color:#718095;font-size:.81rem}
+.hero-note strong{color:#37516b}
+.teaser{position:relative;min-height:380px;display:grid;place-items:center;overflow:hidden;border:1px solid #d5ded8;border-radius:24px;background:linear-gradient(130deg,#f3f5ff 0,#eaf6f0 56%,#fff3df 100%)}
+.teaser:before,.teaser:after{content:"";position:absolute;width:74%;height:72%;border:1px solid #14395e25;border-radius:50%;transform:rotate(-30deg)}
+.teaser:after{width:61%;height:86%;border-color:#13a99f50;transform:rotate(32deg)}
+.puzzle-card{position:relative;z-index:1;width:min(345px,84%);padding:19px;border:1px solid #e6e3da;border-radius:16px;background:#fffefa;box-shadow:0 20px 50px #17314b1b;transform:rotate(1.5deg)}
+.card-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#627187;font-size:.7rem;font-weight:850;letter-spacing:.07em}
+.pill{padding:4px 8px;border-radius:999px;background:#fff0e4;color:#a9592e;font-size:.66rem;letter-spacing:.03em}
+.puzzle-card h2{margin:17px 0 4px;font-family:Georgia,"Times New Roman",serif;font-size:1.4rem;font-weight:500;line-height:1.14;color:var(--navy)}
+.puzzle-card p{margin:0;color:var(--muted);font-size:.86rem}
+.route{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;width:160px;margin:16px auto}
+.route i{display:grid;place-items:center;aspect-ratio:1;border:1px solid #e4e8e4;border-radius:7px;background:#fff;color:#138c80;font-style:normal;font-size:.78rem}
+.route i:nth-child(13){background:#ffe5d9;color:#b7452c;border-color:#efbca9}
+.route i:nth-child(5),.route i:nth-child(21){color:var(--navy);font-weight:900}
+.puzzle-bottom{display:flex;justify-content:space-between;gap:10px;align-items:center;padding-top:11px;border-top:1px solid var(--line);font-size:.78rem}
+.puzzle-bottom span:first-child{color:#718095}.puzzle-bottom a{color:#08776e;font-weight:850}
+.route-section{padding:clamp(20px,4vw,34px);border:1px solid #ebd8a8;border-radius:18px;background:linear-gradient(120deg,#fff5d9,#fffaf0)}
+.route-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:center}
+.route-section h2{margin:0 0 8px;font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.7rem,3.8vw,2.4rem);font-weight:500;line-height:1.08;color:var(--navy)}
+.route-section p{color:#5d5a60;font-size:.88rem}
+.route-board{display:block;width:min(100%,430px);height:auto;margin:auto;border:1px solid #eadfca;border-radius:12px;background:#fff}
+.route-controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.route-controls button,.answer-form button{padding:8px 11px;border:1px solid #aeb9c4;border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-size:.8rem;font-weight:800;cursor:pointer}
+.route-controls button:disabled{opacity:.45;cursor:default}
+.answer-form{display:flex;align-items:end;gap:8px;flex-wrap:wrap;margin-top:16px}
+.answer-form label{display:grid;gap:4px;font-size:.82rem;font-weight:750}
+.answer-form input{width:7em;padding:8px;border:1px solid #aeb9c4;border-radius:8px;font:inherit}
+.answer-form button{background:var(--navy);color:white;border-color:var(--navy)}
+.route-message{min-height:1.5em;margin:.4em 0;font-size:.82rem}
+.route-section details{margin-top:8px;color:#5d5a60;font-size:.84rem}
+.section{margin-top:42px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:16px}
+.section-head h2{margin:0 0 3px;font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.55rem,3vw,2.1rem);font-weight:500;letter-spacing:-.04em;color:var(--navy)}
+.section-head p{margin:0;color:var(--muted);font-size:.88rem}
+.text-link{color:#08776e;font-size:.87rem;font-weight:850;white-space:nowrap}
+.paths{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.lesson-links{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.path{display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:12px;min-height:100px;padding:15px;border:1px solid var(--line);border-radius:13px;background:#fff;transition:transform .18s,border-color .18s}
+.path:hover{transform:translateY(-3px);border-color:#87cabe}
+.path-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--pale);color:#08776e;font-size:1.12rem;font-weight:850}
+.path:nth-child(2) .path-icon{background:#fff0e4;color:#ac6339}.path:nth-child(3) .path-icon{background:#f0edfc;color:#62529a}
+.path strong{display:block;font-size:.94rem}.path small{display:block;margin-top:2px;color:var(--muted);font-size:.78rem}
+.path-arrow{color:#8291a3}
+.classes{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.class{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:72px;padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:white}
+.class strong{display:block;font-size:.9rem}.class small{display:block;color:var(--muted);font-size:.73rem}
+.class i{display:grid;place-items:center;flex:none;width:29px;height:29px;border-radius:50%;background:#e8f5f1;color:#08776e;font-style:normal}
+.class:nth-child(4n+2) i{background:#fff0e4;color:#a9592e}.class:nth-child(4n+3) i{background:#edf1fb;color:#466899}.class:nth-child(4n) i{background:#f0edfc;color:#62529a}
+.features{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.feature{display:grid;grid-template-columns:1.1fr .8fr;min-height:226px;overflow:hidden;border:1px solid #e0d9ce;border-radius:17px;background:#183c5b;color:white}
+.feature:nth-child(2){border-color:#d7d0e7;background:#f1eff9;color:var(--ink)}
+.feature-copy{padding:20px}
+.feature .eyebrow{margin-bottom:8px;color:#ffd9ad;font-size:.7rem;font-weight:850;letter-spacing:.09em;text-transform:uppercase}
+.feature:nth-child(2) .eyebrow{color:#65569a}
+.feature h3{margin:0 0 7px;font-family:Georgia,"Times New Roman",serif;font-size:1.55rem;font-weight:500;line-height:1.04}
+.feature p:not(.eyebrow){margin:0 0 14px;color:#e5eaf0;font-size:.83rem}
+.feature:nth-child(2) p:not(.eyebrow){color:var(--muted)}
+.feature-link{display:inline-block;padding:8px 11px;border-radius:8px;background:#ffdfb5;color:#2d3f52;font-size:.79rem;font-weight:850}
+.feature:nth-child(2) .feature-link{background:#5b4b92;color:white}
+.feature-art{position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 60% 32%,#f7d8a6 0 7%,transparent 7.5%),linear-gradient(140deg,#a87869,#42385e)}
+.feature:nth-child(2) .feature-art{background:radial-gradient(circle at 50% 50%,#fff9,transparent 58%),linear-gradient(140deg,#b2d8e6,#b6a9dc)}
+.symbols{display:grid;grid-template-columns:repeat(3,38px);gap:5px;transform:rotate(-8deg)}
+.symbols i{display:grid;place-items:center;aspect-ratio:1;border:1px solid #ffffff85;border-radius:8px;background:#ffffffdf;color:#61489b;font-size:.95rem;font-style:normal;font-weight:900}
+.won-showcase{display:grid;grid-template-columns:1fr 1fr;overflow:hidden;border:1px solid #dcd3f2;border-radius:20px;background:radial-gradient(ellipse at 100% 0,#ffe1c1 0,transparent 38%),linear-gradient(120deg,#e1d4ff,#f5edff 58%,#fff5e9)}
+.won-photo{position:relative;min-height:340px;overflow:hidden;background:#d8cafa}
+.won-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.won-photo:after{content:"";position:absolute;inset:48% 0 0;background:linear-gradient(transparent,#17203b99)}
+.won-photo-tag{position:absolute;z-index:1;left:20px;bottom:17px;padding:7px 11px;border:1px solid #ffffff80;border-radius:999px;background:#ffffffeb;color:#49329a;font-size:.73rem;font-weight:850;letter-spacing:.06em}
+.won-copy{display:flex;flex-direction:column;justify-content:center;padding:clamp(22px,4vw,42px)}
+.won-copy .eyebrow{margin-bottom:9px;color:#5231ad;font-size:.74rem;font-weight:850;letter-spacing:.09em;text-transform:uppercase}
+.won-copy h2{max-width:15ch;margin:0 0 10px;font-family:Georgia,"Times New Roman",serif;font-size:clamp(2rem,4vw,3.1rem);font-weight:500;line-height:1.03;letter-spacing:-.05em;color:#262044}
+.won-copy h2 em{color:#5130ad;font-style:normal}
+.won-copy>p:not(.eyebrow){max-width:46ch;margin:0;color:#49445f;font-size:.92rem}
+.won-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.won-actions .btn{border-color:#4b28ba;background:#4b28ba;color:white}
+.won-actions .btn-alt{border-color:#d5c9ed;background:#fff;color:#5031ad}
+.garden-teaser{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding:13px 15px;border-left:4px solid var(--orange);border-radius:10px;background:#fff}
+.garden-teaser strong{display:block;color:#322948;font-size:.82rem}
+.garden-teaser small{display:block;margin-top:2px;color:var(--muted);font-size:.74rem}
+.garden-teaser .garden-number{flex:none;color:#5130ad;font:500 1.45rem/1 Georgia,serif}
+.mathfinity-panel{display:grid;grid-template-columns:80px 1fr auto;align-items:center;gap:18px;padding:20px 24px;border:1px solid #d7d1ea;border-radius:15px;background:linear-gradient(110deg,#f3effc,#fbfaff)}
+.mathfinity-mark{display:grid;place-items:center;width:68px;height:68px;border-radius:16px;background:#e5def8;color:#55429c;font:800 1.45rem Georgia,serif}
+.mathfinity-copy .eyebrow{margin:0 0 3px;color:#62529a;font-size:.68rem;font-weight:850;letter-spacing:.08em;text-transform:uppercase}
+.mathfinity-copy h3{margin:0;font-size:1.2rem}
+.mathfinity-copy p{margin:3px 0 0;color:var(--muted);font-size:.8rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips a{padding:7px 10px;border:1px solid #d3c9e8;border-radius:999px;background:white;color:#594b89;font-size:.72rem;font-weight:800}
+.games{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.game{overflow:hidden;border:1px solid var(--line);border-radius:12px;background:white}
+.game-cover{display:grid;place-items:center;min-height:64px;background:var(--cover);color:var(--cover-ink);font-weight:900;font-size:.95rem}
+.game-info{padding:10px 11px 12px}
+.game-info small{color:#08776e;font-size:.66rem;font-weight:850}
+.game-info strong{display:block;margin:2px 0;font-size:.84rem;line-height:1.25}
+.game-info p{margin:0;color:var(--muted);font-size:.72rem;line-height:1.4}
+.help{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px;align-items:stretch}
+.help-intro{padding:12px 5px 12px 0}
+.help-intro h2{margin:0 0 4px;font-family:Georgia,"Times New Roman",serif;font-size:1.4rem;font-weight:500;color:var(--navy)}
+.help-intro p{margin:0;color:var(--muted);font-size:.81rem}
+.help-link{display:flex;flex-direction:column;justify-content:center;min-height:82px;padding:13px;border:1px solid var(--line);border-radius:11px;background:white}
+.help-link strong{font-size:.86rem}.help-link small{margin-top:3px;color:var(--muted)}
+footer{border-top:1px solid var(--line);background:#fff}
+.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:19px 0;color:var(--muted);font-size:.79rem}
+.foot-links{display:flex;gap:16px}
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:25px;padding-top:40px}.teaser{min-height:310px}.classes{grid-template-columns:repeat(2,1fr)}.games{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.features,.won-showcase{grid-template-columns:1fr}.won-photo{min-height:260px}.mathfinity-panel{grid-template-columns:60px 1fr}.mathfinity-mark{width:54px;height:54px}.mathfinity-panel .chips{grid-column:2}.feature{min-height:205px}.feature-art{min-width:130px}.paths{grid-template-columns:1fr}.route-layout{grid-template-columns:1fr}.section-head{align-items:start;flex-wrap:wrap}}
+@media(max-width:700px){.lesson-links{grid-template-columns:1fr}}
+@media(max-width:540px){.wrap{width:calc(100% - 30px)}.nav{min-height:72px}.logo{width:78px;height:68px}nav{gap:10px;font-size:.78rem}nav a:nth-child(2),nav a:nth-child(3),nav a:nth-child(4){display:none}.hero{padding-top:30px}h1{font-size:clamp(2.55rem,13vw,4rem)}.teaser{min-height:280px}.classes{grid-template-columns:1fr 1fr}.games{grid-template-columns:1fr 1fr}.feature{grid-template-columns:1fr .55fr}.feature-copy{padding:15px}.feature-art{min-width:95px}.won-photo{min-height:220px}.won-copy{padding:22px}.garden-teaser{align-items:flex-start}.mathfinity-panel{grid-template-columns:1fr;gap:10px}.mathfinity-panel .chips{grid-column:1}.help{grid-template-columns:1fr 1fr}.help-intro{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a href="https://wiznova.nl/" aria-label="Wiznova homepage"><img class="logo" src="./wiznova-logo.jpg" alt="Wiznova"></a>
+  <nav aria-label="Hoofdnavigatie"><a href="#klassen">Per klas</a><a href="#ontdekken">Ontdekken</a><a href="#spellen">Spellen</a><a href="#won">WON</a><a href="#mathfinity">Mathfinity</a><a class="nav-cta" href="#klassen">Kies je route</a></nav>
+</div></header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="headline">
+    <div>
+      <p class="kicker"><i></i> Niet meteen de oplossing. Eerst de nieuwsgierigheid.</p>
+      <h1 id="headline">De route is geblokkeerd. <em>Hoeveel wegen blijven er over?</em></h1>
+      <p class="lead">Er is één punt dat je niet mag aanraken. Teken een route, zoek het patroon — en ontdek dat wiskunde soms begint met een goed raadsel.</p>
+      <div class="btns"><a class="btn btn-main" href="#routepuzzel">Probeer de denkstarter <span>→</span></a><a class="btn" href="#klassen">Ik zoek oefeningen</a></div>
+      <div class="hero-note"><strong>5 minuten · geen voorkennis nodig</strong><span>·</span><span>Je mag het zelf uitproberen</span></div>
+    </div>
+    <div class="teaser" aria-label="Een routepuzzel met een verboden middelpunt">
+      <article class="puzzle-card">
+        <div class="card-meta"><span>DENKSTARTER · ROUTES</span><span class="pill">DURF JIJ?</span></div>
+        <h2>Van Start naar Finish</h2><p>Alleen naar rechts of omhoog. Het rode middenpunt is verboden.</p>
+        <div class="route" aria-hidden="true"><i>↗</i><i>·</i><i>·</i><i>·</i><i>★</i><i>·</i><i>↗</i><i>·</i><i>·</i><i>·</i><i>·</i><i>·</i><i>×</i><i>·</i><i>·</i><i>·</i><i>·</i><i>·</i><i>↗</i><i>·</i><i>⌂</i><i>·</i><i>·</i><i>·</i><i>⌁</i></div>
+        <div class="puzzle-bottom"><span>Een vraag. Veel mogelijke routes.</span><a href="#routepuzzel">Bekijk de puzzel →</a></div>
+      </article>
+    </div>
+  </section>
+  <section class="section" id="ontdekken">
+    <div class="section-head"><div><h2>Wat wil je ontdekken?</h2><p>Kies wat je vandaag nodig hebt. Je kunt altijd een andere route nemen.</p></div></div>
+    <div class="paths">
+      <a class="path" href="#klassen"><span class="path-icon">＋</span><span><strong>Ik wil iets oefenen</strong><small>Uitleg, hoofdstukken en toetsvoorbereiding.</small></span><span class="path-arrow">↗</span></a>
+      <a class="path" href="#spellen"><span class="path-icon">⌘</span><span><strong>Ik wil een uitdaging</strong><small>Puzzels, raadsels en wiskundemysteries.</small></span><span class="path-arrow">↗</span></a>
+      <a class="path" href="#won"><span class="path-icon">⌕</span><span><strong>Ik wil zelf onderzoeken</strong><small>Stel een vraag, test een idee, ontdek iets nieuws.</small></span><span class="path-arrow">↗</span></a>
+    </div>
+  </section>
+  <section class="section" id="klassen">
+    <div class="section-head"><div><h2>Jouw klas, jouw startpunt</h2><p>Rechtstreeks naar uitleg en opdrachten die bij je passen.</p></div><a class="text-link" href="https://wiznova.nl/wiznova/ind.html">Bekijk alle klasroutes →</a></div>
+    <div class="classes">
+      <a class="class" href="https://wiznova.nl/getallenlab/"><span><strong>Groep 8</strong><small>Getallenlab</small></span><i>↗</i></a>
+      <a class="class" href="https://wiznova.nl/en/"><span><strong>TVWO 1</strong><small>English maths · Mathfinity</small></span><i>↗</i></a>
+      <a class="class" href="https://wiznova.nl/wiznova/choose-topic.html?klas=mavo2"><span><strong>MAVO 2</strong><small>Hoofdstukken & oefeningen</small></span><i>↗</i></a>
+      <a class="class" href="https://wiznova.nl/wiznova/choose-topic.html?klas=havo3"><span><strong>HAVO 2</strong><small>Hoofdstukken & oefeningen</small></span><i>↗</i></a>
+      <a class="class" href="https://wiznova.nl/wiznova/choose-topic.html?klas=vwo3"><span><strong>VWO 3</strong><small>Hoofdstukken & oefeningen</small></span><i>↗</i></a>
+      <a class="class" href="https://wiznova.nl/wiznova/btc-lessen/"><span><strong>VWO 4 · Wiskunde B</strong><small>Interactieve BTC-lessen</small></span><i>↗</i></a>
+      <a class="class" href="https://wiznova.nl/wiznova/choose-topic.html?klas=vwo5wisb"><span><strong>VWO 5 · Wiskunde B</strong><small>Oefensites per paragraaf</small></span><i>↗</i></a>
+      <a class="class" href="https://wiznova.nl/wiznova/ind.html"><span><strong>Alle routes</strong><small>Bekijk het volledige overzicht</small></span><i>→</i></a>
+    </div>
+  </section>
+  <section class="section route-section" id="routepuzzel" aria-labelledby="route-title">
+    <div class="route-layout">
+      <div>
+        <p class="kicker"><i></i> Denkstarter · probeer het zelf</p>
+        <h2 id="route-title">Hoeveel routes zijn er om het midden heen?</h2>
+        <p>Ga van Start linksonder naar Finish rechtsboven. Je zet steeds één stap naar rechts of omhoog. Het rode punt in het midden mag je niet aanraken.</p>
+        <p><strong>Hoeveel verschillende routes zijn mogelijk?</strong> Teken er een paar en bedenk hoe je zeker weet dat je ze allemaal telt.</p>
+        <form class="answer-form" id="puzzle-answer"><label for="route-answer">Aantal routes<input id="route-answer" name="routes" type="number" min="0" step="1" required></label><button>Controleer</button></form>
+        <p class="route-message" id="puzzle-feedback" role="status"></p>
+        <details><summary>Hint 1 · Tel per kruispunt</summary><p>Een kruispunt bereik je vanaf links of vanaf beneden. Tel die twee aantallen bij elkaar op. Zet bij het verboden punt een 0.</p></details>
+        <details><summary>Hint 2 · Tel wat afvalt</summary><p>Tel eerst alle routes zonder blokkade. Hoeveel lopen er van Start naar het midden? En hoeveel van het midden naar Finish?</p></details>
+        <details><summary>Bekijk de uitwerking</summary><p>Zonder blokkade zijn er 70 routes. Er gaan 6 routes naar het midden en 6 routes vanaf het midden naar Finish. Er vallen dus 6 × 6 = 36 routes af. Er blijven <strong>34 routes</strong> over.</p></details>
+      </div>
+      <div>
+        <canvas class="route-board" id="route-board" width="430" height="335" role="img" aria-label="Rooster met start linksonder, finish rechtsboven en een verboden middelpunt" aria-describedby="route-status"></canvas>
+        <div class="route-controls"><button type="button" id="up">↑ Omhoog</button><button type="button" id="right">→ Rechts</button><button type="button" id="undo">Stap terug</button><button type="button" id="reset">Opnieuw</button></div>
+        <p class="route-message" id="route-status" role="status"></p>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><h2>Volg het spoor</h2><p>Twee werelden om verder in te duiken.</p></div></div>
+    <div class="features">
+      <article class="feature"><div class="feature-copy"><p class="eyebrow">Een wiskundemysterie · TVWO 1</p><h3>The Observatory Affair</h3><p>Wat is er gebeurd in Ashwick House? Los 18 Engelstalige opgaven op en open de aanwijzingen.</p><a class="feature-link" href="https://wiznova.nl/spellen/the-observatory-affair/">Open het dossier →</a></div><div class="feature-art" aria-hidden="true"><div class="symbols"><i>✦</i><i>?</i><i>⌕</i><i>π</i><i>×</i><i>◌</i></div></div></article>
+      <article class="feature"><div class="feature-copy"><p class="eyebrow">Logisch denken · 500 levels</p><h3>Wizdoku XL</h3><p>Plaats de wiskundige speelstukken met logisch nadenken. Hoe ver kom jij richting het finale bord?</p><a class="feature-link" href="https://wiznova.nl/spellen/wizdoku-xl.html">Speel Wizdoku XL →</a></div><div class="feature-art" aria-hidden="true"><div class="symbols"><i>√</i><i>π</i><i>a²</i><i>×</i><i>÷</i><i>+</i></div></div></article>
+    </div>
+  </section>
+  <section class="section won-showcase" id="won">
+    <div class="won-photo"><img src="./won-hero.webp" alt="Een leerling onderzoekt een blad met een vergrootglas"><span class="won-photo-tag">WON · ONDERZOEKEND LEREN</span></div>
+    <div class="won-copy">
+      <p class="eyebrow">Stel een vraag · test je idee</p>
+      <h2>Wat gebeurt er als je het <em>test?</em></h2>
+      <p>Doe een voorspelling, verzamel gegevens en trek je eigen conclusie. Welke ontdekking doe jij?</p>
+      <div class="won-actions"><a class="btn" href="https://wiznova.nl/won/#groepen">Kies je klas ↓</a><a class="btn btn-alt" href="https://wiznova.nl/won/#schooltuin">Probeer een onderzoek →</a></div>
+      <a class="garden-teaser" href="https://wiznova.nl/won/#schooltuin"><span><strong>WISKUNDE · DE SCHOOLTUIN</strong><small>Hoe groot kan je tuin worden met 24 meter hek?</small></span><span class="garden-number">24 m</span></a>
+    </div>
+  </section>
+  <section class="section mathfinity-panel" id="mathfinity">
+    <span class="mathfinity-mark" aria-hidden="true">π ×</span>
+    <div class="mathfinity-copy"><p class="eyebrow">English-language maths · TVWO 1</p><h3>Mathfinity</h3><p>Practise maths in English, choose a chapter, check book answers or try a BTC lesson.</p></div>
+    <div class="chips"><a href="https://wiznova.nl/en/choose-topic.html">Choose a chapter</a><a href="https://wiznova.nl/en/book-answers/">Book answers</a><a href="https://wiznova.nl/en/btc-lessen/">BTC lessons</a></div>
+  </section>
+  <section class="section" id="denkstarter">
+    <div class="section-head"><div><h2>Denken is ook doen</h2><p>In een BTC-les onderzoek je, overleg je en leg je uit hoe je denkt.</p></div></div>
+    <div class="lesson-links">
+      <a class="path" href="https://wiznova.nl/en/btc-lessen/"><span class="path-icon">↗</span><span><strong>BTC-lessen · TVWO 1</strong><small>Ontdek wiskunde in het Engels met Mathfinity.</small></span><span class="path-arrow">Start →</span></a>
+      <a class="path" href="https://wiznova.nl/wiznova/btc-lessen/"><span class="path-icon">↗</span><span><strong>BTC-lessen · VWO 4</strong><small>Onderzoek strategieën en bespreek je aanpak.</small></span><span class="path-arrow">Start →</span></a>
+    </div>
+  </section>
+  <section class="section" id="spellen">
+    <div class="section-head"><div><h2>Speel en ontdek</h2><p>Korte spellen, spannende dossiers en samenwerkende uitdagingen.</p></div><a class="text-link" href="https://wiznova.nl/spellen/">Bekijk alle spellen →</a></div>
+    <div class="games">
+      <a class="game" href="https://wiznova.nl/getallenlab/"><div class="game-cover" style="--cover:#ffdda0;--cover-ink:#713c17">+ × − ÷</div><div class="game-info"><small>GROEP 8</small><strong>Getallenlab</strong><p>Reken je een weg over het bord.</p></div></a>
+      <a class="game" href="https://wiznova.nl/wiznova/HAVO2-H3-metrolijn.html"><div class="game-cover" style="--cover:#bce9dd;--cover-ink:#145447">● ━ ● ━ ●</div><div class="game-info"><small>HAVO 2</small><strong>Metrolijn 3</strong><p>Oefen lineaire formules.</p></div></a>
+      <a class="game" href="https://wiznova.nl/inspector-meridian/"><div class="game-cover" style="--cover:#f2d5bf;--cover-ink:#742e2f">Villa Meridian</div><div class="game-info"><small>VWO 4</small><strong>Inspector Meridian</strong><p>Kraak acht aanwijzingen.</p></div></a>
+      <a class="game" href="https://wiznova.nl/dossier-middernacht/"><div class="game-cover" style="--cover:#293e53;--cover-ink:#ffe2a3">✦ Middernacht</div><div class="game-info"><small>VWO 4</small><strong>Dossier Middernacht</strong><p>Los opgaven op en open verklaringen.</p></div></a>
+      <a class="game" href="https://wiznova.nl/signal-crew/"><div class="game-cover" style="--cover:#c3efdf;--cover-ink:#174b62">Signal Crew</div><div class="game-info"><small>TVWO 1 · CHAPTER 4</small><strong>Rescue at Tidewatch</strong><p>Kies samen een reddingsroute.</p></div></a>
+    </div>
+  </section>
+  <section class="section help">
+    <div class="help-intro"><h2>Extra uitleg nodig?</h2><p>Oefen interactief of vraag persoonlijke bijles.</p></div>
+    <a class="help-link" href="https://wiznova.nl/wiznova/HAVO2-H3-interactieve-bijlessen.html"><strong>Interactieve bijlessen</strong><small>HAVO 2 · Hoofdstuk 3</small></a>
+    <a class="help-link" href="https://wiznova.nl/bijles.html"><strong>Vraag bijles aan</strong><small>Persoonlijke hulp bij wiskunde</small></a>
+  </section>
+</main>
+<footer><div class="wrap foot"><span>© Wiznova · Wiskunde oefenen, spelen en onderzoeken</span><div class="foot-links"><a href="https://wiznova.nl/privacy.html">Privacy</a><a href="https://wiznova.nl/en/">Mathfinity in English</a><span>Bezoekers <strong id="visitor-total">laden…</strong></span></div></div></footer>
+<script>
+if (location.protocol !== 'file:' && location.hostname === 'wiznova.nl') {
+  const counter = document.createElement('script');
+  counter.src = '/visitor-counter.js';
+  document.body.append(counter);
+}
+</script>
+<script>
+(() => {
+  const get = id => document.getElementById(id);
+  const route = [[0, 0]];
+  const canvas = get('route-board');
+  const context = canvas.getContext('2d');
+  const px = x => 95 + 60 * x;
+  const py = y => 278 - 60 * y;
+  const allowed = (x, y) => x <= 4 && y <= 4 && !(x === 2 && y === 2);
+  function draw(message) {
+    const [x, y] = route[route.length - 1];
+    context.clearRect(0, 0, canvas.width, canvas.height);
+    context.strokeStyle = '#bdccda'; context.lineWidth = 2;
+    context.beginPath();
+    for (let n = 0; n <= 4; n++) {
+      context.moveTo(px(0), py(n)); context.lineTo(px(4), py(n));
+      context.moveTo(px(n), py(0)); context.lineTo(px(n), py(4));
+    }
+    context.stroke();
+    context.beginPath(); context.strokeStyle = '#08776e'; context.lineWidth = 6; context.lineCap = 'round';
+    route.forEach(([a,b], i) => i ? context.lineTo(px(a),py(b)) : context.moveTo(px(a),py(b)));
+    context.stroke();
+    for (const [a,b,r,color] of [[0,0,7,'#08776e'],[4,4,7,'#08776e'],[2,2,10,'#c34b35'],[x,y,8,'#14395e']]) {
+      context.beginPath(); context.fillStyle = color; context.arc(px(a),py(b),r,0,2*Math.PI); context.fill();
+    }
+    context.font = 'bold 15px system-ui'; context.fillStyle = '#14395e';
+    context.fillText('Start',px(0)-46,py(0)+6); context.fillText('Finish',px(4)+13,py(4)+6);
+    get('up').disabled = y === 4; get('right').disabled = x === 4; get('undo').disabled = route.length === 1;
+    get('route-status').textContent = message || (x === 4 && y === 4 ? 'Finish! Je hebt één geldige route gevonden.' :
+      route.length === 1 ? 'Je staat bij Start.' : x+' '+(x===1?'stap':'stappen')+' naar rechts, '+y+' '+(y===1?'stap':'stappen')+' omhoog.');
+  }
+  function step(dx,dy) {
+    const [x,y] = route[route.length - 1];
+    if (!allowed(x+dx,y+dy)) { draw('Het rode middenpunt is verboden. Kies een andere stap.'); return; }
+    route.push([x+dx,y+dy]); draw();
+  }
+  get('up').onclick = () => step(0,1);
+  get('right').onclick = () => step(1,0);
+  get('undo').onclick = () => { if (route.length > 1) route.pop(); draw(); };
+  get('reset').onclick = () => { route.splice(1); draw(); };
+  get('puzzle-answer').onsubmit = event => {
+    event.preventDefault();
+    const answer = Number(get('route-answer').value);
+    get('puzzle-feedback').textContent = answer === 34 ? 'Goed! Er zijn 34 routes. Kun je uitleggen waarom?' :
+      answer === 70 ? '70 klopt als alle punten open zijn. Hoeveel routes gaan door het midden?' :
+      'Probeer per kruispunt te tellen. Gebruik de hints als je vastloopt.';
+  };
+  draw();
+})();
+</script>
+</body>
+</html>
