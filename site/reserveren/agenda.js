@@ -108,8 +108,7 @@ function render(slots) {
         selected = slot;
         requestId = crypto.randomUUID();
         $("form").elements.agree.checked = false;
-        $("selection").textContent = heading.format(new Date(slot.starts)) + ", " + range(slot)
-          + " uur · " + ("€" + (duration * 40 / 60));
+        $("selection").textContent = heading.format(new Date(slot.starts)) + ", " + range(slot);
         $("result").hidden = true;
         $("form").hidden = false;
         $("form").elements.name.focus();
@@ -172,7 +171,7 @@ $("form").addEventListener("submit", async event => {
       p_gegevens: payload,
       p_akkoord: payload.agree === "on"
     });
-    result.textContent = "Je aanvraag is ontvangen. Het tijdvak wordt tijdelijk vastgehouden. Je ontvangt apart bericht over de beschikbaarheid. Aanvraagnummer: " + id;
+    result.textContent = "Je aanvraag is ontvangen. Het tijdvak wordt tijdelijk vastgehouden. Het tarief bedraagt €40 per uur. Je ontvangt apart bericht over de beschikbaarheid. Aanvraagnummer: " + id;
     const slot = selected;
     const minutes = duration;
     $("form").reset();
