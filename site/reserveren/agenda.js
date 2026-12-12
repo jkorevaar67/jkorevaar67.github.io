@@ -171,7 +171,7 @@ $("form").addEventListener("submit", async event => {
       p_gegevens: payload,
       p_akkoord: payload.agree === "on"
     });
-    result.textContent = "Je aanvraag is ontvangen. Het tijdvak wordt tijdelijk vastgehouden. Het tarief bedraagt €40 per uur. Je ontvangt apart bericht over de beschikbaarheid. Aanvraagnummer: " + id;
+    result.textContent = "Je aanvraag is ontvangen. Het tijdvak wordt tijdelijk vastgehouden. Het tarief bedraagt €40 per uur. Je ontvangt apart bericht over de beschikbaarheid.";
     const slot = selected;
     const minutes = duration;
     $("form").reset();
