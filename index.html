@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Oefen wiskunde per klas, speel een rekenspel, probeer een denkstarter of ga op onderzoek uit met WON.">
+<meta name="description" content="Oefen wiskunde per klas, speel een rekenspel of ga op onderzoek uit met WON.">
 <title>Wiznova | Wiskunde oefenen, spelen en onderzoeken</title>
 <link rel="icon" href="/wiznova-icon-v3.png">
 <style>:root{color-scheme:light;--ink:#172747;--muted:#4a617d;--line:#d6e1ef;--teal:#006657;--night:#0b1530;--mint:#b6f6e3;--sky:#5aa8ff;--amber:#ffb547;--coral:#ff7a6b;--violet:#9a8cff;scroll-behavior:smooth}
@@ -31,15 +31,8 @@ h1,h2,h3{line-height:1.1;letter-spacing:-.035em;margin:0 0 .55em}h1{font-size:cl
 .tiles a:nth-child(6n+2){--c:var(--sky)}.tiles a:nth-child(6n+3){--c:var(--amber)}.tiles a:nth-child(6n+4){--c:var(--violet)}.tiles a:nth-child(6n+5){--c:var(--coral)}.tiles a:nth-child(6n+6){--c:#2cc4a5}
 .tiles a:hover{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-5px);box-shadow:0 18px 34px #17274726}.tiles a strong{font-size:1.15rem;letter-spacing:-.02em}
 .tiles a span{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:color-mix(in srgb,var(--c) 22%,#fff);color:var(--ink);font-weight:900;transition:.2s}.tiles a:hover span{background:var(--c);transform:rotate(45deg)}.tiles a small{color:var(--muted);grid-column:1/-1}
-.puzzle,.home-lesson{border:1px solid var(--line);padding:clamp(20px,4vw,40px);border-radius:28px;background:#fff;box-shadow:0 16px 40px #17274714}
-.puzzle{background:linear-gradient(145deg,#e6f7f2,#e9f0ff);border-color:#b7dcd2}.puzzle h2{max-width:24ch}.puzzle-grid,.exercise-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
-.board{background:#fff;border:1px solid #b7cece;border-radius:20px;padding:16px;box-shadow:0 10px 28px #1727471c}.board canvas{display:block;width:100%;height:auto;max-height:330px}
-.controls,.home-fields{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.home-fields label{display:grid;gap:4px;font-weight:700}
-input{width:6.5em;border:1px solid #738eac;border-radius:10px;padding:8px 10px;background:#fff}input:focus{border-color:var(--teal)}
-button{background:#fff;color:var(--ink);border:1px solid #7e9ca1;border-radius:10px;padding:9px 14px;font-weight:800;transition:transform .15s,background .15s}button:hover{background:#edf7f5;transform:translateY(-2px)}button:disabled{opacity:.45;cursor:default;transform:none}
-button[type=submit],#puzzle-answer button{background:var(--ink);color:#fff;border-color:var(--ink)}button[type=submit]:hover,#puzzle-answer button:hover{background:var(--teal);border-color:var(--teal)}
-.eyebrow{display:inline-block;margin:0 0 10px;padding:4px 12px;border-radius:999px;background:#fff;color:var(--teal);font-weight:850;font-size:.9rem}.result{font-weight:750;min-height:1.5em;margin:.55em 0}
-details{margin:10px 0;background:#ffffffb8;border:1px solid #c5ddd7;border-radius:14px;padding:3px 16px}details[open]{background:#fff}summary{cursor:pointer;color:var(--teal);font-weight:800;padding:8px 0}details details{background:#f1f8f6}
+.home-lesson{border:1px solid var(--line);padding:clamp(20px,4vw,40px);border-radius:28px;background:#fff;box-shadow:0 16px 40px #17274714}
+.home-fields{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.home-fields label{display:grid;gap:4px;font-weight:700}
 .home-lesson{border-top:7px solid var(--amber)}.exercise-box{background:#f3f8fd;padding:20px;border-radius:18px;border:1px solid var(--line)}.exercise-box h3{color:var(--teal)}
 .site-foot{margin-top:40px;background:#fff;border-top:1px solid var(--line);color:var(--muted)}.footer{padding-block:26px 34px;font-size:.93rem}.footer a{color:var(--teal);font-weight:700}.footer span:last-child{margin-left:auto}.footer strong{color:var(--ink)}
 .progress{position:fixed;top:0;left:0;width:100%;height:4px;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,#2cc4a5,#2f7de0,#7a5af0,#ffb547);z-index:30}
@@ -52,7 +45,7 @@ h1 em{background-size:300% 100%;animation:flow 7s linear infinite}@keyframes flo
 @keyframes rise{from{opacity:0;transform:translateY(30px) scale(.96)}}.js .reveal:not(.in){opacity:0}.reveal.in{animation:rise .7s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:var(--d,0s)}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:40}
 @media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:690px){.puzzle-grid,.exercise-grid{grid-template-columns:1fr}.hero-art{opacity:.5}.bar nav{gap:4px}.bar nav a{padding:6px 10px}}
+@media(max-width:690px){.hero-art{opacity:.5}.bar nav{gap:4px}.bar nav a{padding:6px 10px}}
 @media(max-width:480px){.tiles{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 .england-flag {
@@ -76,51 +69,6 @@ h1 em{background-size:300% 100%;animation:flow 7s linear infinite}@keyframes flo
   background: #edf2ff;
   color: #243b79;
 }
-
-.body > .mathfinity-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 18px 28px;
-  margin-top: clamp(18px, 3.6vw, 38px);
-  margin-bottom: clamp(24px, 4vw, 44px);
-  padding: clamp(16px, 3vw, 26px);
-  border: 1px solid #c9d6ef;
-  border-left: 6px solid var(--violet);
-  border-radius: 18px;
-  background: linear-gradient(112deg, #fff, #edf1ff);
-  box-shadow: 0 6px 18px #17274712;
-}
-.mathfinity-card h2 {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 0 0 4px;
-  font-size: clamp(1.45rem, 3vw, 2rem);
-}
-.mathfinity-card h2 .england-flag { font-size: .78em; }
-.mathfinity-card p { margin: 0; color: var(--muted); }
-.mathfinity-cta {
-  display: inline-block;
-  padding: 8px 15px;
-  border-radius: 999px;
-  background: #263e84;
-  color: #fff;
-  font-weight: 800;
-  text-decoration: none;
-}
-.mathfinity-cta:hover { background: #172e70; }
-.mathfinity-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px 15px;
-  margin: 10px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.mathfinity-links a { color: #263e84; font-size: .9rem; font-weight: 750; }
 
 .hero-waves {
   position: absolute;
@@ -183,19 +131,6 @@ if (location.protocol === 'file:' || location.hostname !== 'wiznova.nl') {
 }
 </style>
 <style>
-.body>.getallenlab-feature{margin:clamp(34px,6vw,70px) 0;background:#492342;border-color:#60344f}
-.getallenlab-feature .case-copy .kicker{color:#ffd39e}
-.getallenlab-feature .case-link{background:#ffdf9f;color:#492342}
-.game-board-art{position:relative;min-height:180px;overflow:hidden;background:radial-gradient(ellipse at 68% 30%,#ffe4a8,transparent 58%),linear-gradient(140deg,#fbd09a,#e58398)}
-.board-path{display:grid;grid-template-columns:repeat(3,clamp(48px,8vw,95px));gap:7px;position:absolute;left:40%;top:55%;transform:translate(-50%,-50%) rotate(-12deg)}
-.board-path i{display:grid;place-items:center;aspect-ratio:1;border-radius:20%;background:#fff1cc;color:#71344e;font:800 clamp(1.3rem,3vw,2.1rem)/1 system-ui;box-shadow:0 6px 0 #9c4a6355}
-.board-path i:nth-child(2n){background:#fbbad0}.board-path i:nth-child(3n){background:#ffe18b}
-.game-die{position:absolute;left:67%;top:21%;display:grid;grid-template-columns:repeat(3,1fr);align-items:center;width:clamp(54px,8vw,92px);aspect-ratio:1;padding:clamp(9px,1.3vw,15px);border-radius:22%;background:#fffaf0;transform:rotate(15deg);box-shadow:0 7px 0 #ddadb3,0 13px 22px #723b5355}
-.game-die i{width:75%;aspect-ratio:1;justify-self:center;border-radius:50%;background:#653451}.game-die i:first-child{align-self:start}.game-die i:last-child{align-self:end}
-.game-pawn{position:absolute;left:58%;bottom:18%;width:clamp(30px,5vw,53px);height:clamp(24px,4vw,47px);border-radius:65% 65% 26% 26%;background:#754894;box-shadow:0 5px 0 #4e275e}
-.game-pawn::before{content:"";position:absolute;left:23%;top:-37%;width:54%;aspect-ratio:1;border-radius:50%;background:#9367af}
-@media(max-width:700px){.getallenlab-feature .game-board-art{order:-1}}
-
 .body>.wizdoku-feature{background:linear-gradient(115deg,#e1f8f2,#e3f2ff 44%,#ede2ff);border-color:#b4cde5;color:#201b41}
 .wizdoku-feature .case-copy .kicker{color:#375482}
 .wizdoku-feature .case-copy h2{color:#28214d;font-family:inherit;font-weight:850;letter-spacing:-.055em}
@@ -212,18 +147,18 @@ if (location.protocol === 'file:' || location.hostname !== 'wiznova.nl') {
 </head>
 <body>
 <a class="skip" href="#klassen">Naar de klaskeuze</a>
-<header class="bar"><div class="shell"><a class="brand" href="/"><img src="/wiznova-icon-v3.png" alt="" width="38" height="38">Wiznova</a><nav aria-label="Hoofdnavigatie"><a href="#klassen">Kies je klas</a><a href="#nadenker">Denkstarters</a><a href="#spellen">Spellen</a><a href="/won/">WON</a><a class="mathfinity-nav" href="/en/" lang="en"><span class="england-flag" aria-hidden="true"></span> Mathfinity</a></nav></div></header>
+<header class="bar"><div class="shell"><a class="brand" href="/"><img src="/wiznova-icon-v3.png" alt="" width="38" height="38">Wiznova</a><nav aria-label="Hoofdnavigatie"><a href="#klassen">Kies je klas</a><a href="#spellen">Spellen</a><a href="/won/">WON</a><a class="mathfinity-nav" href="/en/" lang="en"><span class="england-flag" aria-hidden="true"></span> Mathfinity</a></nav></div></header>
 <main>
 
 <section class="hero">
   <div class="shell hero-inner launch">
     <div>
       <h1>Wat wil je<br><em>vandaag doen?</em></h1>
-      <p class="intro">Oefen voor je toets, kraak een wiskundemysterie of duik in een denkstarter.</p>
+      <p class="intro">Oefen voor je toets, kraak een wiskundemysterie of onderzoek een vraag met WON.</p>
       <div class="launch-links">
         <a href="#klassen"><strong>Oefen voor je toets</strong><span>Vind je klas en hoofdstuk</span><b aria-hidden="true">↘</b></a>
         <a href="#spellen"><strong>Speel een wiskundespel</strong><span>Van Getallenlab tot Murdoku</span><b aria-hidden="true">↘</b></a>
-        <a href="#nadenker"><strong>Kraak een denkstarter</strong><span>Probeer de routepuzzel</span><b aria-hidden="true">↘</b></a>
+        <a href="/won/"><strong>Onderzoek met WON</strong><span>Stel een vraag en ontdek meer</span><b aria-hidden="true">↘</b></a>
       </div>
     </div>
     
@@ -273,93 +208,6 @@ if (location.protocol === 'file:' || location.hostname !== 'wiznova.nl') {
 <a href="/wiznova/choose-topic.html?klas=vwo3"><strong>VWO 3</strong><span aria-hidden="true">↗</span><small>Hoofdstukken en oefeningen</small></a>
 <a href="/wiznova/btc-lessen/"><strong>VWO 4 Wiskunde B</strong><span aria-hidden="true">↗</span><small>Interactieve BTC-lessen</small></a>
 <a href="/wiznova/choose-topic.html?klas=vwo5wisb"><strong>VWO 5 Wiskunde B</strong><span aria-hidden="true">↗</span><small>Oefensites per paragraaf</small></a></div></section>
-<section class="mathfinity-card" lang="en" aria-labelledby="mathfinity-title">
-  <div>
-    <h2 id="mathfinity-title"><span class="england-flag" aria-hidden="true"></span> Mathfinity</h2>
-    <p>English-language maths for TVWO 1</p>
-  </div>
-  <div>
-    <a class="mathfinity-cta" href="/en/">Go to Mathfinity <span aria-hidden="true">→</span></a>
-    <ul class="mathfinity-links">
-      <li><a href="/en/choose-topic.html">Choose a chapter</a></li>
-      <li><a href="/en/book-answers/">Book answers</a></li>
-      <li><a href="/en/btc-lessen/">BTC lessons</a></li>
-    </ul>
-  </div>
-</section>
-<section class="puzzle" id="nadenker" aria-labelledby="puzzle-title">
-<div class="thinking-top"><p class="eyebrow">Denkstarter</p><div><a href="/en/btc-lessen/">BTC-lessen TVWO 1</a> · <a href="/wiznova/btc-lessen/">BTC-lessen VWO 4</a></div></div><h2 id="puzzle-title">Hoeveel routes zijn er om het midden heen?</h2>
-<div class="puzzle-grid"><div>
-<p>Je gaat van <strong>Start</strong> linksonder naar <strong>Finish</strong> rechtsboven. Je zet steeds één stap naar rechts of omhoog. Het rode punt precies in het midden mag je niet aanraken.</p>
-<p><strong>Hoeveel verschillende routes zijn mogelijk?</strong> Teken er een paar en bedenk hoe je zeker weet dat je ze allemaal telt.</p>
-<form id="puzzle-answer"><div class="controls"><label>Aantal routes <input type="number" min="0" step="1" required name="routes"></label><button>Controleer</button></div><p id="puzzle-feedback" class="result" role="status"></p></form>
-<details><summary>Hint 1 · Tel per kruispunt</summary><p>Een kruispunt bereik je vanaf links of vanaf beneden. Tel die twee aantallen bij elkaar op. Zet bij het verboden punt een 0.</p></details>
-<details><summary>Hint 2 · Tel wat afvalt</summary><p>Tel eerst alle routes zonder blokkade. Hoeveel lopen er van Start naar het midden? En hoeveel van het midden naar Finish?</p></details>
-<details><summary>Bekijk de uitwerking</summary><p>Zonder blokkade zijn er 70 routes. Je kiest op welke 4 van de 8 stappen je naar rechts gaat. Tot het midden zijn er 6 routes, en vanaf het midden weer 6. Er vallen dus 6 × 6 = 36 routes af. Er blijven <strong>34 routes</strong> over.</p><p>Je kunt dit ook controleren door bij ieder kruispunt het aantal routes van links en beneden op te tellen.</p></details>
-<details><summary>Verder denken</summary><p>Verplaats in je schets het verboden punt één stap naar rechts. Hoeveel routes blijven er nu over?</p><details><summary>Controleer je redenering</summary><p>Naar dat punt gaan 10 routes. Er vertrekken 3 routes naar de finish. Dus 70 − 10 × 3 = <strong>40 routes</strong>.</p></details></details>
-</div><div class="board">
-<canvas id="route-board" width="430" height="335" role="img" aria-label="Rooster met vijf bij vijf kruispunten, start linksonder, finish rechtsboven en een verboden middelpunt" aria-describedby="route-status"></canvas>
-<div class="controls"><button type="button" id="up">↑ Omhoog</button><button type="button" id="right">→ Rechts</button><button type="button" id="undo">Stap terug</button><button type="button" id="reset">Opnieuw</button></div>
-<p class="result" id="route-status" role="status"></p>
-</div></div>
-<script>
-(() => {
-  const get = id => document.getElementById(id);
-  const route = [[0, 0]];
-  const canvas = get('route-board');
-  const context = canvas.getContext('2d');
-  const px = x => 95 + 60 * x;
-  const py = y => 278 - 60 * y;
-  const allowed = (x, y) => x <= 4 && y <= 4 && !(x === 2 && y === 2);
-  function draw(message) {
-    const [x, y] = route.at(-1);
-    if (context) {
-      context.clearRect(0, 0, canvas.width, canvas.height);
-      context.strokeStyle = '#bdccda'; context.lineWidth = 2;
-      context.beginPath();
-      for (let n = 0; n <= 4; n++) {
-        context.moveTo(px(0), py(n)); context.lineTo(px(4), py(n));
-        context.moveTo(px(n), py(0)); context.lineTo(px(n), py(4));
-      }
-      context.stroke();
-      context.beginPath(); context.strokeStyle = '#007a67'; context.lineWidth = 6; context.lineCap = 'round';
-      route.forEach(([a,b], i) => i ? context.lineTo(px(a),py(b)) : context.moveTo(px(a),py(b)));
-      context.stroke();
-      for (const [a,b,r,color] of [[0,0,7,'#007a67'],[4,4,7,'#007a67'],[2,2,10,'#ad3026'],[x,y,8,'#173b63']]) {
-        context.beginPath(); context.fillStyle = color; context.arc(px(a),py(b),r,0,2*Math.PI); context.fill();
-      }
-      context.font = 'bold 15px system-ui'; context.fillStyle = '#173b63';
-      context.fillText('Start',px(0)-46,py(0)+6);
-      context.fillText('Finish',px(4)+13,py(4)+6);
-    }
-    get('up').disabled = y === 4;
-    get('right').disabled = x === 4;
-    get('undo').disabled = route.length === 1;
-    get('route-status').textContent = message || (x === 4 && y === 4
-      ? 'Finish! Je hebt één geldige route gevonden.'
-      : route.length === 1 ? 'Je staat bij Start.' : x+' '+(x===1?'stap':'stappen')+' naar rechts, '+y+' '+(y===1?'stap':'stappen')+' omhoog.');
-  }
-  function step(dx,dy) {
-    const [x,y] = route.at(-1);
-    if (!allowed(x+dx,y+dy)) { draw('Het rode middenpunt is verboden. Kies een andere stap.'); return; }
-    route.push([x+dx,y+dy]); draw();
-  }
-  get('up').onclick = () => step(0,1);
-  get('right').onclick = () => step(1,0);
-  get('undo').onclick = () => { if (route.length > 1) route.pop(); draw(); };
-  get('reset').onclick = () => { route.splice(1); draw(); };
-  get('puzzle-answer').onsubmit = event => {
-    event.preventDefault();
-    const answer = event.currentTarget.elements.routes.valueAsNumber;
-    get('puzzle-feedback').textContent = answer === 34 ? 'Goed! Er zijn 34 routes. Kun je uitleggen waarom?'
-      : answer === 70 ? '70 klopt als alle punten open zijn. Hoeveel routes gaan door het midden?'
-      : 'Probeer per kruispunt te tellen. Gebruik de hints als je vastloopt.';
-  };
-  draw();
-})();
-</script>
-</section>
-
 <section id="spellen" aria-labelledby="spellen-titel">
 <div class="section-title"><h2 id="spellen-titel">Wiskundespellen</h2><a href="/spellen/">Alle spellen →</a></div>
 <div class="spel-raster"><a href="/getallenlab/" class="spel-tegel" style="--game-cover:#ffdda0;--game-ink:#713c17"><span class="spel-cover" aria-hidden="true">+ × −</span><span class="spel-info"><small>Groep 8</small><strong>Getallenlab</strong><span>Gooi de dobbelsteen en reken je een weg over het bord.</span></span></a>
@@ -376,19 +224,6 @@ if (location.protocol === 'file:' || location.hostname !== 'wiznova.nl') {
 <a href="/wiznova/HAVO2-H3-metrolijn.html"><strong>Metrolijn 3</strong><span aria-hidden="true">↗</span><small>HAVO 2 · Oefenspel</small></a>
 <a href="/bijles.html"><strong>Vraag bijles aan</strong><span aria-hidden="true">↗</span><small>Persoonlijke hulp bij wiskunde</small></a>
 </div></section>
-<section class="featured getallenlab-feature" aria-labelledby="getallenlab-title">
-  <div class="case-copy">
-    <p class="kicker">Wiskundig ganzenbord · Groep 8</p>
-    <h2 id="getallenlab-title">Getallenlab</h2>
-    <p>Gooi de dobbelsteen en reken je een weg over het ganzenbord.</p>
-    <a class="case-link" href="/getallenlab/">Speel Getallenlab <span aria-hidden="true">→</span></a>
-  </div>
-  <div class="game-board-art" aria-hidden="true">
-    <div class="board-path"><i>+</i><i>×</i><i>−</i><i>÷</i><i>+</i><i>×</i></div>
-    <div class="game-die"><i></i><i></i><i></i></div>
-    <div class="game-pawn"></div>
-  </div>
-</section>
 </div>
 </main>
 <footer class="site-foot"><div class="shell footer"><span>© Wiznova</span><a href="/privacy.html">Privacy</a>
@@ -454,12 +289,6 @@ if (location.protocol !== 'file:' && location.hostname === 'wiznova.nl') {
       bits.push({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 6, r: Math.random() * 6, vr: (Math.random() - .5) * .4, c: colors[i % 5], t: i % 4 === 0 ? symbols[i % 7] : '', life: 90 + Math.random() * 50});
     }
     if (!raf) raf = requestAnimationFrame(tick);
-  }
-  for (const id of ['puzzle-feedback','route-status']) {
-    const el = document.getElementById(id);
-    if (el) new MutationObserver(() => {
-      if (/^(Goed!|Finish!)/.test(el.textContent)) { const r = el.getBoundingClientRect(); burst(r.left + Math.min(r.width, 300) / 2, r.top, id === 'route-status' ? 45 : 80); }
-    }).observe(el, {childList:true, characterData:true, subtree:true});
   }
   for (const s of document.querySelectorAll('.hero-art span')) s.addEventListener('click', () => { const r = s.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, 50); });
 })();
