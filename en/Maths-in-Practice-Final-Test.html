@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maths in Practice · TVWO 1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ff;color:#241643;font:1rem/1.5 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:20px}button,select,textarea,input{font:inherit}button,select{min-height:44px;border:1px solid #a798c3;border-radius:12px;background:white;color:#311866;padding:.55rem .85rem;font-weight:720;cursor:pointer}button:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #754ed1;outline-offset:3px}button.primary{color:white;background:#5225a7;border-color:#5225a7}button[aria-pressed=true]{background:#e8dcff;border-color:#6340a1}section[hidden],button[hidden],div[hidden]{display:none}.hero{background:linear-gradient(125deg,#ddd0ff,#eae0ff 62%,#d1faec);border-radius:29px;padding:clamp(22px,6vw,62px);display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px;box-shadow:0 6px #d5c3f5}h1{font-size:clamp(2.4rem,7vw,5rem);line-height:.98;letter-spacing:-.07em;margin:.2em 0;color:#3b177f}h2,h3,p{margin:.4em 0}h2{font-size:clamp(1.45rem,4vw,2.1rem);line-height:1.15}.art{display:grid;gap:8px;justify-items:center}.art span{display:block;color:#2e2251;font-size:clamp(1.05rem,3vw,2rem);font-weight:900;padding:.2em .48em;border-radius:8px;background:#ffe993;transform:rotate(9deg);box-shadow:3px 4px #7662a350}.art span:nth-child(2){background:#b4f1dd;transform:rotate(-8deg)}.art span:nth-child(3){background:#ffd2e6;transform:rotate(7deg)}.options{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0}.option,.question{background:#fff;border:1px solid #ded5ee;border-radius:20px;padding:clamp(16px,3vw,28px);box-shadow:0 4px #e7def4}.option{display:flex;flex-direction:column;align-items:flex-start}.option button{margin-top:auto}.option p{margin-bottom:1em}.bar{position:sticky;top:0;z-index:2;background:#f7f5fff7;padding:8px 0;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}.tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.timer{font-weight:850;font-variant-numeric:tabular-nums;background:#e4d7ff;padding:.35rem .65rem;border-radius:8px}.topic{margin:26px 0 12px;color:#422278;padding:.5rem .85rem;border-radius:12px;background:#e8deff}.topic[data-colour="1"],.topic[data-colour="4"]{background:#d2f6ec;color:#104e47}.topic[data-colour="2"]{background:#ffe5bd;color:#653507}.topic[data-colour="3"]{background:#ffdeed;color:#6b2250}.question{margin:0 0 14px;break-inside:avoid}.question header{display:flex;justify-content:space-between;gap:8px}.question header span{font-size:.875rem;flex-shrink:0;font-weight:700;color:#633f95}.prompt,.solution p{white-space:pre-line}.prompt{font-size:1.08rem;font-weight:650}label{display:block;margin:.7em 0 .25em;font-weight:650}textarea{width:100%;min-height:84px;resize:vertical;padding:10px;border:1px solid #b7a9cd;border-radius:10px;color:inherit;background:#fcfbff}.solution,details{margin-top:10px;padding:9px 13px;background:#e1f8ef;border-radius:10px}details{background:#fff1c6}details.solution{background:#e1f8ef}summary{cursor:pointer;font-weight:750}.score{margin-top:.7em}.print-only{display:none}.notice{font-weight:700}.work-lines{display:none}@media(max-width:680px){main{padding:12px}.options{grid-template-columns:1fr}.bar{font-size:.9rem}.hero{border-radius:20px}}@media print{body{background:white;color:black}main{max-width:none;padding:0}.hero,.options,.bar,.tools,#instructions,#filters,#result,textarea,.screen-only,label,details:not([open]){display:none!important}.print-only{display:block}.topic,.question{box-shadow:none;background:white;color:black}.topic{margin:10px 0 2px;padding:0;break-after:avoid}.question{padding:8px 12px;margin:0 0 6px}.work-lines{display:block;height:37px;background:repeating-linear-gradient(white 0 17px,#ccc 17px 18px);print-color-adjust:exact}.solution ~ .work-lines,.review .work-lines{display:none}}
+</style>
+<main>
+<section id="home">
+<div class="hero"><div><strong>TVWO 1 · CHAPTER 4 + CHAPTER 3</strong><h1>Maths in<br>Practice</h1><p>Decimals, estimating, real-life maths, percentages and word formulas.</p></div><div class="art" aria-hidden="true"><span>× 100</span><span>−25%</span><span>€ 72</span></div></div>
+<div class="options">
+<article class="option"><h2>Final Test A</h2><p>30 minutes · 27 marks</p><button class="primary" data-mode="A">Start Test A</button></article>
+<article class="option"><h2>Final Test B</h2><p>A fresh set · 30 minutes · 27 marks</p><button class="primary" data-mode="B">Start Test B</button></article>
+<article class="option"><h2>Practice Studio</h2><p>25 extra tasks · Choose a topic and reveal hints when needed.</p><button data-mode="P">Choose a topic</button></article>
+</div></section>
+<section id="activity" hidden>
+<div class="bar"><button id="back">All activities</button><strong id="modeTitle"></strong><span id="time" class="timer" role="timer" hidden></span></div>
+<h1 class="print-only" id="printTitle"></h1><p class="print-only" id="printInstructions"></p>
+<p id="instructions"></p>
+<div id="filters" class="tools" aria-label="Filter practice tasks"></div>
+<div class="tools"><button id="finish" class="primary">Finish and mark</button><button id="print">Print this view</button></div>
+<div id="result" class="notice" role="status"></div>
+<div id="questions"></div>
+</section>
+</main>
+<script>
+const topics = ["§4.1 · Decimal numbers","§4.2 · Estimating","§4.3 · Maths in practical situations","§4.4 · Percentages","Chapter 3 · Word formulas"];
+// Each test row contains the topic index, marks, prompt and marking guidance.
+const tests = {
+A:[
+[0,2,"Put these decimals in ascending order: 0.507, 0.75, 0.57, 0.705.","0.507 < 0.57 < 0.705 < 0.75. [2]\nAward 1 mark if the smallest and largest are both correct but the middle pair is reversed."],
+[0,2,"Calculate 6.34 × 100 and 84.2 ÷ 1,000.","634 [1] and 0.0842 [1]."],
+[0,2,"Round 18.746 to two decimal places. Then round 582,420 to the nearest thousand.","18.75 [1] and 582,000 [1]."],
+[1,2,"Estimate 39.6 × 3.2 + 11.8. Round each number to the nearest whole number. Show your calculation.","40 × 3 + 12 [1] = 132 [1]."],
+[1,2,"A pupil says 59.7 × 4.9 is about 30. Use an estimate to explain why this is unreasonable.","60 × 5 ≈ 300 [1]. That is about ten times 30, so 30 is far too small [1]."],
+[2,3,"A school needs 107 reusable cups. Cups are sold in packs of 15. How many packs should it buy? Explain your answer.","7 × 15 = 105 [1]. This is 2 cups short [1], so buy 8 packs [1]."],
+[2,3,"A museum has a €2.4 million budget. It has spent €780,000. How much is left? Write your answer in euros.","€2.4 million = €2,400,000 [1]. Subtract €780,000 [1] to get €1,620,000 [1]."],
+[3,4,"A jacket costs €120. It is discounted by 25%. Calculate the discount in euros and the sale price.","25% = one quarter [1]. €120 ÷ 4 = €30 discount [1]. €120 − €30 [1] = €90 sale price [1]."],
+[3,4,"At a youth club, 13 of the 50 members play chess. What percentage play chess?","Write 13/50 [1]. Scale the denominator to 100 [1] and the numerator to 26 [1]. So 26% play chess [1]."],
+[4,3,"A bike hire shop uses this word formula:\n\ntotal cost in euros = 6 + 4 × number of hours\n\nA customer pays €34. How many hours did they hire the bike? Show your working.","€34 − €6 [1] = €28 [1]. €28 ÷ €4 = 7 hours [1]."]
+],
+B:[
+[0,2,"Put these decimals in ascending order: 0.309, 0.93, 0.39, 0.903.","0.309 < 0.39 < 0.903 < 0.93. [2]\nAward 1 mark if the smallest and largest are both correct but the middle pair is reversed."],
+[0,2,"Calculate 3.58 × 1,000 and 72.6 ÷ 100.","3,580 [1] and 0.726 [1]."],
+[0,2,"Round 9.684 to two decimal places. Then round 726,750 to the nearest thousand.","9.68 [1] and 727,000 [1]."],
+[1,2,"Estimate 51.8 × 2.9 − 7.2. Round each number to the nearest whole number. Show your calculation.","52 × 3 − 7 [1] = 149 [1]."],
+[1,2,"A pupil says 81.2 × 3.9 is about 3,200. Use an estimate to explain why this is unreasonable.","81 × 4 ≈ 324 or 80 × 4 ≈ 320 [1]. The estimate is about one tenth of 3,200, so the claim is far too high [1]."],
+[2,3,"A wildlife centre needs 137 seed trays. Trays come in boxes of 16. How many boxes should it order? Explain your answer.","8 × 16 = 128 [1]. That is 9 trays short [1], so order 9 boxes [1]."],
+[2,3,"A town budgets €3.1 million for a library. It has spent €925,000. How much is left? Write your answer in euros.","€3.1 million = €3,100,000 [1]. Subtract €925,000 [1] to get €2,175,000 [1]."],
+[3,4,"A pair of headphones costs €60. The price increases by 15%. Find the increase in euros and the new price.","10% is €6 and 5% is €3 [1]. The increase is €9 [1]. €60 + €9 [1] = €69 [1]."],
+[3,4,"A club has 40 members. Nine of them cycle to training. What percentage cycles to training?","Write 9/40 [1]. Set up 9 ÷ 40 × 100 [1]. Calculate 9 × 2.5 = 22.5 [1]. So 22.5% cycle [1]."],
+[4,3,"A climbing wall uses this word formula:\n\ntotal cost in euros = 7 + 6 × number of sessions\n\nA pupil pays €49. How many sessions did they book? Show your working.","€49 − €7 [1] = €42 [1]. €42 ÷ €6 = 7 sessions [1]."]
+]};
+const practice = [
+[0,"Order 2.056, 2.65, 2.605 and 2.506 from smallest to largest.","Write each number with three decimal places.","2.056 < 2.506 < 2.605 < 2.650."],
+[0,"Calculate 0.048 × 1,000 and 5.3 ÷ 100.","Check the direction and count the powers of ten.","48 and 0.053."],
+[0,"Round 12.995 to two decimal places.","The thousandths digit makes the hundredths digit round up. Carry when needed.","13.00."],
+[0,"Which are bigger than 0.408: 0.4, 0.409, 0.48, 0.4008?","Write 0.408 as 0.4080 and compare from left to right.","0.409 and 0.48."],
+[0,"Round 1,246,500 to the nearest thousand and to the nearest ten thousand.","Round the original number separately each time.","1,247,000 to the nearest thousand. 1,250,000 to the nearest ten thousand."],
+[1,"Estimate 19.7 × 6.2 + 13.9 by rounding to whole numbers.","Round the three numbers before multiplying.","20 × 6 + 14 = 134."],
+[1,"Estimate 79.6 ÷ 4.1 by rounding to whole numbers.","Round the dividend to a nearby multiple of 4.","80 ÷ 4 = 20."],
+[1,"A receipt shows 7.9 × €5.1 = €4.03. Explain why that cannot be right.","Estimate using 8 and 5.","8 × €5 = €40. €4.03 is about ten times too small."],
+[1,"Estimate (61.2 − 20.7) × 3.9 by rounding to whole numbers.","Keep the brackets when you use the rounded numbers.","(61 − 21) × 4 = 160."],
+[1,"A snack costs €2.98. Is €25 enough for eight? Estimate first, then justify without a calculator.","Compare €2.98 with €3.","Eight would cost less than 8 × €3 = €24, so €25 is enough."],
+[2,"105 people need seats. One minibus holds 16 people. How many minibuses are needed?","Check how many seats six minibuses provide.","6 × 16 = 96 < 105. Seven minibuses provide 112 seats."],
+[2,"A stall has 113 badges. It puts 9 badges in each full bag. How many full bags can it make, and how many badges are left?","Find the largest multiple of 9 that does not exceed 113.","12 × 9 = 108. There are 12 full bags and 5 badges left."],
+[2,"A park project costs €1.65 million. Two grants cover €480,000 and €620,000. How much is still needed?","Find the combined value of the grants in euros.","€480,000 + €620,000 = €1,100,000. €1,650,000 − €1,100,000 = €550,000."],
+[2,"A school needs 85 notebooks. Packs of 10 cost €12 and single notebooks cost €2. Compare buying 9 packs with buying 8 packs plus 5 singles. Which costs less?","Compare the costs of these two specific options.","9 × €12 = €108. 8 × €12 + 5 × €2 = €106. Eight packs plus five singles is €2 cheaper."],
+[2,"A hall seats 240 people. There are 267 bookings. The overflow room has tables seating 6. How many tables must be set up?","Find the number of people without seats first.","267 − 240 = 27. Four tables seat 24. Five tables are needed."],
+[3,"A €140 helmet is reduced by 30%. Find the factor, the discount and the sale price.","Use 10% as a stepping stone to 30%.","Factor 0.70. Discount 3 × €14 = €42. Sale price €98."],
+[3,"18 out of 75 tickets are for children. What percentage is that?","Simplify 18/75 by dividing the numerator and denominator by 3.","18/75 = 6/25 = 24/100 = 24%."],
+[3,"After a 20% increase, a lamp costs €90. What was its old price?","The final price is 120% of the old price. What is 10% of the old price?","€90 ÷ 12 = €7.50 is 10%, so the old price was €75. Equivalently, €90 ÷ 1.20 = €75."],
+[3,"A €160 price first falls by 25%, then rises by 20%. Find both factors, the final price and the overall percentage change.","Calculate the second change from the reduced price, or multiply the two factors.","0.75 × 1.20 = 0.90. €160 × 0.90 = €144. Overall decrease: 10%."],
+[3,"After two price changes, a coat costs €108. First it rose by 20%, then it fell by 25%. Find the original price and the overall percentage change.","Find one factor for both changes, then work backwards.","1.20 × 0.75 = 0.90. €108 is 90% of the old price. The old price was €120. Overall decrease: 10%."],
+[3,"A price rises by 25%, falls by 20% and then rises by 10%. Calculate the overall factor and percentage change.","What is the product of the first two factors?","1.25 × 0.80 × 1.10 = 1.10. Overall increase: 10%."],
+[3,"A game cost €75 and now costs €63 after several price changes. What is the overall percentage change?","Find the difference and compare it with the original price.","The price fell by €12. 12/75 = 4/25 = 16/100. Overall decrease: 16%."],
+[4,"Taxi fare in euros = 5 + 2 × distance in kilometres. Find the fare for 12 km.","Multiply before adding the starting fee.","€5 + €2 × 12 = €29."],
+[4,"Cost in euros = 9 + 3 × number of bracelets. The total is €42. How many bracelets were made?","Subtract the fixed charge before dividing.","€42 − €9 = €33. €33 ÷ €3 = 11 bracelets."],
+[4,"Plan A costs €4 + €3 per visit. Plan B costs €10 + €2 per visit. After how many visits do the totals match? Show a check.","Plan B starts €6 higher, but costs €1 less per visit.","After 6 visits. A costs €4 + €18 = €22. B costs €10 + €12 = €22."]
+];
+const get = id => document.getElementById(id);
+let mode, filter, reviewing, endTime, ticker;
+function el(tag, words, cls) {
+  const node = document.createElement(tag);
+  if (words !== undefined) node.textContent = words;
+  if (cls) node.className = cls;
+  return node;
+}
+function detail(title, copy, cls) {
+  const box = el("details",undefined,cls);
+  box.append(el("summary",title),el("p",copy));
+  return box;
+}
+function topicHeading(topic) {
+  const title = el("h2",topics[topic],"topic");
+  title.dataset.colour = topic;
+  return title;
+}
+function renderPractice() {
+  const content = get("questions");
+  content.replaceChildren();
+  [...get("filters").children].forEach((button,i) => button.setAttribute("aria-pressed", i - 1 === filter));
+  let previous = -1;
+  practice.forEach(([topic,prompt,hint,answer], i) => {
+    if (filter !== -1 && filter !== topic) return;
+    if (topic !== previous) content.append(topicHeading(topic));
+    previous = topic;
+    const card = el("article",undefined,"question");
+    card.append(el("h3","Practice " + (i+1)),el("p",prompt,"prompt"),detail("Show hint",hint),detail("Show worked answer",answer,"solution"));
+    content.append(card);
+  });
+}
+function renderTest() {
+  const content = get("questions");
+  content.replaceChildren();
+  let previous = -1, letter = 0;
+  tests[mode].forEach(([topic,marks,prompt,answer],i) => {
+    if (topic !== previous) {
+      content.append(topicHeading(topic));
+      letter = 0;
+    }
+    previous = topic;
+    const label = "" + (topic+1) + (topic === 4 ? "" : "abc"[letter++]);
+    const card = el("article",undefined,"question");
+    const header = el("header");
+    header.append(el("h3","Question " + label),el("span",marks + " marks"));
+    const workLabel = el("label","Your working and answer");
+    workLabel.htmlFor = "work-"+i;
+    const work = el("textarea");
+    work.id = workLabel.htmlFor;
+    work.rows = 2;
+    card.append(header,el("p",prompt,"prompt"),workLabel,work,el("div",undefined,"work-lines"));
+    content.append(card);
+  });
+}
+function tick() {
+  const seconds = Math.max(0, Math.ceil((endTime-Date.now())/1000));
+  get("time").textContent = Math.floor(seconds/60) + ":" + String(seconds%60).padStart(2,"0");
+  if (seconds === 0) finish(true);
+}
+function start(choice) {
+  clearInterval(ticker);
+  mode = choice;
+  reviewing = false;
+  filter = -1;
+  const isPractice = mode === "P";
+  get("home").hidden = true;
+  get("activity").hidden = false;
+  get("activity").classList.remove("review");
+  get("filters").hidden = !isPractice;
+  get("finish").hidden = isPractice;
+  get("time").hidden = isPractice;
+  get("result").textContent = "";
+  get("modeTitle").textContent = isPractice ? "Practice Studio" : "Final Test " + mode;
+  get("printTitle").textContent = "Maths in Practice · " + get("modeTitle").textContent;
+  get("instructions").textContent = isPractice
+    ? "Try each task on paper. Use the hint if you get stuck, then compare your working with the answer."
+    : "No calculator. Show your working for questions 2–5 and include units where needed. Use paper or type below.";
+  get("printInstructions").textContent = isPractice ? "TVWO 1 · Chapter 4 + Chapter 3"
+    : "TVWO 1 · 30 minutes · 27 marks · No calculator. Show your working for questions 2–5.";
+  if (isPractice) renderPractice();
+  else {
+    renderTest();
+    endTime = Date.now()+30*60*1000;
+    tick();
+    ticker = setInterval(tick,250);
+  }
+  window.scrollTo(0,0);
+}
+function finish(timedOut) {
+  if (mode === "P" || reviewing) return;
+  if (!timedOut && !confirm("Finish the test and reveal the marking guide?")) return;
+  clearInterval(ticker);
+  reviewing = true;
+  get("finish").hidden = true;
+  get("activity").classList.add("review");
+  const cards = get("questions").querySelectorAll(".question");
+  get("result").textContent = (timedOut ? "Time is up. " : "") + "Use the marking guide to enter your marks. Accept equivalent methods.";
+  cards.forEach((card,i) => {
+    const [,marks,,answer] = tests[mode][i];
+    card.querySelector("textarea").readOnly = true;
+    const box = el("div",undefined,"solution");
+    box.append(el("strong","Marking guide"),el("p",answer));
+    const label = el("label","Marks earned","score screen-only");
+    const score = el("select");
+    score.setAttribute("aria-label","Marks earned for " + card.querySelector("h3").textContent);
+    score.append(new Option("Choose / " + marks,""));
+    for (let point=0; point<=marks; point++) score.append(new Option(point + " / " + marks,point));
+    score.onchange = updateScore;
+    label.append(" ",score);
+    box.append(label);
+    card.append(box);
+  });
+  get("result").scrollIntoView({block:"center"});
+}
+function updateScore() {
+  const values = [...get("questions").querySelectorAll("select")].map(select => select.value);
+  const completed = values.filter(value => value !== "").length;
+  const total = values.reduce((sum,value) => sum + Number(value),0);
+  get("result").textContent = completed === values.length ? "Your result: " + total + " / 27"
+    : total + " marks so far · " + completed + " of " + values.length + " parts marked";
+}
+document.querySelectorAll("[data-mode]").forEach(button => button.onclick = () => start(button.dataset.mode));
+["All topics",...topics].forEach((title,i) => {
+  const button = el("button",title);
+  button.onclick = () => { filter = i-1; renderPractice(); };
+  get("filters").append(button);
+});
+get("finish").onclick = () => finish(false);
+get("print").onclick = () => window.print();
+get("back").onclick = () => {
+  if (mode !== "P" && !confirm("Leave this test? Your answers and marks will be cleared.")) return;
+  clearInterval(ticker);
+  get("home").hidden = false;
+  get("activity").hidden = true;
+  window.scrollTo(0,0);
+};
+</script>
+</html>
