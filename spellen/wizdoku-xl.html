@@ -107,7 +107,11 @@ main{width:min(1120px,100% - 20px);margin:8px auto 24px}
 .wiz-focus .result-medal{width:31px;height:31px;font-size:1.15rem}
 #figure-quiz{max-height:calc(100dvh - 24px);overflow:auto;width:min(34rem,calc(100% - 24px));padding:clamp(14px,4vw,24px)}
 #figure-quiz h2,#figure-quiz p{margin:0 0 .65rem}
-#figure-quiz-image{width:clamp(96px,29vw,140px);height:clamp(96px,29vw,140px);object-fit:contain;background:#f2ecff;border-radius:10px}
+.figure-quiz-card{display:grid;grid-template-columns:clamp(72px,22vw,110px) minmax(0,1fr);align-items:start;gap:12px;padding:12px;margin:0 0 12px;border:1px solid #e6def2;border-radius:14px;background:#faf7ff}
+#figure-quiz-image{width:100%;height:auto;aspect-ratio:1;object-fit:contain;background:#f2ecff;border-radius:10px}
+#figure-quiz-card-title{font-size:1.04rem;line-height:1.25;margin:0 0 5px}
+#figure-quiz .figure-quiz-card p{font-size:.9rem;line-height:1.4;margin:0}
+#figure-quiz .figure-quiz-card p+p{margin-top:5px}
 #figure-quiz-choices{display:grid;gap:8px;margin-bottom:10px}
 #figure-quiz-choices button{font:inherit;text-align:left;min-height:44px;padding:8px 12px;border:1px solid #bcacd9;border-radius:10px;background:#fff;color:#2e2350;cursor:pointer}
 #figure-quiz-choices button:disabled{background:#fbe8ed;color:#6b3b4e;cursor:default}
@@ -176,8 +180,15 @@ main{width:min(1120px,100% - 20px);margin:8px auto 24px}
 </section>
 
 <dialog class="result-card" id="figure-quiz" aria-labelledby="figure-quiz-title">
-<img id="figure-quiz-image" alt="Figuur bij de kijkvraag" width="64" height="64">
 <h2 id="figure-quiz-title">Vraag van dit level</h2>
+<section class="figure-quiz-card" aria-labelledby="figure-quiz-card-title">
+<img id="figure-quiz-image" alt="Figuur bij de kijkvraag" width="96" height="96">
+<div>
+<h3 id="figure-quiz-card-title"></h3>
+<p id="figure-quiz-rule"></p>
+<p id="figure-quiz-example"></p>
+</div>
+</section>
 <p id="figure-quiz-question"></p>
 <div id="figure-quiz-choices"></div>
 <p id="figure-quiz-feedback" role="status"></p>
@@ -738,7 +749,11 @@ function askFigureQuestion(finalLevel) {
   const [question, answer, ...distractors] = figureQuestions[pieceIndex];
   const options = distractors.slice();
   options.splice(current % 3, 0, answer);
+  const [title, rule, example] = mathPieces[pieceIndex];
   byId('figure-quiz-image').src = pieceSrc;
+  byId('figure-quiz-card-title').textContent = title;
+  byId('figure-quiz-rule').textContent = rule;
+  byId('figure-quiz-example').textContent = example;
   byId('figure-quiz-question').textContent = question;
   const feedback = byId('figure-quiz-feedback');
   feedback.textContent = '';
