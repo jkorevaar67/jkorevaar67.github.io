@@ -276,3 +276,11 @@ window.WIZNOVA_CATALOG = [
     }
   }
 ];
+
+
+// Register visits by pupils who open a lesson directly.
+if (location.hostname === 'wiznova.nl' && !document.querySelector('script[src^="/visitor-counter.js"]')) {
+  const visitorCounter = document.createElement('script');
+  visitorCounter.src = '/visitor-counter.js?v=entry-1';
+  document.head.append(visitorCounter);
+}
