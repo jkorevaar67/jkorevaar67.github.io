@@ -96,7 +96,9 @@
   const chapter = document.getElementById('chapter');
   if (!chapter) return;
   const $ = id => document.getElementById(id);
-  const group = new URLSearchParams(location.search).get('klas');
+  const requestedGroup = new URLSearchParams(location.search).get('klas');
+  // HAVO 2 has a legacy catalog key. Accept both old and new links.
+  const group = requestedGroup === 'havo2' ? 'havo3' : requestedGroup;
   const items = labels[group] ? itemsFor(group) : [];
   const practiceOnly = group === 'vwo5wisb';
   if (practiceOnly) { $('activity').value = 'exercise'; $('activity').closest('label').hidden = true; $('start').textContent = 'Open oefensite'; }
