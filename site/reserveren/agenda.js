@@ -51,6 +51,16 @@ let selected;
 let requestId;
 let submitting = false;
 let generation = 0;
+const availability = new Map();
+const availabilityTtl = 30_000;
+
+async function getAvailability(minutes, fresh) {
+  const cached = availability.get(minutes);
+  if (!fresh && cached && Date.now() - cached.received < availabilityTtl) return cached.slots;
+  const slots = await rpc("wiznova_bijles_tijden", {p_minuten: minutes});
+  if (!Array.isArray(slots)) throw Error("Onverwachte reactie van de agenda");
+  return slots;
+}
 
 function updateMathTrack() {
   const upperYear = Number($("school-year").value) > 3;
@@ -120,8 +130,9 @@ function render(slots) {
   }
 }
 
-async function load() {
+async function load({fresh = false} = {}) {
   const current = ++generation;
+  const minutes = duration;
   resetSelection();
   $("days").replaceChildren();
   const first = today + week * 7 * dayMs;
@@ -130,8 +141,12 @@ async function load() {
   $("next").disabled = week === 3;
   $("status").textContent = "Beschikbaarheid ophalen…";
   try {
-    const slots = await rpc("wiznova_bijles_tijden", {p_minuten: duration});
-    if (current === generation) render(slots);
+    const cached = availability.get(minutes);
+    const useCache = !fresh && cached && Date.now() - cached.received < availabilityTtl;
+    const slots = await getAvailability(minutes, fresh);
+    if (current !== generation) return;
+    if (!useCache) availability.set(minutes, {slots, received: Date.now()});
+    render(slots);
   } catch {
     if (current === generation) $("status").textContent = "De agenda is tijdelijk onbereikbaar. Probeer Vernieuwen of gebruik het informatieformulier.";
   }
@@ -139,7 +154,7 @@ async function load() {
 
 $("prev").onclick = () => { if (!submitting && week > 0) { week--; load(); } };
 $("next").onclick = () => { if (!submitting && week < 3) { week++; load(); } };
-$("refresh").onclick = () => { if (!submitting) load(); };
+$("refresh").onclick = () => { if (!submitting) load({fresh: true}); };
 for (const option of durationOptions) {
   option.onchange = () => {
     duration = Number(option.value);
@@ -177,12 +192,14 @@ $("form").addEventListener("submit", async event => {
     $("form").reset();
     updateMathTrack();
     $("mail-notification").hidden = false;
-    await Promise.all([load(), showNotification(id, slot, minutes, payload.email.trim())]);
+    availability.clear();
+    await Promise.all([load({fresh: true}), showNotification(id, slot, minutes, payload.email.trim())]);
     result.focus();
   } catch (error) {
     if (["P0001", "23P01", "23505"].includes(error.code)) {
       result.textContent = "Dit tijdvak is niet meer beschikbaar. Kies een ander moment.";
-      await load();
+      availability.clear();
+      await load({fresh: true});
     } else {
       result.textContent = error.code === "22023" ? error.message
         : "Opslaan is niet bevestigd. Probeer hetzelfde formulier opnieuw.";
