@@ -100,6 +100,26 @@
   // HAVO 2 has a legacy catalog key. Accept both old and new links.
   const group = requestedGroup === 'havo2' ? 'havo3' : requestedGroup;
   const items = labels[group] ? itemsFor(group) : [];
+  if (group === 'havo3' && !items.length) {
+    $('heading').textContent = 'HAVO 2';
+    const card = $('latest-section');
+    const heading = document.createElement('h2');
+    heading.textContent = 'Hoofdstuk 3 · Lineaire formules';
+    card.replaceChildren(heading);
+    for (const [url, label] of [
+      ['HAVO2-H3-interactieve-bijlessen.html', 'Open de interactieve lessen'],
+      ['HAVO2-H3-metrolijn.html', 'Oefen met Metrolijn 3']
+    ]) {
+      const link = document.createElement('a');
+      link.className = 'button';
+      link.href = url;
+      link.textContent = label;
+      card.append(link, document.createTextNode(' '));
+    }
+    card.hidden = false;
+    chapter.closest('.card').hidden = true;
+    return;
+  }
   const practiceOnly = group === 'vwo5wisb';
   if (practiceOnly) { $('activity').value = 'exercise'; $('activity').closest('label').hidden = true; $('start').textContent = 'Open oefensite'; }
   const latest = items.at(-1);
