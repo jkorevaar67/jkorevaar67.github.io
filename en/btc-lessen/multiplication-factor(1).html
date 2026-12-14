@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multiplication Factor · BTC VWO 1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#242342;background:#f2efff;font:500 1rem system-ui,sans-serif;min-height:100dvh;display:grid;grid-template-rows:auto 1fr auto}header,footer{width:min(1200px,100%);margin:auto;padding:16px clamp(16px,4vw,48px);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{font-weight:750}main{width:min(1100px,calc(100% - 32px));margin:auto;min-width:0}article{--ink:#4e36a1;--note:#ffed9c;position:relative;background:#fff;border:2px solid #ded5f7;border-radius:32px;padding:clamp(24px,5vw,62px);box-shadow:0 12px 0 #ddd4fa;overflow:hidden}article[data-stage="1"]{--ink:#08645e;--note:#bef4e4}article[data-stage="2"]{--ink:#843f16;--note:#ffd5b5}
+.enter{animation:arrive .48s cubic-bezier(.15,.85,.25,1.14) both}@keyframes arrive{from{transform:translate(28px,-24px) rotate(2deg);opacity:0}to{transform:none;opacity:1}}@media(prefers-reduced-motion:reduce){.enter{animation:none}}h1{font-size:clamp(2rem,6vw,4.6rem);letter-spacing:-.06em;line-height:1;margin:0 0 .45em;color:var(--ink)}p{margin:.5em 0;line-height:1.35}.prompt{font-size:clamp(1.25rem,3.3vw,2.4rem);max-width:39ch}.task{font-weight:750}.boardwork{font-size:clamp(1rem,1.9vw,1.28rem);border-left:4px solid var(--ink);padding-left:12px;margin-top:16px}.steps{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}.steps span{background:var(--note);color:#242342;padding:.4em .75em;font-size:clamp(1.12rem,2.5vw,1.65rem);font-weight:800;border-radius:8px;box-shadow:0 3px 0 #0002}.steps span:nth-child(odd){transform:rotate(-2deg)}aside{background:var(--note);padding:12px 16px;border-radius:10px;margin-top:12px;font-size:clamp(1rem,2vw,1.32rem)}aside p{margin:0}footer div{display:flex;gap:8px;flex-wrap:wrap}button,select{font:inherit;font-weight:700;color:inherit;background:#fff;border:1px solid #a89ac9;border-radius:10px;padding:.6em .8em;cursor:pointer}button:disabled{opacity:.42;cursor:default}#next{background:#4e36a1;color:white}button:focus-visible,select:focus-visible{outline:3px solid #704dd9;outline-offset:3px}progress{width:120px;accent-color:#6246b4}#count{font-variant-numeric:tabular-nums}@media(max-height:700px){article{padding:24px}.steps{margin:12px 0}}
+@media(max-width:600px){
+body{min-height:100svh;grid-template-rows:auto 1fr auto}
+header,footer{padding:10px 12px}
+header{font-size:.875rem}
+header progress{width:62px}
+main{width:calc(100% - 24px);margin:8px auto 16px}
+article{padding:20px;border-radius:22px}
+footer{position:sticky;bottom:0;background:#f2efff;border-top:1px solid #ded5f7;padding-bottom:max(10px,env(safe-area-inset-bottom));z-index:2}
+footer div{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+footer button,footer select{padding:.5em .35em;min-height:44px;font-size:.95rem;min-width:0}
+}
+
+body{background:radial-gradient(ellipse at 12% 0%,#dcd5ff 0,transparent 52%),#f7f5ff}
+article{--ink:#463086;--note:#ffed9c;--wash:#efebff;border:1px solid #d5c9f7;box-shadow:0 12px 0 #e0d7fa,0 24px 60px #44308718}
+article[data-stage="1"]{--wash:#e1f8f2}
+article[data-stage="2"]{--wash:#fff0df}
+.slide-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 28px;align-items:center}
+h1{margin-bottom:.22em;text-wrap:balance}
+.slide-top .prompt{margin:0;max-width:38ch}
+.price{margin:0;padding:.3em .65em .4em;background:var(--ink);color:#fff;border-radius:20px 20px 20px 4px;transform:rotate(3deg);box-shadow:0 7px 0 var(--wash);font-size:clamp(2rem,6.5vw,5.25rem);font-weight:850;letter-spacing:-.06em;line-height:1;text-align:center;white-space:nowrap}
+.price small{display:block;font-size:.23em;letter-spacing:.04em;margin-top:.5em;line-height:1.2}
+.steps{padding:10px 0;gap:14px;margin:17px 0 12px}
+.steps span{border-radius:4px 8px 8px 8px;padding:.55em .85em;box-shadow:0 5px 0 #322b4722}
+.steps .increase{background:#c9f9e3;color:#0c503a}
+.steps .decrease{background:#ffd9e2;color:#772743}
+.steps .missing{background:#ffe9a3;color:#604412}
+.task{max-width:none;padding:.55em .75em;background:var(--wash);border-radius:16px;margin:.45em 0;line-height:1.25}
+.boardwork{color:var(--ink);font-weight:650}
+#hint,#hintTwo{background:#fff1b9}
+#answer{background:#def6e9}
+@media (prefers-reduced-motion:no-preference){
+ .enter .steps span{animation:note-in .38s cubic-bezier(.15,.85,.25,1.15) both;animation-delay:calc(var(--step) * 90ms + 100ms)}
+ @keyframes note-in{from{opacity:0;translate:0 -16px}to{opacity:1;translate:0 0}}
+}
+@media(max-width:600px){
+ .slide-top{grid-template-columns:minmax(0,1fr) auto;column-gap:12px}
+ .price{border-radius:12px 12px 12px 3px;padding:.35em .45em;font-size:clamp(1.65rem,7.5vw,2.7rem)}
+ .price small{font-size:.3em}
+ .steps{gap:9px;padding:4px 0;margin:13px 0}
+ .steps span{font-size:1.05rem}
+}
+@media(max-width:365px){.slide-top{grid-template-columns:1fr}.price{justify-self:start}}
+
+body{font-family:ui-rounded,"Nunito","Trebuchet MS",system-ui,sans-serif;background:radial-gradient(circle at 8% 10%,#c9efff 0,transparent 32%),radial-gradient(circle at 95% 25%,#ffe0ec 0,transparent 34%),radial-gradient(circle at 40% 105%,#fff0b8 0,transparent 40%),#fbfbff}
+article{--ink:#4b3fb5;--wash:#eeebff;border:3px solid #fff;box-shadow:0 0 0 2px var(--wash),0 22px 50px #3b35701f}
+article[data-stage="1"]{--ink:#08736a;--wash:#ddf7f0}article[data-stage="2"]{--ink:#b3401f;--wash:#ffeadf}
+article::before{content:"";position:absolute;inset:0 0 auto;height:10px;background:linear-gradient(90deg,#6c5ce7,#2ec4b6,#ffd166,#ff6b8b)}
+.slide-top{grid-template-columns:minmax(0,1fr) minmax(200px,300px)}
+.level{display:inline-block;margin:0 0 12px;padding:.25em .8em;border-radius:99px;background:var(--wash);color:var(--ink);font-weight:800}
+.visual{position:relative;padding-bottom:26px}.visual svg{display:block;width:100%;height:auto}
+.price{position:absolute;right:0;bottom:0;font-size:clamp(1.7rem,3.6vw,2.8rem);border:3px solid #fff;border-radius:16px}
+.steps{align-items:center}.steps span{border-radius:99px}
+.steps span+span::before{content:"then ";font-size:.65em;font-weight:600;opacity:.7}
+.task{border-left:8px solid var(--ink)}.boardwork{border:2px dashed var(--ink);border-radius:14px;padding:.6em .8em}
+button,select{border:2px solid #d8d2f5;border-radius:99px;box-shadow:0 3px 0 #d8d2f5}
+button:not(:disabled):active{translate:0 3px;box-shadow:none}
+#next{background:#4b3fb5;border-color:#4b3fb5}#showAnswer{background:#d5f5e6;border-color:#8fdcbc}
+#answer{border:3px solid #2ea877;font-weight:750}
+@media(max-width:600px){.slide-top{grid-template-columns:1fr}.visual{width:min(230px,80%);margin:auto}.price{position:absolute;justify-self:auto}}
+</style>
+<header><span>BTC · VWO 1 · CHAPTER 4</span><div><span id="count"></span> <progress id="progress" aria-label="Lesson progress"></progress></div><button id="full">Full screen</button></header>
+<main>
+<article id="card" aria-live="polite">
+<div class="slide-top"><div><p class="level" id="level"></p><h1 id="title"></h1><p class="prompt" id="context"></p></div><div class="visual"><svg id="art" viewBox="0 0 200 160" role="img"></svg><p class="price" id="price" aria-hidden="true"><span></span><small></small></p></div></div><div class="steps" id="steps"></div><p class="prompt task" id="task"></p><p class="boardwork" id="boardwork"></p>
+<aside id="hint" hidden><p></p></aside><aside id="hintTwo" hidden><p></p></aside><aside id="answer" hidden><p></p></aside>
+</article>
+</main>
+<footer><div><button id="prev">Back</button><select id="jump" aria-label="Choose a task"></select><button id="next">Next</button></div><div><button id="showHint" aria-controls="hint" aria-expanded="false">Hint 1</button><button id="showHintTwo" aria-controls="hintTwo" aria-expanded="false" disabled>Hint 2</button><button id="showAnswer" aria-controls="answer" aria-expanded="false">Answer</button></div></footer>
+<script>
+const slides = [
+[0,"One move","A hoodie costs €40. The price goes up by 10%.",["↑ 10%"],"What single number do you multiply €40 by? Find the new price.","Start with 100% of the original price.","100% + 10% = 110%. Factor 1.10. €40 × 1.10 = €44."],
+[0,"Price drop","A backpack costs €60 before a sale.",["↓ 25%"],"Write the multiplication factor and find the sale price.","What percentage of the original price is left?","75% remains. €60 × 0.75 = €45."],
+[0,"A small increase","An annual pass costs €200. Its price goes up by 2.5%.",["↑ 2.5%"],"Write the multiplication factor and find the new price.","What percentage represents the new price? Think about where the extra 2.5% goes.","€200 × 1.025 = €205."],
+[1,"Up, then down","A pair of trainers costs €80 before two price changes.",["↑ 25%","↓ 10%"],"Write the two factors, combine them, and find the final price.","The discount applies to the price after the increase.","1.25 × 0.90 = 1.125. €80 × 1.125 = €90."],
+[1,"Down, then up","A speaker costs €150 before two price changes.",["↓ 20%","↑ 15%"],"Find the overall factor and the final price. Is it cheaper than at the start?","Compare the product of the factors with 1.","0.80 × 1.15 = 0.92. €150 × 0.92 = €138, which is 8% cheaper."],
+[1,"Back to the start?","A jacket costs €100. A shop changes its price twice.",["↑ 20%","↓ 20%"],"Does the price return to €100? Use the overall factor to explain.","The second change is based on the updated price.","1.20 × 0.80 = 0.96. The final price is €96. The overall decrease is 4%."],
+[2,"Three changes","A bike costs €250 before three price changes.",["↓ 20%","↑ 10%","↓ 15%"],"Find one factor for all three changes, the final price and the overall percentage change.","First multiply the three factors. Then compare the result with 1.","0.80 × 1.10 × 0.85 = 0.748. €250 × 0.748 = €187. The price fell by 25.2%."],
+[2,"Two shops","Both shops start with a price of €200.",["A · ↑25%, ↓20%, ↓10%","B · ↓25%, ↑20%, ↑10%"],"Which shop is cheaper at the end, and by how much? Use one factor per shop.","Compare the overall factors. The starting prices are equal.","A: 1.25 × 0.80 × 0.90 = 0.90 → €180. B: 0.75 × 1.20 × 1.10 = 0.99 → €198. A is €18 cheaper."],
+[2,"Find the missing move","A desk starts at €240. After three changes, it costs €189.",["↓ 25%","↑ 20%","?"],"Find the missing multiplication factor. Was it an increase or a decrease? By what percentage?","What fraction of the original price is left after all three changes?","The missing factor is (189 ÷ 240) ÷ (0.75 × 1.20) = 0.7875 ÷ 0.90 = 0.875. The final change was a decrease of 12.5%."],
+[2,"Same finish?","A game console starts at €400. Two shops apply the same three changes in different orders.",["A · ↑20%, ↓25%, ↑10%","B · ↑10%, ↑20%, ↓25%"],"Do they end at the same price? Explain using the factors, then find the price.","What happens to a product when you rearrange its factors?","Both products are 1.20 × 0.75 × 1.10 = 0.99. Multiplication order does not change the product. Both prices are €396."],
+[1,"Before the price rise","After a price increase, a pair of headphones costs €78.",["↑ 20%"],"What was the price before the increase?","Which price represents 100%: the old price or €78?","The factor is 1.20. Old price × 1.20 = €78, so the old price was €78 ÷ 1.20 = €65."],
+[1,"Before the sale","After a discount, a coat costs €54.",["↓ 40%"],"What did the coat cost before the discount?","Is the original price higher or lower than €54?","The factor is 0.60. Old price × 0.60 = €54, so the old price was €54 ÷ 0.60 = €90."],
+[2,"Work backwards","A bike costs €594 after three price changes.",["↑ 20%","↓ 25%","↑ 10%"],"What was the price before any of the changes?","Can you replace the three changes with one multiplication factor?","1.20 × 0.75 × 1.10 = 0.99. The original price was €594 ÷ 0.99 = €600."],
+[2,"Up overall or down?","A shop changes its lamp price three times. The starting price is unknown.",["↓ 20%","↑ 30%","↑ 5%"],"Find the overall percentage change. State whether the price increased or decreased.","If the combined factor is greater than 1, what does that tell you about the price?","0.80 × 1.30 × 1.05 = 1.092. The final price is 109.2% of the starting price, so it rose by 9.2%."],
+[2,"Two prices, one percentage","A desk originally cost €480. After several increases and decreases, it costs €441.60.",[],"Calculate the overall multiplication factor and the overall percentage change.","Which of the two prices represents 100%?","€441.60 ÷ €480 = 0.92. The final price is 92% of the original price, so it fell by 8%."],
+[2,"Exit ticket","A ticket starts at €300. Its price changes three times.",["↑ 20%","↓ 25%","↑ 5%"],"Individually write the overall factor, final price and overall percentage change.","A factor below 1 tells you how much of the original price remains.","1.20 × 0.75 × 1.05 = 0.945. €300 × 0.945 = €283.50. The price fell by 5.5%."]
+];
+const secondHints = [
+  "Add 10 to 100. Divide the resulting percentage by 100 to get the factor.",
+  "Subtract 25 from 100. Divide the percentage left by 100 to get the factor.",
+  "Write (100 + 2.5) ÷ 100. Work out the decimal before multiplying by €200.",
+  "Calculate (100 + 25) ÷ 100 and (100 − 10) ÷ 100. Multiply those factors.",
+  "Use (100 − 20) ÷ 100 and (100 + 15) ÷ 100. What does their product tell you?",
+  "Try (100 + 20) ÷ 100 × (100 − 20) ÷ 100. Each factor acts on the price at that moment.",
+  "Write each percentage left or reached as a decimal. Multiply all three, then subtract the product from 1 to find the decrease as a decimal.",
+  "Write a product of three factors for each shop. Multiply the difference between the two products by €200.",
+  "The overall factor is 189 ÷ 240. Divide it by the product of the two factors you calculated from the arrows.",
+  "Calculate the three factors for shop A. Shop B multiplies the same factors in a different order.",
+  "Write old price × factor = €78. Which operation undoes multiplication by the factor?",
+  "Find the percentage that remains, divide it by 100, then use €54 ÷ factor.",
+  "Calculate the product of the three factors. Divide €594 by that product.",
+  "Multiply the three factors. Multiply the result by 100 to get the final price as a percentage of the start, then compare with 100%.",
+  "Divide the final price by the starting price. Multiply the factor by 100 and compare with 100%.",
+  "Calculate the three factors and multiply them. The distance from 1 gives the overall change as a decimal."
+];
+const R=(x,y,w,h,f,r=8)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`;
+const C=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+const P=(d,f,s="none",w=7)=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const K="#35335c";
+const art={
+hoodie:P("M75 30L40 50 22 105l22 9 16-35v66h80V79l16 35 22-9-18-55-35-20z","#7c6cf0")+P("M75 32c0-30 50-30 50 0-8 22-42 22-50 0z","#5b4bd1")+P("M75 112h50l8 24H67z","#5b4bd1")+P("M90 52v26M110 52v26","none","#fff",4),
+backpack:P("M78 40c0-30 44-30 44 0","none",K)+R(50,35,100,112,"#ff7a59",34)+R(66,88,68,48,"#ffb199",14)+P("M74 100h52","none",K,5)+R(38,75,14,55,"#d9573a")+R(148,75,14,55,"#d9573a"),
+pass:R(30,35,140,95,"#2ec4b6",14)+R(30,52,140,18,K,0)+C(62,100,17,"#fff")+P("M92 92h60M92 110h42","none","#fff")+P("M140 22l5 12 13 1-10 8 3 13-11-7-11 7 3-13-10-8 13-1z","#ffd166"),
+trainers:P("M30 70l35-5c15 30 45 30 62 40 40 5 50 12 48 30H30z","#ff6b8b")+R(28,128,150,16,K)+P("M80 87l18-13M95 98l18-13M112 105l15-12","none","#fff",5)+P("M45 108h40","none","#fff"),
+speaker:R(58,12,84,138,K,18)+C(100,48,18,"#8d8ab8")+C(100,108,31,"#2ec4b6")+C(100,108,13,"#fff")+P("M38 60q-18 24 0 48M162 60q18 24 0 48","none","#ff6b8b"),
+jacket:P("M72 22L42 38 24 130l24 6 14-60v72h76V76l14 60 24-6-18-92-30-16-28 26z","#3a86d8")+P("M72 22l28 26 28-26M100 48v100","none","#fff",5)+P("M72 108h16M112 108h16","none",K),
+bike:P("M50 115l35-50h45l20 50M85 65l20 50-55 0M105 115l25-50-6-22h18M74 56h24","none","#ff6b8b")+[50,150].map(x=>`<circle cx="${x}" cy="115" r="32" fill="none" stroke="${K}" stroke-width="8"/>`).join("")+C(105,115,9,"#ffd166"),
+shops:[15,108].map((x,i)=>R(x,62,77,85,i?"#ffe3a3":"#cdeeff")+P(`M${x-4} 65l12-32h61l12 32z`,i?"#ff6b8b":"#6c5ce7")+R(x+28,103,23,44,K,3)+`<text x="${x+38}" y="90" text-anchor="middle" font-size="22" font-weight="800" fill="${K}">${"AB"[i]}</text>`).join(""),
+desk:R(20,75,160,16,"#c7824a",5)+P("M35 91v55M165 91v55","none","#8a5530",10)+R(115,91,45,38,"#dc9b63",4)+P("M130 108h16","none",K,5)+R(48,30,62,40,K,5)+R(53,35,52,30,"#9fe3ff",2)+R(130,55,18,20,"#2ec4b6",4),
+console:P("M55 45h90c35 0 50 95 22 98-17 2-25-30-42-30H75c-17 0-25 32-42 30C5 140 20 45 55 45z","#6c5ce7")+P("M55 70v30M40 85h30","none","#fff",10)+C(142,72,8,"#ffd166")+C(158,88,8,"#ff6b8b")+C(126,88,8,"#2ec4b6"),
+phones:P("M42 100V80c0-78 116-78 116 0v20","none",K,11)+R(28,84,36,60,"#ff7a59",16)+R(136,84,36,60,"#ff7a59",16),
+coat:P("M72 18L48 34 25 120l22 8 15-55-8 79h92l-8-79 15 55 22-8-23-86-24-16-28 25z","#d65d7a")+P("M72 18l28 70 28-70","none","#fff")+P("M58 98h84","none",K,9)+C(100,118,5,"#fff")+C(100,136,5,"#fff"),
+lamp:P("M62 75l20-55h45l20 55z","#ffd166")+P("M104 75v65","none",K,9)+R(65,135,78,13,K)+P("M62 92l-15 14M104 90v4M147 92l15 14","none","#ffb703"),
+ticket:P("M22 45h156v25c-20 0-20 30 0 30v25H22v-25c20 0 20-30 0-30z","#ffd166")+P("M132 52v66","none",K,3).replace('/>',' stroke-dasharray="6 7"/>')+P("M80 62l7 15 17 2-13 11 4 17-15-9-15 9 4-17-13-11 17-2z","#ff6b8b")
+};
+const pictures=["hoodie","backpack","pass","trainers","speaker","jacket","bike","shops","desk","console","phones","coat","bike","lamp","desk","ticket"];
+const levels=["★ Warm-up","★★ Two changes","★★★ Challenge"];
+const get = id => document.getElementById(id);
+const card = get("card");
+const jump = get("jump");
+let index = 0;
+slides.forEach((slide, i) => jump.add(new Option((i + 1) + " · " + slide[1], i)));
+function reveal(id, button, visible) {
+  get(id).hidden = !visible;
+  get(button).setAttribute("aria-expanded", visible);
+}
+function display(position) {
+  index = Math.max(0, Math.min(slides.length - 1, position));
+  const [stage, title, context, steps, task, hint, answer] = slides[index];
+  card.dataset.stage = stage;
+  get("title").textContent = title;
+  get("level").textContent = levels[stage];
+  get("art").innerHTML = `<ellipse cx="100" cy="150" rx="90" ry="9" fill="#35335c18"/>` + art[pictures[index]];
+  get("art").setAttribute("aria-label", pictures[index]);
+  get("context").textContent = context;
+  const price = get("price");
+  const amount = context.match(/€[\d,.]+(?=[.,]?\s|$)/)?.[0].replace(/[.,]$/, "");
+  price.hidden = !amount;
+  if (amount) {
+    price.firstElementChild.textContent = amount;
+    price.lastElementChild.textContent = index === 8 || (index >= 10 && index <= 12)
+      ? "Final price" : "Starting price";
+  }
+  get("steps").style.display = steps.length ? "" : "none";
+  get("steps").replaceChildren(...steps.map((label, stepIndex) => {
+    const step = document.createElement("span");
+    step.textContent = label;
+    step.style.setProperty("--step", stepIndex);
+    if (label.startsWith("↑")) step.className = "increase";
+    if (label.startsWith("↓")) step.className = "decrease";
+    if (label === "?") step.className = "missing";
+    return step;
+  }));
+  get("task").textContent = task;
+  get("boardwork").textContent = index < 3
+    ? "On your board · Show how you turn the percentage change into a multiplication factor."
+    : index === 8
+      ? "On your board · Calculate the two known factors and show how you find the missing factor."
+      : index >= 10 && index <= 12
+        ? "On your board · Calculate the factor for each change. Show how you use the factor or product to work back to the original price."
+        : index === 14
+          ? "On your board · Show how you use the two prices to calculate the overall factor, then turn it into a percentage change."
+          : "On your board · Calculate each factor from its percentage change, then multiply the factors to find the overall factor.";
+  get("hint").firstElementChild.textContent = "Hint 1 · " + hint;
+  get("hintTwo").firstElementChild.textContent = "Hint 2 · " + secondHints[index];
+  get("answer").firstElementChild.textContent = answer;
+  reveal("hint", "showHint", false);
+  reveal("hintTwo", "showHintTwo", false);
+  get("showHintTwo").disabled = true;
+  reveal("answer", "showAnswer", false);
+  get("count").textContent = (index + 1) + " / " + slides.length;
+  get("progress").max = slides.length;
+  get("progress").value = index + 1;
+  get("prev").disabled = index === 0;
+  get("next").disabled = index === slides.length - 1;
+  jump.value = index;
+  if (matchMedia("(max-width: 600px)").matches) window.scrollTo(0, 0);
+  card.classList.remove("enter");
+  void card.offsetWidth;
+  card.classList.add("enter");
+}
+get("prev").onclick = () => display(index - 1);
+get("next").onclick = () => display(index + 1);
+jump.onchange = () => display(Number(jump.value));
+get("showHint").onclick = () => {
+  const opening = get("hint").hidden;
+  reveal("hint", "showHint", opening);
+  get("showHintTwo").disabled = !opening;
+  if (!opening) reveal("hintTwo", "showHintTwo", false);
+};
+get("showHintTwo").onclick = () => reveal("hintTwo", "showHintTwo", get("hintTwo").hidden);
+get("showAnswer").onclick = () => reveal("answer", "showAnswer", get("answer").hidden);
+const full = get("full");
+full.hidden = !document.fullscreenEnabled;
+full.onclick = async () => {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  } catch {
+    full.hidden = true;
+  }
+};
+document.addEventListener("fullscreenchange", () => {
+  full.textContent = document.fullscreenElement ? "Exit full screen" : "Full screen";
+});
+document.addEventListener("keydown", event => {
+  if (event.target === jump || event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.key === "ArrowRight" && index < slides.length - 1) display(index + 1);
+  if (event.key === "ArrowLeft" && index > 0) display(index - 1);
+});
+display(0);
+</script>
+</html>
