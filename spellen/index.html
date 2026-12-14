@@ -9,30 +9,29 @@
 *{box-sizing:border-box}body{margin:0;background:#f8f6fc;color:#292344;font:1rem/1.55 system-ui,sans-serif}
 header,main{padding:clamp(1.15rem,4vw,2.4rem);max-width:67rem;margin:auto}
 header a{color:#482a72;font-weight:750}h1{font-size:clamp(2.4rem,8vw,5.25rem);line-height:1;margin:.75rem 0 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1.15rem}
-.card{display:flex;flex-direction:column;overflow:hidden;background:white;border:1px solid #dcd0ee;border-radius:22px;box-shadow:0 6px 0 #e7dff0;color:inherit;text-decoration:none}
-.cover{min-height:8rem;display:grid;place-items:center;background:var(--cover);color:var(--ink);font-weight:900;font-size:clamp(2rem,7vw,3.8rem);letter-spacing:.13em}
-.numbers{background:radial-gradient(circle at 24% 38%,#fff5cf 0 11%,transparent 11.6%),radial-gradient(circle at 63% 65%,#efe2ff 0 10%,transparent 10.6%),var(--cover)}
-.rail{display:flex;align-items:center;width:67%;justify-content:space-between;background:linear-gradient(var(--ink),var(--ink)) center/100% 6px no-repeat}.rail i{width:24px;height:24px;border:5px solid var(--ink);background:white;border-radius:50%}
-.copy{display:grid;gap:.45rem;padding:1.15rem}.copy h2,.copy p{margin:0}.level,.play{font-weight:800;color:var(--ink)}
-.play{margin-top:.35rem}a:focus-visible{outline:3px solid #55247a;outline-offset:4px}a:hover .play{text-decoration:underline}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:.8rem}
+.card{display:grid;grid-template-columns:clamp(5.2rem,18vw,7.3rem) minmax(0,1fr);align-items:stretch;overflow:hidden;background:white;border:1px solid #dcd0ee;border-radius:17px;box-shadow:0 3px 0 #e7dff0;color:inherit;text-decoration:none}
+.game-picture{width:100%;height:100%;min-height:5.5rem;max-height:8.25rem;object-fit:cover;display:block;background:var(--cover)}
+.copy{align-self:center;display:grid;gap:.22rem;padding:.65rem .75rem}.copy h2,.copy p{margin:0}.copy h2{font-size:clamp(1rem,2.4vw,1.18rem);line-height:1.2}.copy p{font-size:.875rem;line-height:1.35;color:#504863}.level{font-size:.77rem;line-height:1.2;font-weight:800;color:#574278}
+#engelse-spellen{margin-top:1.6rem;scroll-margin-top:1rem}
+a:focus-visible{outline:3px solid #55247a;outline-offset:3px}a:hover .copy h2{text-decoration:underline}
 </style>
 </head>
 <body>
 <header><a href="/">← Terug naar Wiznova</a><h1>Wiskundespellen</h1></header>
 <main><div class="grid">
-<a class="card" href="/getallenlab/" style="--cover:#ffdda0;--ink:#713c17"><div class="cover numbers" aria-hidden="true">+ × −</div><div class="copy"><span class="level">Groep 8</span><h2>Getallenlab</h2><p>Gooi de dobbelsteen en reken je een weg over het bord.</p><span class="play">Naar Getallenlab →</span></div></a>
-<a class="card" href="/wiznova/HAVO2-H3-metrolijn.html" style="--cover:#bce9dd;--ink:#145447"><div class="cover" aria-hidden="true"><div class="rail"><i></i><i></i><i></i><i></i></div></div><div class="copy"><span class="level">HAVO 2 · Hoofdstuk 3</span><h2>Metrolijn 3</h2><p>Oefen lineaire formules terwijl je de metrolijn aflegt.</p><span class="play">Stap in de metro →</span></div></a>
-<a class="card" href="/inspector-meridian/" style="--cover:#f2d5bf;--ink:#742e2f"><div class="cover" aria-hidden="true">Inspector Meridian</div><div class="copy"><span class="level">VWO 4</span><h2>Inspector Meridian</h2><p>Kraak acht aanwijzingen in Villa Meridian.</p><span class="play">Open het spel →</span></div></a>
-<a class="card" href="/dossier-middernacht/" style="--cover:#293e53;--ink:#ffe2a3"><div class="cover" aria-hidden="true">Dossier Middernacht</div><div class="copy"><span class="level">VWO 4</span><h2>Dossier Middernacht</h2><p>Los zestien opgaven op en open de verklaringen.</p><span class="play">Open het spel →</span></div></a>
-<a class="card" href="/spellen/wizdoku-xl.html" style="--cover:#e4dcff;--ink:#473581"><div class="cover" aria-hidden="true">√ π a²</div><div class="copy"><span class="level">Logische puzzel</span><h2>Wizdoku XL</h2><p>Los puzzels op die uitgroeien tot een bord van 12 bij 12.</p><span class="play">Open het spel →</span></div></a>
+<a class="card" href="/spellen/wizdoku-xl.html" style="--cover:#e4dcff;--ink:#473581"><img class="game-picture" src="/assets/game-wizdoku.webp" width="360" height="360" alt="" loading="lazy" decoding="async"><div class="copy"><span class="level">Logische puzzel</span><h2>Wizdoku XL</h2><p>Los puzzels op die uitgroeien tot een bord van 12 bij 12.</p></div></a>
+<a class="card" href="/getallenlab/" style="--cover:#ffdda0;--ink:#713c17"><img class="game-picture" src="/assets/game-getallenlab.webp" width="360" height="360" alt="" loading="lazy" decoding="async"><div class="copy"><span class="level">Groep 8</span><h2>Getallenlab</h2><p>Gooi de dobbelsteen en reken je een weg over het bord.</p></div></a>
+<a class="card" href="/wiznova/HAVO2-H3-metrolijn.html" style="--cover:#bce9dd;--ink:#145447"><img class="game-picture" src="/assets/game-metrolijn.webp" width="360" height="360" alt="" loading="lazy" decoding="async"><div class="copy"><span class="level">HAVO 2 · Hoofdstuk 3</span><h2>Metrolijn 3</h2><p>Oefen lineaire formules terwijl je de metrolijn aflegt.</p></div></a>
+<a class="card" href="/inspector-meridian/" style="--cover:#f2d5bf;--ink:#742e2f"><img class="game-picture" src="/assets/game-inspector-meridian.webp" width="360" height="360" alt="" loading="lazy" decoding="async"><div class="copy"><span class="level">VWO 4</span><h2>Inspector Meridian</h2><p>Kraak acht aanwijzingen in Villa Meridian.</p></div></a>
+<a class="card" href="/dossier-middernacht/" style="--cover:#293e53;--ink:#ffe2a3"><img class="game-picture" src="/assets/game-dossier-middernacht.webp" width="360" height="360" alt="" loading="lazy" decoding="async"><div class="copy"><span class="level">VWO 4</span><h2>Dossier Middernacht</h2><p>Los zestien opgaven op en open de verklaringen.</p></div></a>
 </div>
 <section id="engelse-spellen" aria-labelledby="engelse-titel"><h2 id="engelse-titel" lang="en">English Maths Games</h2>
 <div class="grid">
-<a class="card" href="/signal-crew/" style="--cover:#c3efdf;--ink:#174b62"><div class="cover" aria-hidden="true">Signal Crew</div><div class="copy"><span class="level">TVWO 1 · Chapter 4</span><h2>Signal Crew · Rescue at Tidewatch</h2><p>Deel radiosignalen en kies samen een reddingsroute. Zonder rekenmachine.</p><span class="play">Open het spel →</span></div></a>
-<a class="card" href="/spellen/the-observatory-affair/" style="--cover:#f4dfbe;--ink:#614655"><div class="cover" aria-hidden="true">Ashwick House</div><div class="copy"><span class="level">TVWO 1 · §4.1–4.3</span><h2>The Observatory Affair</h2><p>Los 18 Engelse opgaven op en ontrafel het mysterie.</p><span class="play">Open het spel →</span></div></a>
-<a class="card" href="/ganzenbord/" style="--cover:#fff0b8;--ink:#65450f"><div class="cover" aria-hidden="true">Ganzenbord</div><div class="copy"><span class="level">TVWO 1 · Chapter 3</span><h2>Goose Game</h2><p>Oefen hoofdstuk 3 met een klassikaal bordspel.</p><span class="play">Open het spel →</span></div></a>
-<a class="card" href="/en/CodeRace.html" style="--cover:#d6e5ff;--ink:#304c83"><div class="cover" aria-hidden="true">Code Race</div><div class="copy"><span class="level">TVWO 1 · Chapter 3</span><h2>Code Race</h2><p>Kraak de code met je team.</p><span class="play">Open het spel →</span></div></a>
+<a class="card" href="/signal-crew/" style="--cover:#c3efdf;--ink:#174b62"><img class="game-picture" src="/assets/game-signal-crew.webp" width="360" height="360" alt="" loading="lazy" decoding="async"><div class="copy"><span class="level">TVWO 1 · Chapter 4</span><h2>Signal Crew · Rescue at Tidewatch</h2><p>Deel radiosignalen en kies samen een reddingsroute. Zonder rekenmachine.</p></div></a>
+<a class="card" href="/spellen/the-observatory-affair/" style="--cover:#f4dfbe;--ink:#614655"><img class="game-picture" src="/assets/game-observatory.webp" width="360" height="360" alt="" loading="lazy" decoding="async"><div class="copy"><span class="level">TVWO 1 · §4.1–4.3</span><h2>The Observatory Affair</h2><p>Los 18 Engelse opgaven op en ontrafel het mysterie.</p></div></a>
+<a class="card" href="/ganzenbord/" style="--cover:#fff0b8;--ink:#65450f"><img class="game-picture" src="/assets/game-goose-game.webp" width="360" height="360" alt="" loading="lazy" decoding="async"><div class="copy"><span class="level">TVWO 1 · Chapter 3</span><h2>Goose Game</h2><p>Oefen hoofdstuk 3 met een klassikaal bordspel.</p></div></a>
+<a class="card" href="/en/CodeRace.html" style="--cover:#d6e5ff;--ink:#304c83"><img class="game-picture" src="/assets/game-code-race.webp" width="360" height="360" alt="" loading="lazy" decoding="async"><div class="copy"><span class="level">TVWO 1 · Chapter 3</span><h2>Code Race</h2><p>Kraak de code met je team.</p></div></a>
 </div></section>
 </main>
 </body></html>
