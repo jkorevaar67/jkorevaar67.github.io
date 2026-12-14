@@ -107,7 +107,7 @@ main{width:min(1120px,100% - 20px);margin:8px auto 24px}
 .wiz-focus .result-medal{width:31px;height:31px;font-size:1.15rem}
 #figure-quiz{max-height:calc(100dvh - 24px);overflow:auto;width:min(34rem,calc(100% - 24px));padding:clamp(14px,4vw,24px)}
 #figure-quiz h2,#figure-quiz p{margin:0 0 .65rem}
-#figure-quiz-image{width:96px;height:96px;object-fit:contain;background:#f2ecff;border-radius:10px}
+#figure-quiz-image{width:clamp(96px,29vw,140px);height:clamp(96px,29vw,140px);object-fit:contain;background:#f2ecff;border-radius:10px}
 #figure-quiz-choices{display:grid;gap:8px;margin-bottom:10px}
 #figure-quiz-choices button{font:inherit;text-align:left;min-height:44px;padding:8px 12px;border:1px solid #bcacd9;border-radius:10px;background:#fff;color:#2e2350;cursor:pointer}
 #figure-quiz-choices button:disabled{background:#fbe8ed;color:#6b3b4e;cursor:default}
@@ -677,330 +677,60 @@ let figureQuizPassed = false;
 figureQuiz.addEventListener('cancel', event => event.preventDefault());
 
 const figureQuestions = [
-  [
-    "Waar staat het kleine vierkantje in de driehoek?",
-    "In een hoek",
-    "Midden op een zijde",
-    "Buiten de driehoek"
-  ],
-  [
-    "Welk teken staat in de cirkel?",
-    "π",
-    "√",
-    "∞"
-  ],
-  [
-    "Welke kant opent de kromme?",
-    "Naar boven",
-    "Naar beneden",
-    "Naar rechts"
-  ],
-  [
-    "Welke letter staat onder het wortelteken?",
-    "a",
-    "b",
-    "x"
-  ],
-  [
-    "Hoeveel hoeken zijn in de driehoek met een boogje aangegeven?",
-    "2",
-    "3",
-    "1"
-  ],
-  [
-    "Hoe loopt de stippellijn tussen de twee helften?",
-    "Verticaal",
-    "Horizontaal",
-    "Schuin"
-  ],
-  [
-    "Hoeveel driehoeken zijn getekend?",
-    "2",
-    "1",
-    "3"
-  ],
-  [
-    "Hoeveel ribben komen samen in het hoekpunt midden op de voorkant?",
-    "3",
-    "2",
-    "4"
-  ],
-  [
-    "Welk getal staat rechtsonder?",
-    "8",
-    "5",
-    "3"
-  ],
-  [
-    "Waar kruist de golf de horizontale lijn tussen de uiteinden?",
-    "In het midden",
-    "Links van het midden",
-    "Rechts van het midden"
-  ],
-  [
-    "Hoeveel zijden hebben een klein streepje?",
-    "3",
-    "2",
-    "1"
-  ],
-  [
-    "Waar staat de stip ten opzichte van het snijpunt van de assen?",
-    "Rechtsboven",
-    "Linksboven",
-    "Rechtsonder"
-  ],
-  [
-    "Welk getal staat onder de breukstreep?",
-    "4",
-    "3",
-    "7"
-  ],
-  [
-    "Welke kant gaat de rechte lijn op als je van links naar rechts kijkt?",
-    "Omhoog",
-    "Omlaag",
-    "Horizontaal"
-  ],
-  [
-    "Welke horizontale zijde is langer?",
-    "De onderste",
-    "De bovenste",
-    "Ze zijn even lang"
-  ],
-  [
-    "Hoeveel stippen staan er op de dobbelsteen?",
-    "5",
-    "4",
-    "6"
-  ],
-  [
-    "Welk getal staat in het vierkant?",
-    "1",
-    "2",
-    "4"
-  ],
-  [
-    "Hoeveel cirkels overlappen elkaar?",
-    "2",
-    "1",
-    "3"
-  ],
-  [
-    "Op welk cijfer lijkt het teken als je het een kwartslag draait?",
-    "8",
-    "3",
-    "0"
-  ],
-  [
-    "Welke vorm heeft de buitenrand van de getekende piramide?",
-    "Een vierhoek",
-    "Een driehoek",
-    "Een vijfhoek"
-  ],
-  [
-    "Hoeveel rechte lijnstukken staan binnen de ellips?",
-    "2",
-    "1",
-    "3"
-  ],
-  [
-    "Hoeveel hoeken heeft de buitenrand?",
-    "5",
-    "4",
-    "6"
-  ],
-  [
-    "Hoeveel hoeken heeft de buitenrand?",
-    "6",
-    "5",
-    "8"
-  ],
-  [
-    "Hoe lopen de twee lijnen binnen de ruit?",
-    "Horizontaal en verticaal",
-    "Allebei horizontaal",
-    "Allebei schuin"
-  ],
-  [
-    "Hoe loopt de lijn binnen het parallellogram?",
-    "Verticaal",
-    "Horizontaal",
-    "Schuin"
-  ],
-  [
-    "Welke vorm heeft de bovenrand in de tekening?",
-    "Een ovaal",
-    "Een driehoek",
-    "Een rechthoek"
-  ],
-  [
-    "Waar zit de punt van de kegel?",
-    "Bovenaan",
-    "Linksonder",
-    "Rechtsonder"
-  ],
-  [
-    "Welke vorm staat binnen de ronde buitenrand?",
-    "Een ovaal",
-    "Een driehoek",
-    "Een vierkant"
-  ],
-  [
-    "Welke vorm heeft de buitenrand?",
-    "Een driehoek",
-    "Een vierhoek",
-    "Een vijfhoek"
-  ],
-  [
-    "Hoeveel hoeken heeft de buitenrand?",
-    "4",
-    "3",
-    "6"
-  ],
-  [
-    "Aan welke kant van de lijn staat de pijlpunt?",
-    "Rechts",
-    "Links",
-    "Aan beide kanten"
-  ],
-  [
-    "Welke staaf is het hoogst?",
-    "De middelste",
-    "De linker",
-    "De rechter"
-  ],
-  [
-    "Hoeveel losse stippen staan in de grafiek?",
-    "6",
-    "5",
-    "7"
-  ],
-  [
-    "Hoeveel verticale streepjes staan binnen de rechthoek?",
-    "1",
-    "2",
-    "3"
-  ],
-  [
-    "Hoeveel uiteinden heeft het diagram aan de rechterkant?",
-    "4",
-    "2",
-    "3"
-  ],
-  [
-    "In hoeveel stukken verdelen de lijnen de cirkel?",
-    "3",
-    "2",
-    "4"
-  ],
-  [
-    "Welk getal staat boven de streep?",
-    "13",
-    "31",
-    "17"
-  ],
-  [
-    "Welk cijfer staat klein rechtsboven?",
-    "4",
-    "2",
-    "8"
-  ],
-  [
-    "Welk teken staat direct achter de 4?",
-    "!",
-    "?",
-    "+"
-  ],
-  [
-    "Welk getal staat helemaal bovenaan?",
-    "1",
-    "2",
-    "3"
-  ],
-  [
-    "Waar wijst de schuine pijl naartoe?",
-    "Rechtsboven",
-    "Linksboven",
-    "Rechtsonder"
-  ],
-  [
-    "Hoe staat de verticale lijn op de horizontale lijn?",
-    "Loodrecht",
-    "Evenwijdig",
-    "Schuin"
-  ],
-  [
-    "Hoeveel rechte lijnen vertrekken uit hetzelfde hoekpunt?",
-    "3",
-    "2",
-    "4"
-  ],
-  [
-    "Waar raakt de horizontale lijn de cirkel?",
-    "Bovenaan",
-    "Onderaan",
-    "Rechts"
-  ],
-  [
-    "Tussen welke richtingen loopt de getekende boog?",
-    "Van boven naar rechts",
-    "Van boven naar links",
-    "Van onder naar rechts"
-  ],
-  [
-    "Welke vorm staat binnen de gebogen pijl?",
-    "Een vierkant",
-    "Een cirkel",
-    "Een driehoek"
-  ],
-  [
-    "Waar staat de tweede driehoek ten opzichte van de eerste?",
-    "Rechtsboven",
-    "Rechtsonder",
-    "Linksboven"
-  ],
-  [
-    "Welke kleine vormen herhalen zich in de grote driehoek?",
-    "Driehoeken",
-    "Vierkanten",
-    "Cirkels"
-  ],
-  [
-    "Welke vorm hebben de punten op de hoeken?",
-    "Cirkels",
-    "Vierkanten",
-    "Driehoeken"
-  ],
-  [
-    "Wat doet de getekende band in het midden?",
-    "De lijnen kruisen elkaar",
-    "De band stopt",
-    "De lijnen lopen parallel"
-  ],
-  [
-    "Uit hoeveel kolommen bestaat het rooster?",
-    "3",
-    "4",
-    "5"
-  ],
-  [
-    "Welke vorm ligt midden op het kruispunt van de twee stippellijnen?",
-    "Een vierkant",
-    "Een cirkel",
-    "Een vijfhoek"
-  ],
-  [
-    "Welke vorm heeft de buitenrand?",
-    "Een rechthoek",
-    "Een cirkel",
-    "Een driehoek"
-  ],
-  [
-    "Welke vorm staat in de schuine ovaal?",
-    "Een cirkel",
-    "Een vierkant",
-    "Een driehoek"
-  ]
+  ["Welke twee lijnen komen samen bij het hoekvierkantje?","De verticale en de horizontale lijn","De verticale en de schuine lijn","De horizontale en de schuine lijn"],
+  ["Wat verbindt het rechte lijnstuk in de cirkel?","Het midden met de rechterrand","De bovenrand met de onderrand","De linkerrand met de rechterrand"],
+  ["Welke beschrijving past bij de kromme?","Het laagste punt ligt op de verticale as","Het laagste punt ligt links van de verticale as","Het hoogste punt ligt op de verticale as"],
+  ["Hoe loopt het teken vlak vóór de lange streep boven de a?","Eerst schuin omlaag, dan schuin omhoog","Eerst schuin omhoog, dan schuin omlaag","Eerst recht omhoog, dan horizontaal"],
+  ["Welke hoek is als enige zonder boogje getekend?","De bovenste hoek","De linkeronderhoek","De rechteronderhoek"],
+  ["Wat zie je als je de rechterhelft over de stippellijn naar links vouwt?","De driehoeken vallen op elkaar","De punten komen boven elkaar te liggen","De driehoeken raken alleen bij één punt"],
+  ["Waar ligt de kleine driehoek ten opzichte van de grote?","Binnenin, dichter bij de linkerzijde dan bij de rechterpunt","Buiten de grote driehoek, aan de linkerkant","Binnenin, met dezelfde bovenste hoek"],
+  ["Volg de middelste verticale ribbe omhoog. Wat gebeurt er bij het eindpunt?","Daar splitst de tekening zich in twee schuine ribben","Daar raakt de ribbe een horizontale lijn","Daar komen vier ribben samen"],
+  ["Welke getallen staan in dezelfde kolom als de 5?","1 en 5","2 en 5","1, 2 en 5"],
+  ["Wat doet de golf direct links en rechts van de middelste kruising?","Links ligt de golf boven de lijn en rechts eronder","Links ligt de golf onder de lijn en rechts erboven","Aan beide kanten ligt de golf boven de lijn"],
+  ["Waar zitten de drie korte streepjes?","Op elke zijde één","Op de onderste zijde twee en links één","Op twee zijden en in een hoek"],
+  ["Welke weg wijzen de stippellijnen vanaf het snijpunt van de assen naar de stip?","Eerst naar rechts, dan omhoog","Eerst naar rechts, dan omlaag","Eerst naar links, dan omhoog"],
+  ["Lees de breuk van boven naar beneden. Welke volgorde zie je?","3, streep, 4","4, streep, 3","3, 4, streep"],
+  ["Wat laat het kleine trapje bij de schuine grafiek zien?","Een stap naar rechts gevolgd door een stap omhoog","Een stap naar rechts gevolgd door een stap omlaag","Twee stappen omhoog zonder op te schuiven"],
+  ["Hoe loopt de lijn binnen het trapezium tussen de twee horizontale zijden?","Recht omhoog vanaf de lange zijde naar de korte","Schuin omhoog vanaf de lange zijde naar de korte","Recht omhoog langs de buitenrand"],
+  ["Welke verdeling van de stippen zie je van boven naar beneden?","Twee, één, twee","Eén, drie, één","Twee, twee, één"],
+  ["Hoe staat de 1 ten opzichte van de zijden van het vierkant?","Tussen de linker- en rechterzijde, ongeveer in het midden","Tegen de linkerzijde","Op de onderste zijde"],
+  ["Hoeveel aparte gebieden zie je binnen de cirkels als je de overlap één keer telt?","3","2","4"],
+  ["Hoeveel lussen zie je en waar komen ze samen?","Twee lussen die elkaar in het midden kruisen","Twee lussen die elkaar aan de rechterkant kruisen","Eén lus zonder kruising"],
+  ["Welke andere hoekpunten zijn rechtstreeks met de bovenste punt verbonden?","De linker-, rechter- en onderste punt","Alleen de linker- en rechterpunt","Alleen de linker- en onderste punt"],
+  ["Hoe lopen de twee lijnstukken als je ze van links naar rechts volgt?","Eerst omhoog, dan omlaag","Eerst omlaag, dan omhoog","Ze gaan allebei omhoog"],
+  ["Hoeveel hoekpunten liggen hoger dan de onderste horizontale zijde?","3","2","4"],
+  ["Hoeveel getekende lijnstukken lopen vanuit het midden naar een hoekpunt?","6","3","5"],
+  ["Hoe delen de twee kruisende lijnen de ruit op?","In vier driehoeken","In twee driehoeken en een vierhoek","In vier vierhoeken"],
+  ["Tussen welke zijden loopt de verticale lijn binnen het parallellogram?","Van de bovenste naar de onderste zijde","Van de linkerzijde naar de rechterzijde","Van een schuine zijde naar de bovenste zijde"],
+  ["Welke combinatie zie je in de tekening van de cilinder?","Een bovenrand in de vorm van een ovaal en twee rechte zijkanten","Een rechte bovenrand en twee gebogen zijkanten","Een punt bovenaan en een ovaal onderaan"],
+  ["Welke lijnen verbinden de bovenste punt met de onderste rand?","Twee schuine lijnen die uit elkaar lopen","Twee verticale lijnen naast elkaar","Twee schuine lijnen die elkaar onderaan kruisen"],
+  ["Hoe liggen het ovaal en de ronde buitenrand ten opzichte van elkaar?","Het ovaal raakt de buitenrand links en rechts","Het ovaal raakt de buitenrand boven en onder","Het ovaal kruist de buitenrand op vier plaatsen"],
+  ["Hoeveel rechte lijnen vertrekken uit het punt binnen de driehoek naar de buitenste hoeken?","3","2","4"],
+  ["Uit hoeveel hoekpunten van de buitenste ruit loopt een lijn naar het punt binnenin?","3","2","4"],
+  ["Welke combinatie zie je op de getallenlijn?","Vijf streepjes en een pijl naar rechts","Zes streepjes en een pijl naar rechts","Vijf streepjes en een pijl naar links"],
+  ["Zet de staven van laag naar hoog. Wat is de volgorde?","Links, rechts, midden","Rechts, links, midden","Links, midden, rechts"],
+  ["Welke stip ligt het hoogst in de grafiek?","De meest rechtse stip","De stip direct links van de meest rechtse stip","De meest linkse stip"],
+  ["Zie je tussen de rechthoek en de buitenste streepjes meer ruimte links of rechts?","Links en rechts evenveel","Meer ruimte links","Meer ruimte rechts"],
+  ["Hoe vaak splitst een lijn zich voordat je vanaf het startpunt een uiteinde bereikt?","Twee keer","Eén keer","Drie keer"],
+  ["Als je met de klok mee gaat van boven naar rechts, welk deel van het rad doorloop je?","Ongeveer een kwart","Ongeveer de helft","Ongeveer driekwart"],
+  ["Wat gebeurt er met het getal boven de streep als je de cijfers omwisselt?","13 wordt 31","13 wordt 11","13 wordt 33"],
+  ["Welke combinatie zie je in het symbool?","Een grote 2 met een kleine 4 rechtsboven","Een grote 4 met een kleine 2 rechtsboven","Een grote 2 met een kleine 4 rechtsonder"],
+  ["Waar staat het uitroepteken ten opzichte van de 4?","Direct ernaast, op dezelfde hoogte","Klein rechtsboven","Onder de 4"],
+  ["Welke rij heeft één getal meer dan de rij erboven?","Elke rij onder de bovenste","Alleen de onderste rij","Alleen de tweede rij"],
+  ["Welke kant wijst de pijl vanaf het begin van de schuine lijn?","Naar rechts en omhoog","Naar rechts en omlaag","Naar links en omhoog"],
+  ["Welk punt komt de verticale lijn tegen als je vanaf de top van de driehoek omlaaggaat?","Het midden van de horizontale zijde","Het linkeruiteinde van de horizontale zijde","Het rechteruiteinde van de horizontale zijde"],
+  ["Welke lijn vanuit het hoekpunt blijft tussen de twee buitenste lijnen?","De schuine lijn tussen de bijna verticale en bijna horizontale lijn","De bijna verticale lijn","De bijna horizontale lijn"],
+  ["Hoe loopt het lijnstuk van het raakpunt naar het midden van de cirkel?","Recht omlaag","Recht naar links","Schuin omlaag naar rechts"],
+  ["Welke twee lijnstukken verbinden de uiteinden van de donkere boog met het midden?","Eén verticale en één horizontale lijn","Twee schuine lijnen","Twee horizontale lijnen"],
+  ["Waar staat de pijlpunt ten opzichte van het vierkant?","Boven de bovenste zijde","Onder de onderste zijde","Naast de rechterzijde op dezelfde hoogte"],
+  ["Hoe kom je van de linkerdriehoek bij de rechterdriehoek?","Door naar rechts én omhoog te schuiven","Door naar rechts én omlaag te schuiven","Door alleen omhoog te schuiven"],
+  ["Waar zitten de drie kleine driehoeken ten opzichte van de grotere driehoek in het midden?","Eén erboven en twee eronder","Twee erboven en één eronder","Alle drie eronder"],
+  ["Hoeveel diagonalen verbinden tegenoverliggende ronde punten in de tekening?","2","1","4"],
+  ["Waar staan de korte verticale streepjes op de band?","Eén op de linkerhelft en één op de rechterhelft","Allebei op de linkerhelft","Allebei bij de kruising in het midden"],
+  ["Hoeveel vakjes liggen op de bovenrand en langs de linkerrand samen? Tel het hoekvakje één keer.","6","7","5"],
+  ["Hoe lopen de stippellijnen door het vierkant?","Door het midden, evenwijdig aan de zijden","Van hoek naar hoek","Langs de buitenrand"],
+  ["Hoeveel horizontale lijnen staan er ín de rechthoek?","3","2","4"],
+  ["Hoe staat de lange richting van de ovaal?","Van linksonder naar rechtsboven","Van linksboven naar rechtsonder","Helemaal horizontaal"]
 ];
 
 function askFigureQuestion(finalLevel) {
