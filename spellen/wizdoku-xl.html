@@ -105,6 +105,12 @@ main{width:min(1120px,100% - 20px);margin:8px auto 24px}
 .wiz-focus #status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
 .wiz-focus .level-result{width:min(100%,36rem);justify-self:center;padding:5px 8px;gap:8px}
 .wiz-focus .result-medal{width:31px;height:31px;font-size:1.15rem}
+#figure-quiz{max-height:calc(100dvh - 24px);overflow:auto;width:min(34rem,calc(100% - 24px));padding:clamp(14px,4vw,24px)}
+#figure-quiz h2,#figure-quiz p{margin:0 0 .65rem}
+#figure-quiz-image{width:64px;height:64px;object-fit:contain;background:#f2ecff;border-radius:10px}
+#figure-quiz-choices{display:grid;gap:8px;margin-bottom:10px}
+#figure-quiz-choices button{font:inherit;text-align:left;min-height:44px;padding:8px 12px;border:1px solid #bcacd9;border-radius:10px;background:#fff;color:#2e2350;cursor:pointer}
+#figure-quiz-choices button:disabled{background:#fbe8ed;color:#6b3b4e;cursor:default}
 </style>
 </head>
 <body class="wiz-focus">
@@ -147,7 +153,7 @@ main{width:min(1120px,100% - 20px);margin:8px auto 24px}
 <li>In level 1 staat al één speelstuk vast. Zet kruisjes in dezelfde rij, kolom en kleurzone, én de vakjes die dit speelstuk schuin raken.</li>
 <li>Blijft er in een rij, kolom of gebied één mogelijk vakje over? Tik dubbel op dat vakje om het speelstuk te plaatsen. Herhaal dezelfde actie om je kruisje of speelstuk te wissen.</li>
 <li>Tik één keer voor een kruisje. Veeg om meerdere kruisjes in dezelfde rij of kolom te zetten. Op het toetsenbord zet je een kruisje met Enter of spatie en een speelstuk met L.</li>
-<li>Na je laatste juiste zet verschijnt je score naast of onder het bord. Kies daarna <strong>Nog een level spelen</strong> of <strong>Afsluiten</strong>.</li>
+<li>Beantwoord na je laatste juiste zet de meerkeuzevraag. Daarna verschijnt je score naast of onder het bord. Kies daarna <strong>Nog een level spelen</strong> of <strong>Afsluiten</strong>.</li>
 </ol>
 </details>
 <details class="details"><summary>Levens en punten</summary>
@@ -169,6 +175,13 @@ main{width:min(1120px,100% - 20px);margin:8px auto 24px}
 <a class="home" href="/spellen/">← Alle spellen</a>
 </section>
 
+<dialog class="result-card" id="figure-quiz" aria-labelledby="figure-quiz-title">
+<img id="figure-quiz-image" alt="" width="64" height="64">
+<h2 id="figure-quiz-title">Vraag van dit level</h2>
+<p id="figure-quiz-question"></p>
+<div id="figure-quiz-choices"></div>
+<p id="figure-quiz-feedback" role="status"></p>
+</dialog>
 <dialog class="result-card" id="hint-dialog" aria-labelledby="hint-title">
 <h2 id="hint-title">Verdien een hint</h2>
 <p id="hint-question"></p>
@@ -611,6 +624,7 @@ function openLevel(index) {
   lives = 3;
   startedAt = undefined;
   completed = false;
+  figureQuizPassed = false;
   result.hidden = true;
   hinted.clear();
   highlighted = undefined;
@@ -658,7 +672,55 @@ function openLevel(index) {
 
 picker.onchange = () => openLevel(Number(picker.value));
 const result = byId('result');
+const figureQuiz = byId('figure-quiz');
+let figureQuizPassed = false;
+figureQuiz.addEventListener('cancel', event => event.preventDefault());
+
+function figureChoices(rule, index) {
+  const others = [...new Set(mathPieces.map(([,text]) => text))].filter(text => text !== rule);
+  const first = index % others.length;
+  const second = (first + 1 + index % (others.length - 1)) % others.length;
+  const choices = [others[first], others[second]];
+  choices.splice(index % 3, 0, rule);
+  return choices;
+}
+
+function askFigureQuestion(finalLevel) {
+  const [title, rule, example, , portrait] = mathPieces[mathOrder[current % mathOrder.length]];
+  byId('figure-quiz-image').src = portrait || pieceSrc;
+  byId('figure-quiz-question').textContent = 'Welke uitspraak hoort bij dit onderwerp? ' + title;
+  const feedback = byId('figure-quiz-feedback');
+  feedback.textContent = '';
+  const choices = byId('figure-quiz-choices');
+  choices.replaceChildren();
+  for (const statement of figureChoices(rule, current)) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = statement;
+    button.onclick = () => {
+      if (statement !== rule) {
+        button.disabled = true;
+        feedback.textContent = 'Probeer het opnieuw. Hint: ' + example;
+        choices.querySelector('button:not(:disabled)')?.focus();
+        return;
+      }
+      figureQuizPassed = true;
+      if (!finalLevel) {
+        unlocked = Math.max(unlocked, current + 1);
+        try { localStorage.setItem('wizdoku-unlocked',unlocked); } catch {}
+        updatePicker();
+      }
+      figureQuiz.close();
+      byId('result-score').append(' Goed beantwoord!');
+      result.hidden = false;
+      byId(finalLevel ? 'exit' : 'next').focus({preventScroll:true});
+    };
+    choices.append(button);
+  }
+  figureQuiz.showModal();
+}
 byId('next').onclick = () => {
+  if (!figureQuizPassed || current >= levels.length-1) return;
   result.hidden = true;
   openLevel(current + 1);
   board.focus();
@@ -704,16 +766,10 @@ function completeIfSolved() {
   try { localStorage.setItem('wizdoku-scores',JSON.stringify(scores)); } catch {}
   updateScore();
   const finalLevel = current === levels.length - 1;
-  if (!finalLevel) {
-    unlocked = Math.max(unlocked,current+1);
-    try { localStorage.setItem('wizdoku-unlocked',unlocked); } catch {}
-    updatePicker();
-  }
   byId('result-title').textContent = finalLevel ? 'Alle 500 levels opgelost!' : `Level ${current+1} opgelost!`;
   byId('result-score').textContent = `${points}/5 punten, waarvan ${bonus} voor snelheid.`;
   byId('next').hidden = finalLevel;
-  result.hidden = false;
-  byId(finalLevel ? 'exit' : 'next').focus({preventScroll:true});
+  askFigureQuestion(finalLevel);
 }
 openLevel(unlocked);
 </script>
