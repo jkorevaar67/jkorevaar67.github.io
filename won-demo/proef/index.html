@@ -1,0 +1,59 @@
+<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Wiznova · WON praktijkproef</title>
+<style>body{background:linear-gradient(125deg,#d9f6f5,#eeeaff);min-height:100vh;color:#192849;font:17px/1.5 system-ui;margin:0}main{max-width:620px;margin:auto;padding:5vh 16px}section{background:white;border-radius:22px;padding:clamp(18px,4vw,36px);margin:18px auto}button,input{display:block;width:100%;padding:12px;border:1px solid #d5daeb;border-radius:12px;box-sizing:border-box;font:inherit;margin:7px 0 15px}button{background:#6246cf;color:white;cursor:pointer}h1{line-height:1.13}b,a{color:#523ab9}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:#dcf7ee;padding:15px}article{border-top:1px solid #ccc;padding:12px 0}#status{color:#88234b}@media print{body{display:none}}button:disabled{opacity:.55}section{overflow-wrap:anywhere}</style>
+<main><b>Wiznova　/　WON　·　Besloten proef</b><p id="check">Verbinding controleren…</p><p id="status" role="alert"></p>
+<section id="portal"><h1>Open je proefles</h1><p>Gebruik de gegevens uit de bevestigingsmail van Jeanet.</p><form method="post" id="login"><label>Gebruikersnaam<input required id="user" autocomplete="username"></label><label>Persoonlijke code<input required id="pass" type="password" autocomplete="current-password"></label><button>Open mijn proefles →</button></form></section>
+<section hidden id="lesson"><small id="expiry"></small><h1 id="title"></h1><p id="question"></p><details><summary>Onderzoek verder</summary><p id="follow"></p></details><button onclick="location.reload()">Uitloggen</button></section>
+<section hidden id="adminHelp"><h1>WON-beheer</h1><p>Log eerst in via <a href="/beheer/">Wiznova Beheer</a>. Plak daarna dit adres in hetzelfde tabblad en druk op Enter.</p><pre>https://wiznova.nl/won-demo/proef/#beheer</pre><button onclick="location.reload()">Opnieuw controleren</button></section><section hidden id="manage"><a href="/beheer/">Naar Wiznova Beheer</a><h1>Toegang uitgeven</h1><p>Controleer zelf de bijschrijving bij je bank. Er is geen automatische betaalcontrole.</p><form id="issue"><label>Aantal dagen<input id="duration" type="number" min="1" max="365" value="7" required></label><label><input style="display:inline;width:auto" required type="checkbox"> Ik heb de betaling gecontroleerd</label><button>Een persoonlijke code aanmaken</button></form><pre hidden id="mail"></pre><div id="list"></div></section></main>
+<script type="module">
+import {rpc,beheerClient} from '/site/beheer/bijles/verbinding.js'
+const el=id=>document.getElementById(id),date=x=>new Date(x).toLocaleString('nl-NL'),fail=t=>el('status').textContent=t
+rpc('won_proef_open',{gebruiker:'',code:''}).then(data=>{el('check').textContent=data===null?'✓ Supabase bereikbaar · toegangscode vereist':'Onverwachte reactie van de proefomgeving'}).catch(e=>{el('check').textContent=e.code==='PGRST202'?'De proeffunctie ontbreekt in Supabase.':'Verbinding met Supabase mislukt. Probeer opnieuw.'})
+let busy=false,timer,credentials
+async function openLesson(){
+clearTimeout(timer)
+try{
+const data=await rpc('won_proef_open',credentials)
+if(!data||Date.parse(data.eind)<=Date.now())throw Error('invalid')
+el('portal').hidden=true
+el('lesson').hidden=false
+for(const [id,key] of [['title','titel'],['question','vraag'],['follow','vervolg']])el(id).textContent=data[key]
+el('expiry').textContent='Geldig tot '+date(data.eind)
+fail('')
+timer=setTimeout(openLesson,Math.min(60000,Math.max(500,Date.parse(data.eind)-Date.now())))
+}catch(e){el('lesson').hidden=true;el('portal').hidden=false;credentials=null;fail(e.message==='invalid'?'De naam of code klopt niet, of de toegang is verlopen of geblokkeerd.':'De verbinding is mislukt. Probeer het opnieuw.')}
+}
+el('login').onsubmit=async e=>{e.preventDefault();if(busy)return;busy=true;credentials={gebruiker:el('user').value.trim(),code:el('pass').value.trim()};el('pass').value='';await openLesson();busy=false}
+let client
+async function manage(actie,gebruiker=''){
+if(busy)return
+busy=true;fail('')
+try{
+const session=(await client.auth.getSession()).data.session
+if(!session){el('adminHelp').hidden=false;el('manage').hidden=true;return}
+const data=await rpc('won_proef_beheer',{actie,gebruiker,dagen:Number(el('duration').value)},session.access_token)
+el('adminHelp').hidden=true;el('manage').hidden=false
+if(data.code){
+el('issue').reset()
+el('mail').hidden=false
+el('mail').textContent=['Kopieer dit bericht nu. De code is eenmalig zichtbaar.','','Bedankt voor je betaling! Je proefles staat klaar.',location.origin+location.pathname,'Gebruikersnaam  '+data.naam,'Code  '+data.code,'Geldig tot '+date(data.passen.find(x=>x.naam===data.naam).eind),'','Veel plezier!','Jeanet Korevaar'].join('\n')
+}
+el('list').replaceChildren()
+for(const x of data.passen){
+let row=document.createElement('article')
+row.textContent=x.naam+' · '+(x.stop?'Geblokkeerd':'Einddatum '+date(x.eind))
+if(!x.stop)for(const a of ['verlengen','blokkeren']){
+let btn=document.createElement('button');btn.textContent=a==='verlengen'?'Verleng 30 dagen':'Blokkeer definitief';btn.onclick=()=>{if(confirm(btn.textContent+' voor '+x.naam+'?'))manage(a,x.naam)};row.append(btn)}
+el('list').append(row)
+}
+}catch(e){el('adminHelp').hidden=false;el('manage').hidden=true;fail(e.message==='Geen beheerrechten'?'Dit account heeft geen WON-beheerrechten.':'Beheer niet bereikbaar. Controleer je beheerderslogin en verbinding.')}finally{busy=false}
+}
+el('issue').onsubmit=e=>{e.preventDefault();manage('uitgeven')}
+window.onhashchange=()=>location.reload();window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});if(location.hash==='#beheer'){
+el('portal').hidden=true
+let script=document.createElement('script')
+script.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js'
+script.onload=()=>{client=beheerClient();manage('lezen')}
+script.onerror=()=>fail('Beheer kon niet laden.')
+document.head.append(script)
+}
+</script></html>
