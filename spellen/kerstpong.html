@@ -1,4 +1,4 @@
-<!doctype html><html lang=nl><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Kerstpong</title>
+<!doctype html><html lang=nl><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Sneeuwbal Pong</title>
 <style>
 *{box-sizing:border-box}body{margin:0;height:100dvh;overflow:hidden;background:radial-gradient(ellipse at 68% 85%,#be734c88,transparent 58%),linear-gradient(#491c32,#82263e 52%,#bd6751);color:#fff4dd;font: bold 16px system-ui;display:flex;flex-direction:column;user-select:none}
 header{display:flex;align-items:center;justify-content:center;gap:2vw;background:#49182b;border-bottom:1px solid #d6a461;padding:6px;min-height:48px}b{font-size:clamp(20px,4vh,38px);color:#ffd788}b:last-of-type{color:#fff2cd}
@@ -37,7 +37,7 @@ running=false;heading.textContent=title;info.innerHTML=copy;go.textContent=label
 }
 function init(){
 paused=gameOver=false;ps.textContent=cs.textContent=playerPoints=cpuPoints=0;playerY=cpuY=225;ball.x=400;ball.y=225;
-message('Kerstpong','Jij speelt links. Beweeg je zuurstok met je muis, je vinger of de pijltjestoetsen.<br>Versla jij de kerstman?','Start het spel')
+message('Sneeuwbal Pong','Jij speelt links. Beweeg je zuurstok met je muis, je vinger of de pijltjestoetsen.<br>Versla jij de kerstman?','Start het spel')
 }
 function toggle(){
 if(running){paused=true;message('Pauze','De kerstbal wacht op je.','Verder spelen');return}
@@ -118,7 +118,7 @@ c.save();c.translate(x,y-41);let w=paddle.width;c.beginPath();c.roundRect(0,0,w,
 stick(28,playerY,'#e82749');stick(772-paddle.width,cpuY,'#b96315')
 if(running||paused){
 c.save();c.translate(ball.x,ball.y);c.scale(1,sx/sy);let r=ball.radius;
-c.fillStyle='#e99d15';c.fillRect(-r*.4,-r*1.35,r*.8,r*.62);dot(0,0,r+2,'#4e182b');dot(0,0,r+1,'#fff6dc');dot(0,0,r,'#ec9621');dot(-r*.16,-r*.16,r*.75,'#ffdd59');dot(-r*.36,-r*.4,r*.24,'white');c.restore()}
+dot(0,0,r+2,'#273b59');dot(0,0,r+1,'#93c9ec');dot(-r*.1,-r*.1,r*.91,'#e1f6ff');dot(-r*.28,-r*.3,r*.56,'white');c.restore()}
 }
 function frame(t){if(running)update(Math.min(.032,Math.max(0,(t-lastTime)/1000)));lastTime=t;draw(t);requestAnimationFrame(frame)}
 go.onclick=hold.onclick=toggle;reset.onclick=init;
