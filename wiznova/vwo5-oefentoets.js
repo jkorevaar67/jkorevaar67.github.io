@@ -1,16 +1,37 @@
 (()=>{
 if(!document.documentElement.classList.contains('exercise-sites'))return;
 const chapters=[
-['Functies en vergelijkingen','#e9e2ff','#623bc0',['Machtsfuncties','Wortelfuncties','Machten met negatieve en gebroken exponenten','Exponentiële functies','Logaritmen'],[1,3,11,18,27,31]],
-['Differentiaalrekening','#cff4e8','#006957',['Toppen en buigpunten','De afgeleide van machtsfuncties','De kettingregel','Raaklijnen, toppen, rakende en loodrecht snijdende grafieken'],[1,9,14,15,33]],
-['Meetkunde met coördinaten','#ffe3cc','#a04316',['Lijnen en hoeken','Afstanden tussen punten en lijnen','Cirkelvergelijkingen','Afstanden en raaklijnen bij cirkels'],[1,7,16,25,33]],
-['Goniometrische functies','#d9ecff','#135ba3',['De eenheidscirkel en radialen','Sinusoïden','Goniometrische vergelijkingen','Herleiden en differentiëren'],[1,6,19,25,31]]];
-const art=[
-'M8 103 C54 -119 102 231 148 9 M6 56H151 M78 5V110',
-'M5 94C50 94 28 10 82 37S111 94 150 8 M17 5L148 70',
-'M118 57A42 42 0 1 1 34 57A42 42 0 1 1 118 57 M5 50.17L88 1.75 M76 57L55 21',
-'M3 58Q22 -20 41 58T79 58T117 58T155 58 M4 58H154 M79 8V107'];
-function picture(i){return `<svg aria-hidden="true" viewBox="0 0 160 116"><defs><pattern id="grid${i}" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M14 0H0V14" fill="none" stroke="currentColor" opacity=".27"/></pattern></defs><rect width="160" height="116" fill="url(#grid${i})"/><path d="${art[i]}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="${[78,82,55,79][i]}" cy="${[56,37,21,58][i]}" r="5" fill="currentColor" stroke="white" stroke-width="2"/></svg>`}
+['Functies en vergelijkingen','#ffe3dc','#a33346',['Machtsfuncties','Wortelfuncties','Machten met negatieve en gebroken exponenten','Exponentiële functies','Logaritmen'],[1,3,11,18,27,31]],
+['Differentiaalrekening','#ffebcb','#924115',['Toppen en buigpunten','De afgeleide van machtsfuncties','De kettingregel','Raaklijnen, toppen, rakende en loodrecht snijdende grafieken'],[1,9,14,15,33]],
+['Meetkunde met coördinaten','#f8e1eb','#79385c',['Lijnen en hoeken','Afstanden tussen punten en lijnen','Cirkelvergelijkingen','Afstanden en raaklijnen bij cirkels'],[1,7,16,25,33]],
+['Goniometrische functies','#d9eeea','#175d61',['De eenheidscirkel en radialen','Sinusoïden','Goniometrische vergelijkingen','Herleiden en differentiëren'],[1,6,19,25,31]]];
+function picture(i){
+const [sky,mid,far,near,sun,ink]=[
+['#ffd6a2','#fa9778','#e96c54','#aa3850','#ffedb9','#67243f'],
+['#ffdf9f','#ffb663','#d77346','#913f39','#fff3bf','#653027'],
+['#f5c3bb','#ce8b9b','#9c587e','#5c385f','#ffe0a6','#54274d'],
+['#ffcea4','#f69982','#5c9395','#205566','#fff2c5','#174757']][i];
+const [cx,cy,r]=[[200,60,37],[59,72,37],[150,87,55],[211,76,41]][i];
+const forms=[
+['M-5 138Q33 74 79 92T178 92T290 100V190H-5','M-5 148C78 105 93 164 161 125S232 91 290 129V190H-5','M-5 169Q58 135 134 153T290 118V190H-5'],
+['M-5 102L34 71L75 109L115 63L168 121L225 74L290 98V190H-5','M-5 148C57 87 63 137 105 105S199 70 290 135V190H-5','M-5 152Q56 123 131 150T290 117V190H-5'],
+['M-5 141L68 78L115 128L207 66L290 133V190H-5','M-5 154L65 118L152 159L217 98L290 147V190H-5','M-5 178L72 142L150 166L224 133L290 164V190H-5'],
+['M-5 116Q75 77 135 108T290 94V190H-5','M-5 127Q42 105 99 130T202 129T290 123V190H-5','M-5 154Q45 125 115 152T225 143T290 149V190H-5']][i];
+return `<svg class="land5" viewBox="0 0 280 184" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="sky${i}" x2=".28" y2="1"><stop stop-color="${sky}"/><stop offset="1" stop-color="${mid}"/></linearGradient><pattern id="grid${i}" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#fff" opacity=".53"/></pattern></defs>
+<rect width="280" height="184" fill="url(#sky${i})"/>
+<circle cx="${cx}" cy="${cy}" r="${r+11}" fill="none" stroke="white" opacity=".45"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="${sun}"/>
+${forms.map((d,k)=>`<path d="${d}" fill="${[far,far,near][k]}" opacity="${[.46,.92,1][k]}"/>`).join('')}
+<rect width="280" height="184" fill="url(#grid${i})" opacity=".62"/>
+<g fill="none" stroke="${ink}" stroke-linecap="round" stroke-linejoin="round">
+${[
+'<path d="M26 112H258M96 35V156" stroke-width="1.5"/><path d="M25 154C67 154 92 147 130 112S187 47 258 26" stroke="#fff8e9" stroke-width="6"/><path d="M25 154C67 154 92 147 130 112S187 47 258 26" stroke-width="3"/><path d="M30 154H250" stroke="white" stroke-dasharray="4 5"/><circle cx="130" cy="112" r="6" fill="white" stroke-width="3"/>',
+'<path d="M20 139Q116 −28 260 137" stroke="#fff7df" stroke-width="6"/><path d="M20 139Q116 −28 260 137" stroke-width="3"/><path d="M18 107.7L176 11.24" stroke-width="2.5"/><path d="M81.92 68.68H150V27.12" stroke-width="1.6" stroke-dasharray="4 4"/><circle cx="81.92" cy="68.68" r="6" fill="white" stroke-width="3"/>',
+'<circle cx="150" cy="87" r="55" stroke-width="2.5"/><path d="M50 93.25L173 1M150 87L117 43L194 54Z" stroke-width="2.5"/><path d="M110.6 47.8L115.4 54.2L121.8 49.4M82 87H236M150 14V166" stroke-dasharray="3 4"/><circle cx="117" cy="43" r="5" fill="white" stroke-width="2"/><circle cx="150" cy="87" r="4" fill="white" stroke-width="2"/>',
+'<path d="M13 88H268M75 41V150" stroke-dasharray="5 5" stroke-width="1.5"/><path d="M−5 88C15 26 55 26 75 88S135 150 155 88S215 26 235 88S295 150 315 88" stroke="#fff9dc" stroke-width="6"/><path d="M−5 88C15 26 55 26 75 88S135 150 155 88S215 26 235 88S295 150 315 88" stroke-width="3"/><circle cx="155" cy="88" r="6" fill="white" stroke-width="3"/>'
+][i].replaceAll('−','-')}
+</g><text x="258" y="169" text-anchor="end" font-family="Georgia,serif" font-size="19" font-style="italic" fill="white">${['f(x)','f ′(x)','r²','sin x'][i]}</text></svg>`}
+
 const $=id=>document.getElementById(id),root=document.querySelector('main'),header=document.querySelector('body>header');
 header.remove();
 document.title='VWO 5 · Wiskunde B | Wiznova';
@@ -44,6 +65,28 @@ const style=document.createElement('style');style.textContent=`
 #wb .top5{display:flex;align-items:center;justify-content:space-between;gap:10px}
 @media(max-width:910px){#wb .tiles5{grid-template-columns:1fr 1fr}.tile5 svg{height:80px}}
 @media(max-width:530px){#wb .tiles5{gap:9px}#wb .tile5{padding:12px;border-radius:16px}#wb .tile5 strong{font-size:16px;overflow-wrap:anywhere}#wb .tile5 span{font-size:12px}#wb button{padding:9px 11px}#wb .part5{font-size:16px}.tile5 svg{height:65px}#wb .link5{font-size:15px;gap:8px}}
+html.exercise-sites,html.exercise-sites body.site-unified{background:#fcf8f2!important}
+#wb{color:#352b38;--a:#91402f;--b:#f9e7da}
+#wb .mut5{color:#665863}
+#wb h1{font-family:Georgia,serif;font-weight:500;letter-spacing:-.043em;font-size:clamp(35px,4vw,53px);margin:5px 0 8px}
+#wb .tiles5{gap:16px;margin:21px 0 32px}
+#wb .tile5{padding:0 0 16px;background:#fffefa;border:1px solid #ede2d8;box-shadow:0 5px 15px #53231c0c;isolation:isolate}
+#wb .tile5 svg.land5{margin:0 0 15px;width:100%;height:auto;aspect-ratio:280/184;transition:transform .35s ease}
+#wb .tile5:hover svg{transform:scale(1.035)}
+#wb .tile5 small{position:absolute;z-index:1;left:13px;top:12px;padding:5px 11px;background:#fffaf0f5;border-radius:20px;letter-spacing:.07em;font-size:11px}
+#wb .tile5 strong{padding:0 16px;margin-bottom:16px;overflow-wrap:anywhere;hyphens:auto;font-size:clamp(17px,1.52vw,20px)}
+#wb .tile5 span{display:flex;align-items:center;justify-content:space-between;margin: auto 15px 0;padding-top:12px;border-top:1px solid #eee5db;gap:4px;font-size:13px}
+#wb .tile5 em{font-size:13px;white-space:nowrap;font-style:normal;padding:6px 10px;border-radius:12px;color:white;background:var(--a)}
+#wb .paper5{border-color:#eae0da;box-shadow:0 5px 17px #512a1a06}
+#wb .part5,#wb .link5{border-color:#eee3db}
+#wb textarea{background:#fffefa;border-color:#ded6d1}
+#wb .row5 button[aria-pressed]{min-width:72px}
+#wb #secs5{border-left:6px solid var(--a);margin-top:0}
+#wb #secs5 h3{color:var(--a)}
+#wb #secs5 a:hover{background:linear-gradient(90deg,transparent,var(--b));border-radius:8px}
+@media(min-width:911px) and (max-width:1070px){#wb .tiles5{gap:10px}#wb .tile5 strong{font-size:17px;padding:0 10px}#wb .tile5 span{margin:auto 10px 0;font-size:12px}}
+@media(max-width:540px){#wb .tiles5{gap:10px;margin-bottom:22px}#wb .tile5 small{top:7px;left:7px;font-size:9px;padding:3px 6px}#wb .tile5 strong{padding:0 10px;font-size:clamp(13px,3.8vw,17px);margin-bottom:10px}#wb .tile5 span{font-size:11px;flex-wrap:wrap;margin:auto 9px 0;padding-top:8px}#wb .tile5 em{font-size:11px;background:none;color:var(--a);padding:0}#wb .tile5 svg.land5{margin-bottom:10px}#wb .tile5{padding-bottom:10px}#wb .row5 button[aria-pressed]{min-width:0;flex:1}}
+@media(prefers-reduced-motion:reduce){#wb .tile5:hover,#wb .tile5:hover svg{transform:none}}
 `;document.head.append(style);
 const panel=document.createElement('div');panel.id='wb';root.prepend(panel);
 const old=root.querySelector('#chapter').closest('section');
@@ -53,7 +96,7 @@ const theme=i=>'--a:'+chapters[i][2]+';--b:'+chapters[i][1];
 const url=(i,s=0)=>base+'&h='+(i+5)+(s?'&p='+s:'');
 const query=new URLSearchParams(location.search),index=Number(query.get('h'))-5;
 function home(){
-panel.innerHTML=`<small>Wiskunde B · VWO 5</small><h1>Oefen voor je toets</h1><p class="mut5">Kies een hoofdstuk voor de hele oefentoets of oefen per paragraaf met wisselende getallen.</p><div class="tiles5">${chapters.map(([title,b,a,ss,starts],i)=>`<a class="tile5" style="${theme(i)}" href="${url(i)}"><small>Hoofdstuk ${i+5}</small>${picture(i)}<strong>${title}</strong><span>${starts.at(-1)-1} opgaven · Start toets ↗</span></a>`).join('')}</div><h2>Oefen per paragraaf</h2><div class="row5" id="tabs5"></div><div id="secs5" class="paper5"></div>`;
+panel.innerHTML=`<small>Wiskunde B · VWO 5</small><h1>Oefen voor je toets</h1><p class="mut5">Kies een hoofdstuk voor de hele oefentoets of oefen per paragraaf met wisselende getallen.</p><div class="tiles5">${chapters.map(([title,b,a,ss,starts],i)=>`<a class="tile5" style="${theme(i)}" href="${url(i)}"><small>Hoofdstuk ${i+5}</small>${picture(i)}<strong>${title}</strong><span>${starts.at(-1)-1} opgaven <em>Start toets ↗</em></span></a>`).join('')}</div><h2>Oefen per paragraaf</h2><div class="row5" id="tabs5"></div><div id="secs5" class="paper5"></div>`;
 function show(i){let [title,b,a,ss]=chapters[i];$('tabs5').innerHTML=chapters.map((c,j)=>`<button style="${theme(j)}" class="${i===j?'on5':''}" aria-pressed="${i===j}">H${j+5}</button>`).join('');[...$('tabs5').children].forEach((el,j)=>el.onclick=()=>{show(j);history.replaceState(null,'',base+'&hoofdstuk='+(5+j));$('tabs5').children[j].focus({preventScroll:true})});$('secs5').style.cssText=theme(i);$('secs5').innerHTML='<h3>'+title+'</h3>'+ss.map((s,j)=>`<a class="link5" href="${url(i,j+1)}"><b>${i+5}.${j+1}</b>${s}<span>→</span></a>`).join('')}
 let init=Number(query.get('hoofdstuk'))-5;show(chapters[init]?init:0)}
 if(!chapters[index]){home();return}
