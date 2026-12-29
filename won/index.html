@@ -53,24 +53,24 @@ body>header{position:relative;z-index:1}
 .home-link{border:1px solid var(--line);border-radius:999px;padding:.43rem .95rem;font-weight:750;text-decoration:none}
 .home-link:hover{background:var(--tint)}
 nav .class-link{font-weight:700}
-.hero{background:radial-gradient(ellipse at 92% 10%,#ffd1a7 0%,transparent 42%),linear-gradient(120deg,#e1d4ff 8%,#f2eaff 60%,#ffe8d6);padding:clamp(2rem,6vw,4.7rem) 0}
-.hero-layout{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.7rem,5vw,4rem);align-items:center}
-.hero h1{font-size:clamp(2.65rem,6.1vw,5.25rem);max-width:12ch;line-height:.98;margin:.22em 0 .28em}
+.hero{background:radial-gradient(ellipse at 92% 10%,#ffd1a7 0%,transparent 42%),linear-gradient(120deg,#e1d4ff 8%,#f2eaff 60%,#ffe8d6);padding:clamp(16px,2vw,28px) 0}
+.hero-layout{display:grid;grid-template-columns:1fr minmax(210px,30%);gap:clamp(18px,4vw,48px);align-items:center}
+.hero h1{font-size:clamp(1.85rem,3.3vw,2.85rem);max-width:24ch;line-height:1.07;margin:.22em 0 .28em}
 .hero h1 em{color:var(--accent);font-style:normal}
-.hero p{max-width:43ch}
-.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1rem;margin-top:1.35rem}
+.hero p{max-width:56ch;margin:.4rem 0}#groepen{padding-top:1.35rem}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1rem;margin-top:.8rem}
 .hero-actions a{font-weight:750}
 .hero .button{border-radius:999px;padding:.7rem 1.15rem}
 .button:hover,button:not(:disabled):hover{background:#391694}
-.hero-photo{position:relative;margin:0;padding:0 10px 10px 0}
+.hero-photo{width:100%;max-width:320px;justify-self:center;position:relative;margin:0;padding:0 10px 10px 0}
 .hero-photo::before{content:"";position:absolute;inset:12px 0 0 12px;border-radius:1.8rem;background:#5b37d6}
-.hero-photo img{position:relative;display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:1.8rem}
+.hero-photo img{position:relative;display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:1.8rem}
 #groepen{padding:clamp(1.1rem,3vw,2rem);margin-top:clamp(1.2rem,4vw,2.4rem);border:1px solid var(--line);border-radius:1.4rem;background:#fff}
 .reeksen{display:flex;flex-wrap:wrap;gap:.55rem 1rem;margin:.75rem 0 0}
 .reeksen a{font-weight:750}
 .card{box-shadow:0 .4rem 1.7rem #3922750b}
 footer a{font-weight:750}
-@media(max-width:730px){.hero-layout{grid-template-columns:1fr}.hero-photo{max-width:33rem}.hero h1{max-width:14ch}}
+@media(max-width:730px){.hero-layout{grid-template-columns:1fr}.hero-photo{max-width:190px}.hero h1{max-width:23ch}}
 @media(max-width:400px){nav{gap:.65rem}.home-link{padding:.35rem .65rem}}
 </style>
 <script defer src="/visitor-counter.js?v=entry-1"></script>
@@ -226,6 +226,6 @@ noteer.addEventListener('click', () => {
 
 toonTuin();
 </script>
-<script src="/won/groepen.js?v=4" defer></script>
+<script src="/won/groepen.js?v=5" defer></script>
 <script defer src="/won/bericht.js"></script></body>
 </html>
