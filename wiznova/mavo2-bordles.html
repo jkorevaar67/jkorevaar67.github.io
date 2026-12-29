@@ -2,7 +2,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;color:#2c2049;background:#f8f6ff;font:clamp(18px,1.65vw,28px)/1.35 system-ui}
 nav,footer,.row{display:flex;align-items:center;gap:.55em;flex-wrap:wrap}nav,footer{justify-content:space-between}nav{background:radial-gradient(ellipse at 86% 0%,#6537a6,transparent 58%),#241742;color:white;padding:.55em 3vw;font-weight:700;font-size:.86em}a{color:inherit}main{width:min(94%,1560px);margin:auto}progress{width:100%;height:9px;accent-color:#6436a0}h1{font-size:clamp(29px,3vw,56px);margin:.1em 0 .45em;line-height:1.13;letter-spacing:-.03em}small{font-size:.77em;font-weight:750;color:#66469b}section{display:grid;grid-template-columns:1.12fr 1fr;gap:2vw;align-items:start}
-article,form{min-width:0;border-radius:22px;border:1px solid #e3ddf2;padding:1em;background:white;box-shadow:0 6px 24px #29194409}article{background:var(--tint)}p{margin:0 0 .7em}svg{display:block;width:100%;max-height:46vh}table{border-collapse:collapse;width:100%;font-size:clamp(14px,1.55vw,32px);background:white}th,td{text-align:center;border:2px solid #66b9a2;padding:.65em .16em}th{background:#e5fff7}caption{font-weight:bold;text-align:left;margin-bottom:.6em}
+article,form{min-width:0;border-radius:22px;border:1px solid #e3ddf2;padding:1em;background:white;box-shadow:0 6px 24px #29194409}article{background:var(--tint)}p{margin:0 0 .7em}svg{display:block;width:100%;max-height:46vh}table{border-collapse:collapse;width:100%;font-size:clamp(16px,1.9vw,34px);background:white}th,td{text-align:center;border:2px solid #66b9a2;padding:.75em .16em}th{background:#e5fff7}caption{font-weight:bold;text-align:left;margin-bottom:.6em}
 button,input,select,.button{font:inherit;font-weight:650;color:inherit;background:white;border:2px solid #d5cde6;border-radius:12px;padding:.42em .72em;cursor:pointer;text-decoration:none}input{width:4.7em;cursor:text;padding:.42em;text-align:center}input:focus,select:focus,button:focus-visible{outline:3px solid #8e60e7}button:disabled{opacity:.42;cursor:default}button:enabled:hover{box-shadow:0 0 0 3px #ab93df}nav button{color:#291944;font-size:.86em}.primary{background:#523190;color:white;border-color:#523190}.gold{background:#ffda76;border-color:#ffda76}.row{margin:.65em 0}#note{background:#ffedac;border-radius:3px 14px 5px 10px;padding:.72em;box-shadow:2px 4px 0 #c88f2022;margin-top:.7em;transform:rotate(-.6deg)}#note:empty,#msg:empty{display:none}#msg{color:#a03946;font-weight:700;margin-top:.55em}.ok{color:#096450!important}footer{margin:1em 0;font-size:.9em}label{font-weight:650}summary{cursor:pointer}#finish{text-align:center;margin:10vh auto;max-width:780px;padding:2em}#finish p{margin:1.5em 0}
 @media(max-width:850px){section{grid-template-columns:100%;gap:14px}nav{font-size:15px}table{font-size:clamp(14px,3.8vw,22px)}form,article{padding:.75em}input{width:4.7em}svg{max-height:36vh}}
 @media(prefers-reduced-motion:no-preference){article,#note{animation:land .38s ease-out} @keyframes land{from{transform:translateY(-16px);opacity:0}}.line{stroke-dasharray:720;animation:draw 1.1s ease-out}@keyframes draw{from{stroke-dashoffset:720}}}
@@ -17,50 +17,53 @@ if(!document.fullscreenEnabled)$('#full').hidden=true;
 document.onfullscreenchange=()=>$('#full').textContent=document.fullscreenElement?'Kleiner scherm':'Volledig scherm';
 // titel, grootheid, tijdseenheid, begin, verandering, horizontale stap, verticale stap, opdracht
 const slides=tab?[
-['Wat kost de eerste les?','Kosten (€)','lessen',12,6,1,0,'start'],
-['Hoe snel loopt de teller op?','Afstand (km)','uren',40,18,2,0,'rate'],
-['Het water zakt','Inhoud (L)','minuten',240,-8,5,0,'rate'],
-['De prijs van pianoles','Kosten (€)','uren',8,16.5,3,0,'formula'],
-['Tegoed op je sportpas','Tegoed (€)','lessen',120,-7.5,4,0,'formula'],
-['Welke waarde ontbreekt?','Hoogte (cm)','weken',14,2.5,2,0,'missing'],
-['De nulkolom is weg','Afstand (m)','minuten',50,75,3,0,'offset'],
-['De laatste rit','Kosten (€)','kilometers',15,1.25,4,0,'final']
+['Wat betaal je voor zwemles?','Kosten (€)','lessen',10,5,1,0,'start'],
+['Hoe snel loopt de teller op?','Tellerstand (km)','uren',20,10,2,0,'rate'],
+['Het water zakt','Inhoud (L)','minuten',150,-5,5,0,'rate'],
+['De prijs van pianoles','Kosten (€)','uren',10,15,2,0,'formula'],
+['Tegoed op je sportpas','Tegoed (€)','lessen',100,-5,3,0,'formula'],
+['Hoe snel groeit de plant?','Hoogte (cm)','weken',10,2,2,0,'missing'],
+['De nulkolom is weg','Afstand (m)','minuten',20,10,2,0,'offset'],
+['Wat kost de taxirit?','Kosten (€)','kilometers',5,1.5,2,0,'final']
 ]:[
-['Waar begint de rit?','Afstand (km)','uren',20,10,1,15,'start'],
-['Hoe snel groeit het spaargeld?','Bedrag (€)','weken',10,5,1,10,'rate'],
+['Wat geeft de kilometerteller aan?','Tellerstand (km)','uren',20,10,1,10,'start'],
+['Hoe snel groeit het spaargeld?','Bedrag (€)','weken',10,5,1,5,'rate'],
 ['De tank loopt leeg','Inhoud (L)','uren',60,-10,1,10,'rate'],
-['Onderweg op de fiets','Afstand (km)','uren',0,15,1,15,'formula'],
-['De kaars brandt op','Lengte (cm)','uren',24,-3,1,4,'formula'],
-['Hoe snel groeit de pup?','Gewicht (kg)','weken',2,.5,2,2,'formula'],
-['Een vliegtuig daalt','Hoogte (m)','minuten',9000,-200,5,1500,'formula'],
-['De watertank','Inhoud (L)','minuten',12,1.5,4,8,'final']
+['Onderweg op de fiets','Afstand (km)','uren',0,10,1,10,'formula'],
+['De kaars brandt op','Lengte (cm)','uren',30,-5,1,5,'formula'],
+['Hoe snel groeit de pup?','Gewicht (kg)','weken',2,.5,2,1,'formula'],
+['Een vliegtuig daalt','Hoogte (m)','minuten',6000,-200,5,1000,'formula'],
+['De watertank','Inhoud (L)','minuten',10,2.5,2,5,'final']
 ];
 let index=0,passed=0;const state=slides.map(()=>({h:0,answers:[]}));
-function chart(a,b,d,e,y,x){
-let g='<svg viewBox="0 0 540 380" role="img" aria-label="'+y+' tegen t in '+x+'"><g font-size="21" fill="#302251"><text x="66" y="23" font-weight="700">'+y+'</text><text x="504" y="375" text-anchor="end">t ('+x+')</text>';
-for(let j=0;j<=6;j++)g+='<path d="M66 '+(312-j*45)+'h432 M'+(66+j*72)+' 42v270" stroke="#ad9acf" stroke-width="1.3"/><text x="57" y="'+(319-j*45)+'" text-anchor="end">'+f(j*e)+'</text><text x="'+(66+j*72)+'" y="340" text-anchor="middle">'+f(j*d)+'</text>';
-g+='<path d="M66 42V312H498" stroke="#392c5f" stroke-width="3" fill="none"/><path class="line" d="M66 '+(312-45*a/e)+' L498 '+(312-45*(a+b*6*d)/e)+'" stroke="#a62960" stroke-width="5"/>';
-for(let j of [0,4])g+='<circle cx="'+(66+j*72)+'" cy="'+(312-45*(a+b*j*d)/e)+'" r="6" fill="#ffd166" stroke="#732448" stroke-width="3"/>';
+function chart(a,b,d,e,y,x,type){
+const cols=type==='start'||type==='rate'?4:6,rows=Math.max(6,Math.ceil(Math.max(a,a+b*cols*d)/e)),X=j=>66+j*432/cols,Y=v=>312-270*v/(rows*e);
+let g='<svg viewBox="0 0 540 380" role="img" aria-label="'+y+' tegen t in '+x+'"><g font-size="23" fill="#302251"><text x="66" y="23" font-weight="700">'+y+'</text><text x="504" y="375" text-anchor="end">t ('+x+')</text>';
+for(let j=0;j<=rows;j++)g+='<path d="M66 '+Y(j*e)+'h432" stroke="#9984c0" stroke-width="1.5"/><text x="56" y="'+(Y(j*e)+8)+'" text-anchor="end">'+f(j*e)+'</text>';
+for(let j=0;j<=cols;j++)g+='<path d="M'+X(j)+' 42v270" stroke="#9984c0" stroke-width="1.5"/><text x="'+X(j)+'" y="340" text-anchor="middle">'+f(j*d)+'</text>';
+g+='<path d="M66 42V312H498" stroke="#392c5f" stroke-width="3" fill="none"/><path class="line" d="M66 '+Y(a)+' L498 '+Y(a+b*cols*d)+'" stroke="#a62960" stroke-width="5"/>';
+for(let j=0;j<=cols;j++)g+='<circle cx="'+X(j)+'" cy="'+Y(a+b*j*d)+'" r="7" fill="'+(j===0||j===(type==='rate'?2:1)?'#ffd166':'white')+'" stroke="#732448" stroke-width="3"/>';
 return g+'</g></svg>'}
 function render(){
 let [title,y,x,a,b,d,e,type]=slides[index],st=state[index],done=index<passed,letter=x==='lessen'||x==='kilometers'?'a':'t',unit=({lessen:'les',kilometers:'kilometer',uren:'uur',minuten:'minuut',weken:'week'})[x],calc=t=>a+b*t;
 let xs=[0,1,2,3].map(j=>(j+(type==='offset'?1:0))*d);
-let visual=tab?'<table aria-label="'+title+'"><tr><th>'+letter+' ('+x+')</th>'+xs.map(t=>'<td>'+t+'</td>').join('')+'</tr><tr><th>'+y+'</th>'+xs.map((t,j)=>'<td>'+(type==='missing'&&j===2?'?':f(calc(t)))+'</td>').join('')+'</tr></table>':chart(a,b,d,e,y,x);
-let hints=[tab?'Kijk eerst naar de bovenste rij. Hoe groot is de stap tussen twee kolommen?':'Kijk naar de getallen op beide assen. Hoeveel stelt één vakje voor?',tab?'Vergelijk twee bekende buurkolommen. Deel het verschil onderin door de stap bovenin.':'Kies twee punten op de lijn. Deel het hoogteverschil door het verschil in tijd.', 'Bij een daling gebruik je een minteken. Controleer je formule met een andere waarde.'];
+let visual=tab?'<table aria-label="'+title+'"><tr><th>'+letter+' ('+x+')</th>'+xs.map(t=>'<td>'+t+'</td>').join('')+'</tr><tr><th>'+y+'</th>'+xs.map((t,j)=>'<td>'+(type==='missing'&&j===2?'?':f(calc(t)))+'</td>').join('')+'</tr></table>':chart(a,b,d,e,y,x,type);
+let hints=[];
 let prompt='',fields='',expected=[];
 function box(label,value){let j=expected.push(value)-1;return '<input aria-label="'+label+'" id="v'+j+'" inputmode="decimal" autocomplete="off" required maxlength="12">'}
 if(type==='start'){
-prompt=tab?'Wat betaal je al vóór je een les volgt? Hoeveel kost één extra les?':'Welke stand heeft de kilometerteller bij vertrek? Hoeveel kilometer komt er in één uur bij?';
+prompt=tab?'Hoeveel euro kost het inschrijven? Hoeveel euro betaal je daarna per les?':'Hoeveel kilometer staat er bij vertrek op de teller? Hoeveel kilometer komt er in het eerste uur bij?';
 fields='<label class="row">Begingetal '+box('Begingetal',a)+'</label><label class="row">Toename per '+unit+' '+box('Toename',b)+'</label>';
-hints.unshift(tab?'Zoek de kolom met nul lessen.':'Zoek het punt waar de lijn de verticale as raakt.');
+hints=tab?['Kijk bij nul lessen. Wat staat daaronder?','Vergelijk de kosten van nul lessen met die van één les. Welk bedrag komt erbij?']:['Begin bij 0 uur. Volg de verticale as tot de eerste gele stip.','Lees ook de tellerstand bij 1 uur af. Trek de beginstand daarvan af.'];
 }else if(type==='rate'){
-prompt='Hoeveel '+(b<0?'gaat eraf':'komt erbij')+' in '+(d*2)+' '+x+'? En hoeveel per '+unit+'? Vul positieve getallen in.';
+let measure=y.match(/\((.*?)\)/)[1];prompt='Hoeveel '+measure+' '+(b<0?'gaat eraf':'komt erbij')+' in de eerste '+(d*2)+' '+x+'? En hoeveel per '+unit+'? Vul positieve getallen in.';
 fields='<label class="row">In '+d*2+' '+x+' '+box('Totale verandering',Math.abs(b*2*d))+'</label><label class="row">Per '+unit+' '+box('Verandering per eenheid',Math.abs(b))+'</label>';
-hints[2]='Neem het verschil tussen de grootste en de kleinste waarde. Verdeel dit over het aantal '+x+'.';
+hints=['Lees de waarden af bij 0 en bij '+(2*d)+' '+x+'.','Trek de kleinste van deze twee waarden af van de grootste.','Deel dat verschil door het aantal '+x+' tussen de twee metingen.'];
 }else{
 prompt=(type==='missing'?'Vul de ontbrekende waarde in en maak de formule. ':type==='offset'?'Bepaal eerst wat er bij nul minuten zou staan. Maak dan de formule. ':'Maak de formule. ')+(type==='final'?'Bereken ook de waarde bij '+letter+' = '+(d*5)+'.':'');
+hints=[tab?'Zoek de waarde onder de nul. Die hoort in het eerste vak van de formule.':'Volg de lijn naar de verticale as. Welke waarde hoort bij t = 0?',tab?'Vergelijk twee kolommen naast elkaar. Deel het verschil onderin door de stap bovenin.':'Kijk naar de twee gele stippen. Deel het hoogteverschil door het aantal '+x+' ertussen.','Wordt de waarde groter of kleiner? Kies het teken dat daarbij past. Controleer je formule met een andere waarde.'];
 if(type==='missing'){fields='<label class="row">Bij '+letter+' = '+2*d+' '+box('Ontbrekende waarde',calc(2*d))+'</label>';hints.unshift('De onbekende waarde ligt precies tussen de waarden ernaast.')}
-if(type==='offset')hints.unshift('Ga vanaf de eerste kolom één even grote stap terug naar links.');
+if(type==='offset')hints.splice(0,1,'Vergelijk de eerste twee kolommen. Hoeveel meter komt er per kolom bij?','Ga vanaf de eerste kolom één stap terug. Trek de toename per kolom af.');
 let begin=box('Begingetal',a),sign=expected.push(b<0?'-':'+')-1;
 fields+='<div class="row"><b>'+y+' =</b> '+begin+'<select required aria-label="Plus of min" id="v'+sign+'"><option value="">±</option><option value="+">+</option><option value="-">−</option></select>'+box('Verandering per eenheid',Math.abs(b))+'<b>'+letter+'</b></div>';
 if(type==='final'){fields+='<label class="row">Bij '+letter+' = '+d*5+' '+box('Uitkomst',calc(d*5))+'</label>';hints.push('Vervang de letter door het gevraagde getal. Vermenigvuldig vóór je optelt of aftrekt.')}
