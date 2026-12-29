@@ -18,9 +18,41 @@
  <p id="status" role="status"></p><button id="later">← Terug naar WON</button></dialog>`;
  const $=s=>root.querySelector(s),box=$('dialog'),form=$('form'),open=$('#open'),send=$('form button'),status=$('#status');
  let current='';
+ const key='won-docent-tab';
+ const classes=['havo3','vwo1','vwo2','vwo3'];
+ const locked=new Set();
+ let local=false;
+ function active(){try{return local||sessionStorage.getItem(key)==='1'}catch{return local}}
+ function setActive(value){local=value;try{if(value)sessionStorage.setItem(key,'1');else sessionStorage.removeItem(key)}catch{}}
+ const stop=document.createElement('button');
+ stop.textContent='Sluit docentweergave';
+ stop.hidden=true;
+ stop.style.cssText='position:fixed;right:12px;bottom:12px;z-index:9999;background:#432675;color:white;font-size:14px';
+ root.append(stop);
+ function update(){
+  stop.hidden=!active();
+  const link=document.querySelector('#won-reeks-link');
+  if(link&&active())link.textContent='Open lessenreeks →';
+  if(!active())return;
+  if(box.open)box.close();
+  for(const item of locked)item.inert=false;
+  locked.clear();
+ }
+ function leave(){
+  setActive(false);stop.hidden=true;
+  location.replace('/won/#groepen');
+ }
+ stop.onclick=leave;
+ function openClass(){
+  const group=(document.querySelector('#won-niveau')?.value||'')+(document.querySelector('#won-jaar')?.value||'');
+  if(!classes.includes(group))return false;
+  location.assign('/won/'+group+'/?v=docent3');
+  return true;
+ }
  function show(group){
   if(!group||box.open||send.disabled)return;
-  if(!overview)for(const child of document.body.children)if(child!==host&&child.tagName!=='SCRIPT')child.inert=true;
+  if(active()&&(!overview||openClass()))return;
+  if(!overview)for(const child of document.body.children)if(child!==host&&child.tagName!=='SCRIPT'&&!child.inert){locked.add(child);child.inert=true;}
   if(group!==current||form.hidden&&open.hidden){
    current=group;$('#group').textContent='WON · '+group;
    form.elements._subject.value='Wiznova · WON · '+group;
@@ -31,7 +63,7 @@
  }
  const overview=/^\/won\/(index\.html)?$/.test(location.pathname);
  function back(){if(overview)box.close();else location.replace('/won/#groepen')}
- box.addEventListener('close',()=>{if(!overview)location.replace('/won/#groepen')});
+ box.addEventListener('close',()=>{if(!overview&&!active())location.replace('/won/#groepen')});
  box.addEventListener('cancel',e=>{e.preventDefault();back()});
  $('#close').onclick=$('#later').onclick=back;
  open.onclick=()=>{open.hidden=true;form.hidden=false;form.elements.email.focus()};
@@ -47,6 +79,25 @@
   }catch{status.textContent='Verzending niet bevestigd. Controleer je verbinding en probeer het opnieuw.'}
   finally{send.disabled=false}
  };
+ document.addEventListener('keydown',e=>{
+  if(e.code!=='KeyW'||!e.shiftKey||!e.altKey||e.ctrlKey||e.metaKey||e.repeat||send.disabled)return;
+  e.preventDefault();
+  if(active()){leave();return}
+  if(overview&&box.open){
+   const group=document.querySelector('#won-niveau').value+document.querySelector('#won-jaar').value;
+   if(!classes.includes(group)){status.textContent='Voor deze klas is nog geen lessenreeks beschikbaar.';return}
+  }
+  const go=overview&&box.open;
+  setActive(true);update();
+  if(go)openClass();
+ },true);
+ window.addEventListener('pageshow',e=>{
+  if(!e.persisted)return;
+  local=false;
+  if(!overview&&!active()){location.reload();return}
+  update();
+ });
+ update();
  const match=location.pathname.match(/^\/won\/(havo|vwo)(\d)\b/i);
  if(!overview&&!match)show(/bronnen|citeren|apa-|pws-/.test(location.pathname)?"Bronnenonderzoek":"WON-lessen");
  else if(match)show(match[1].toUpperCase()+' '+match[2]);
