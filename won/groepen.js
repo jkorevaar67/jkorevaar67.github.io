@@ -21,74 +21,18 @@ niveauKeuze.value = ['havo','vwo'].includes(params.get('niveau')) ? params.get('
 jaarKeuze.value = niveauKeuze.value ? params.get('jaar') ?? '' : '';
 let niveau = niveauKeuze.value;
 let jaar = jaarKeuze.value;
-let catalogus;
-let weergave = 0;
-
-function laadCatalogus() {
-  catalogus ??= fetch('/won/lessen.json', {cache: 'no-cache'}).then(response => {
-    if (!response.ok) throw Error('Leslijst niet bereikbaar.');
-    return response.json().then(data => {
-      if (!data || typeof data !== 'object' || Array.isArray(data)) {
-        throw Error('Ongeldige leslijst.');
-      }
-      return data;
-    });
-  }).catch(error => {
-    catalogus = undefined;
-    throw error;
-  });
-  return catalogus;
+function toonGroep(){
+ document.querySelector('#won-jaar-veld').hidden=!niveau;
+ lesvak.hidden=!jaar;
+ lijst.hidden=true;
+ melding.textContent='';
+ if(!jaar)return;
+ titel.textContent=niveau.toUpperCase()+' · Leerjaar '+jaar;
+ reeks.hidden=false;
+ reeksLink.textContent='Vraag toegang aan →';
+ reeksLink.href='#groepen';
+ reeksLink.onclick=e=>{e.preventDefault();jaarKeuze.dispatchEvent(new Event('won-aanvraag'))};
 }
-
-async function toonGroep() {
-  const aanvraag = ++weergave;
-  document.querySelector('#won-jaar-veld').hidden = !niveau;
-  lesvak.hidden = !jaar;
-  lijst.replaceChildren();
-  lijst.hidden = true;
-  reeks.hidden = true;
-  if (!jaar) return;
-
-  const groep = niveau + jaar;
-  const reekstitels = {
-    havo3: 'Open de lessenreeks Kritisch bronnenonderzoek →',
-    vwo3: 'Open de lessenreeks Kritisch bronnenonderzoek →',
-    vwo1: 'Open Onderzoek in actie →',
-    vwo2: 'Open de WON-lessen en het Tijgerproject →'
-  };
-  const heeftReeks = Object.hasOwn(reekstitels, groep);
-  reeks.hidden = !heeftReeks;
-  if (heeftReeks) {
-    reeksLink.href = '/won/' + groep + '/';
-    reeksLink.textContent = reekstitels[groep];
-  }
-  titel.textContent = niveau.toUpperCase() + ' · Leerjaar ' + jaar;
-  melding.textContent = heeftReeks ? '' : 'Lessen laden…';
-  let lessen;
-  try {
-    lessen = (await laadCatalogus())[groep] ?? [];
-    if (!Array.isArray(lessen)) throw Error('Ongeldige leslijst voor deze groep.');
-  } catch {
-    if (aanvraag === weergave && !heeftReeks) {
-      melding.textContent = 'De leslijst kon niet laden. Vernieuw de pagina om het opnieuw te proberen.';
-    }
-    return;
-  }
-  if (aanvraag !== weergave) return;
-
-  for (const les of lessen) {
-    if (!les || !/^[a-z0-9-]+\.html$/.test(les.bestand)) continue;
-    const link = document.createElement('a');
-    link.href = '/won/lessen/' + groep + '/' + les.bestand;
-    link.textContent = les.titel;
-    const item = document.createElement('li');
-    item.append(link);
-    lijst.append(item);
-  }
-  lijst.hidden = !lijst.childElementCount;
-  melding.textContent = lijst.hidden && !heeftReeks ? 'Voor deze groep zijn nog geen lessen gepubliceerd.' : '';
-}
-
 function bewaarKeuze() {
   const url = new URL(location.href);
   if (niveau) url.searchParams.set('niveau', niveau);
