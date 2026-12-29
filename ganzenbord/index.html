@@ -125,4 +125,4 @@ function render(){const k=[];for(let r=6;r>=0;r--){const a=[...Array(9)].map((_,
  const t={};all.forEach(x=>Object.entries(x.fouten||{}).forEach(([k,v])=>t[k]=(t[k]||0)+v));const mi=!spec?me.err:{};
  const e=Object.entries(t).sort((a,c)=>c[1]-a[1]);$('errs').innerHTML=e.length?'<table><tr><th>Topic</th><th>Class</th>'+(spec?'':'<th>You</th>')+'</tr>'+e.map(([k,v])=>`<tr><td>${k}</td><td>${v}</td>${spec?'':`<td>${mi[k]||0}</td>`}</tr>`).join('')+'</table>':'<small>No mistakes yet. Keep going!</small>'}
 try{const s=JSON.parse(localStorage.getItem(SAVE));if(s&&s.me){me=s.me;spec=s.spec;enter()}}catch(e){}
-</script></body></html>
+</script><a id="wiznova-home-link" href="/" aria-label="Wiznova Home" style="position:fixed;bottom:12px;right:12px;z-index:2147483646;display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:20px;background:#fff;color:#33285b;font:700 15px/1.5 system-ui;text-decoration:none;box-shadow:0 1px 5px #29234430;white-space:nowrap">⌂ Home</a><script src="/assets/wiznova-home.js"></script></body></html>

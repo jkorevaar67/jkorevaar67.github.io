@@ -130,4 +130,4 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)to
 canvas.onpointermove=canvas.onpointerdown=e=>{if(!e.isPrimary)return;if(e.pointerType==='touch')touchPlaying=true;if(e.type==="pointerdown"&&canvas.hasPointerCapture(e.pointerId)===false&&e.buttons)canvas.setPointerCapture(e.pointerId);if(running)playerY=Math.max(41,Math.min(409,(e.clientY-canvas.getBoundingClientRect().top)*450/canvas.clientHeight))}
 new ResizeObserver(resize).observe(canvas);resize();init();requestAnimationFrame(frame)
 })()
-</script></html>
+</script><a id="wiznova-home-link" href="/" aria-label="Wiznova Home" style="position:fixed;bottom:12px;right:12px;z-index:2147483646;display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:20px;background:#fff;color:#33285b;font:700 15px/1.5 system-ui;text-decoration:none;box-shadow:0 1px 5px #29234430;white-space:nowrap">⌂ Home</a><script src="/assets/wiznova-home.js"></script></html>
