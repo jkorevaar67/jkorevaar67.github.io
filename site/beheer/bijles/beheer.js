@@ -38,13 +38,12 @@ function range(a) {
 function writeAnswer(a, editor, subject, body, help, available) {
   const name = a.gegevens.name;
   const slot = range(a);
-  const durationHours = (Date.parse(a.eindigt) - Date.parse(a.begint)) / 3600000;
-  const price = "€" + (durationHours * 40);
+  const packageInfo = "Ik bied een pakket van 8 bijlessen aan voor € 400 in totaal.";
   editor.hidden = false;
   subject.value = available ? "Wiznova · bevestiging wiskundebijles" : "Wiznova · je aanvraag voor wiskundebijles";
   body.value = available
-    ? "Hoi " + name + ",\n\nHet gevraagde moment is beschikbaar. Hierbij bevestig ik je bijles op " + slot + " uur. De kosten zijn " + price + ".\n\nGroetjes,\nJeanet\nWiznova"
-    : "Hoi " + name + ",\n\nBedankt voor je aanvraag. Op " + slot + " uur ben ik helaas niet beschikbaar. Je kunt op https://wiznova.nl/site/reserveren/index.html een ander moment kiezen.\n\nGroetjes,\nJeanet\nWiznova";
+    ? "Hoi " + name + ",\n\nBedankt voor je aanvraag! Hierbij bevestig ik je bijles op " + slot + " uur.\n\n" + packageInfo + "\n\nGroetjes,\nJeanet\nWiznova"
+    : "Hoi " + name + ",\n\nBedankt voor je aanvraag. Op " + slot + " uur ben ik helaas niet beschikbaar. Je kunt op https://wiznova.nl/site/reserveren/index.html een ander moment kiezen.\n\n" + packageInfo + "\n\nGroetjes,\nJeanet\nWiznova";
   help.textContent = available ? "Markeer de aanvraag als bevestigd zodra je je antwoord hebt verstuurd."
     : "Geef het tijdvak na je antwoord vrij. Als je zelf verhinderd bent, blokkeer je het in de agenda bij ‘Eenmalige wijziging’.";
   drafts.set(a.id,{subject:subject.value,body:body.value,help:help.textContent});
