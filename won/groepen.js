@@ -1,6 +1,7 @@
 'use strict';
 
 const niveauKeuze = document.querySelector('#won-niveau');
+niveauKeuze.querySelector('option[value="mavo"]')?.remove();
 const jaarKeuze = document.querySelector('#won-jaar');
 const lesvak = document.querySelector('#won-lessen');
 const titel = document.querySelector('#won-les-titel');
@@ -16,7 +17,7 @@ if (!reeks || !reeksLink) {
   lesvak.insertBefore(reeks, lijst);
 }
 const params = new URLSearchParams(location.search);
-niveauKeuze.value = params.get('niveau') ?? '';
+niveauKeuze.value = ['havo','vwo'].includes(params.get('niveau')) ? params.get('niveau') : '';
 jaarKeuze.value = niveauKeuze.value ? params.get('jaar') ?? '' : '';
 let niveau = niveauKeuze.value;
 let jaar = jaarKeuze.value;
