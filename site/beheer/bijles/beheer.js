@@ -38,7 +38,7 @@ function range(a) {
 function writeAnswer(a, editor, subject, body, help, available) {
   const name = a.gegevens.name;
   const slot = range(a);
-  const packageInfo = "Ik bied een pakket van 8 bijlessen aan voor € 400 in totaal.";
+  const packageInfo = "Een losse bijles kost € 60. Voor een pakket van 8 bijlessen betaal je € 400 in totaal.";
   editor.hidden = false;
   subject.value = available ? "Wiznova · bevestiging wiskundebijles" : "Wiznova · je aanvraag voor wiskundebijles";
   body.value = available
