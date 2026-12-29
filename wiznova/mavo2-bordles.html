@@ -6,7 +6,7 @@ article,form{min-width:0;border-radius:22px;border:1px solid #e3ddf2;padding:1em
 button,input,select,.button{font:inherit;font-weight:650;color:inherit;background:white;border:2px solid #d5cde6;border-radius:12px;padding:.42em .72em;cursor:pointer;text-decoration:none}input{width:4.7em;cursor:text;padding:.42em;text-align:center}input:focus,select:focus,button:focus-visible{outline:3px solid #8e60e7}button:disabled{opacity:.42;cursor:default}button:enabled:hover{box-shadow:0 0 0 3px #ab93df}nav button{color:#291944;font-size:.86em}.primary{background:#523190;color:white;border-color:#523190}.gold{background:#ffda76;border-color:#ffda76}.row{margin:.65em 0}#note{background:#ffedac;border-radius:3px 14px 5px 10px;padding:.72em;box-shadow:2px 4px 0 #c88f2022;margin-top:.7em;transform:rotate(-.6deg)}#note:empty,#msg:empty{display:none}#msg{color:#a03946;font-weight:700;margin-top:.55em}.ok{color:#096450!important}footer{margin:1em 0;font-size:.9em}label{font-weight:650}summary{cursor:pointer}#finish{text-align:center;margin:10vh auto;max-width:780px;padding:2em}#finish p{margin:1.5em 0}
 @media(max-width:850px){section{grid-template-columns:100%;gap:14px}nav{font-size:15px}table{font-size:clamp(14px,3.8vw,22px)}form,article{padding:.75em}input{width:4.7em}svg{max-height:36vh}}
 @media(prefers-reduced-motion:no-preference){article,#note{animation:land .38s ease-out} @keyframes land{from{transform:translateY(-16px);opacity:0}}.line{stroke-dasharray:720;animation:draw 1.1s ease-out}@keyframes draw{from{stroke-dashoffset:720}}}
-</style>
+td:nth-child(2),td:nth-child(3){background:#fff0af;font-weight:700}.story{border-left:5px solid #ffc847;padding-left:.7em}form{font-size:.94em}form .row{margin:.4em 0}form p{margin-bottom:.55em} @media(min-width:851px){section{grid-template-columns:1fr 1.14fr}} </style>
 <nav><a href="choose-topic.html?klas=mavo2">← MAVO 2</a><span id="title"></span><button id="full">Volledig scherm</button></nav><main></main>
 <script>
 const $=s=>document.querySelector(s),tab=new URLSearchParams(location.search).get('les')==='25',f=n=>String(+n.toFixed(5)).replace('.',',');
@@ -17,70 +17,70 @@ if(!document.fullscreenEnabled)$('#full').hidden=true;
 document.onfullscreenchange=()=>$('#full').textContent=document.fullscreenElement?'Kleiner scherm':'Volledig scherm';
 // titel, grootheid, tijdseenheid, begin, verandering, horizontale stap, verticale stap, opdracht
 const slides=tab?[
-['Wat betaal je voor zwemles?','Kosten (€)','lessen',10,5,1,0,'start'],
-['Hoe snel loopt de teller op?','Tellerstand (km)','uren',20,10,2,0,'rate'],
-['Het water zakt','Inhoud (L)','minuten',150,-5,5,0,'rate'],
-['De prijs van pianoles','Kosten (€)','uren',10,15,2,0,'formula'],
-['Tegoed op je sportpas','Tegoed (€)','lessen',100,-5,3,0,'formula'],
-['Hoe snel groeit de plant?','Hoogte (cm)','weken',10,2,2,0,'missing'],
-['De nulkolom is weg','Afstand (m)','minuten',20,10,2,0,'offset'],
-['Wat kost de taxirit?','Kosten (€)','kilometers',5,1.5,2,0,'final']
+['🎧 De dj is zijn stem kwijt','Kosten (€)','lessen',10,5,1,0,'start','Vrijdag is het schoolfestival. De dj kan alleen nog fluisteren. Liv wil achter de microfoon, maar dan wil ze eerst een paar lessen bij de radioclub.','Wat kost de inschrijving? En wat kost elke extra les?'],
+['🚲 De bakfiets met speakers','Tellerstand (km)','uren',20,10,2,0,'rate','De speakers staan nog bij de muziekvereniging. Sam haalt ze met de bakfiets. Bij terugkomst na 2 uur wijst hij trots naar de teller. “Dat heb ik allemaal gefietst!”','Hoeveel kilometer heeft Sam tijdens deze rit écht gefietst? Hoeveel is dat per uur?'],
+['🍋 De limonadekraam lekt','Inhoud (L)','minuten',150,-5,5,0,'rate','Onder de limonadekraam groeit een kleverige plas. Iemand heeft het kraantje open laten staan! Na 5 minuten draait Liv het dicht. De tabel laat zien wat er zou gebeuren als het bleef lopen.','Hoeveel liter is er in die 5 minuten verloren gegaan? Hoeveel liter lekte er per minuut weg?'],
+['🎤 Wie betaalt de karaoke?','Kosten (€)','uren',10,15,2,0,'formula','De conciërge wil het festival openen met een solo. Hij heeft zelfs al een rookmachine geregeld. Nu nog een karaokeset. De verhuurder stuurt alleen een prijstabel.','Maak een formule waarmee Liv voor elk aantal uren de huurprijs kan uitrekenen.'],
+['🍕 De pizzapas','Tegoed (€)','pizza’s',100,-5,3,0,'formula','De opbouwploeg heeft trek. Sam krijgt een pizzapas en mag voor iedereen bestellen. Na elke bestelling zet hij het bedrag dat nog op de pas staat in de groepsapp.','Welke formule vertelt Sam hoeveel euro hij na a pizza’s overhoudt?'],
+['🫧 Schuim op de dansvloer','Hoogte (cm)','minuten',10,2,2,0,'missing','De schuimmachine draait en het schuim kruipt langs de meetlat omhoog. Precies bij minuut 4 landt er een klodder op het scherm van de meter.','Hoe hoog stond het schuim na 4 minuten? Maak ook de formule voor de schuimhoogte.'],
+['🔌 Waar begint de kabel?','Lengte (m)','minuten',20,10,2,0,'offset','Vlak voor de finale valt het geluid uit. De ploeg rolt een reservekabel uit. Als Liv de stopwatch start, ligt er al een stuk kabel. De eerste meting komt pas 2 minuten later.','Hoeveel meter lag er al toen de stopwatch startte? Gebruik dat als begingetal in de formule.'],
+['🚕 De laatste kans voor de finale','Ritprijs (€)','kilometers',5,1.5,2,0,'final','Het geluid doet het weer, maar de dj heeft de USB-stick met de slotmix thuis laten liggen. Zijn zus wil hem per taxi brengen. De rit is 10 km en er zit nog € 20 in de kas.','Maak de prijsformule en bereken de ritprijs. Bespreek of de kas genoeg is.']
 ]:[
-['Wat geeft de kilometerteller aan?','Tellerstand (km)','uren',20,10,1,10,'start'],
-['Hoe snel groeit het spaargeld?','Bedrag (€)','weken',10,5,1,5,'rate'],
-['De tank loopt leeg','Inhoud (L)','uren',60,-10,1,10,'rate'],
-['Onderweg op de fiets','Afstand (km)','uren',0,10,1,10,'formula'],
-['De kaars brandt op','Lengte (cm)','uren',30,-5,1,5,'formula'],
-['Hoe snel groeit de pup?','Gewicht (kg)','weken',2,.5,2,1,'formula'],
-['Een vliegtuig daalt','Hoogte (m)','minuten',6000,-200,5,1000,'formula'],
-['De watertank','Inhoud (L)','minuten',10,2.5,2,5,'final']
+['🚙 De teller van de strandbuggy','Tellerstand (km)','uren',20,10,1,10,'start','Een storm heeft de steiger van Vuurtoreneiland weggeslagen. Noor en Mo moeten de noodzender vinden. Na 4 uur in een strandbuggy roept Mo: “De teller laat precies zien hoe ver we gereden hebben!”','Wat stond er bij vertrek op de teller? Hoe ver reden ze in 4 uur en hoeveel is dat per uur?'],
+['🔋 Een streepje bereik','Lading (%)','minuten',10,5,1,5,'rate','In de buggy ligt een oude telefoon. Noor sluit hem aan op een zonnepaneel. Na 4 minuten schuift er een donkere wolk voor de zon. Net dan verschijnt er een bericht.','Hoeveel procentpunten kwam er in die 4 minuten bij? En hoeveel per minuut?'],
+['💧 Het spoor van de druppels','Inhoud (L)','uren',60,-10,1,10,'rate','“VOLG HET WATER”, staat er op het scherm. Bij de bunker ontdekt Mo een plas onder de buggy. Hun watertank heeft de hele rit van 4 uur gelekt!','Hoeveel liter zijn ze onderweg kwijtgeraakt? Hoeveel liter verdween er per uur?'],
+['🚲 De geheime tunnel','Afstand (km)','uren',0,10,1,10,'formula','Onder de plas ziet Mo de omtrek van een luik. Het geeft toegang tot een tunnel. Naast twee fietsen hangt een briefje: “De deur opent alleen met een formule voor de afstand vanaf de ingang.” Op het scherm staat de route van een vorige fietser.','Welke formule moeten Noor en Mo invoeren om de deur te openen?'],
+['🕯️ Het licht in de bunker','Lengte (cm)','uren',30,-5,1,5,'formula','Achter de deur staat een brandende kaars. Het licht valt op een kaart van het eiland. Noor wil weten hoeveel kaars er straks nog over is. De grafiek begint bij het aansteken.','Maak de formule voor de lengte van de kaars na t uur.'],
+['🐾 Een onverwachte gids','Gewicht (kg)','weken',2,.5,2,1,'formula','Achter een kist klinkt zacht gepiep. Een pup! Aan zijn halsband hangt een kokertje met een groeigrafiek. Er staat bij: “Mijn groeiformule is de sleutel.”','Maak de formule voor het gewicht van de pup. Let op het aantal weken per vakje.'],
+['✈️ De zwarte doos','Hoogte (m)','minuten',6000,-200,5,1000,'formula','In het kokertje zit een sleutel van de vuurtoren. Boven vinden ze een vluchtrecorder van een reddingsvliegtuig. Op het scherm staat de vorige landing. De radio vraagt om de daalformule.','Welke formule geeft de hoogte na t minuten dalen?'],
+['📡 Zend het noodsignaal','Inhoud (L)','minuten',10,2.5,2,5,'final','De radio werkt! Alleen de antenne ligt nog plat. Een watertank trekt hem omhoog zodra er 35 liter in zit. Over 10 minuten vliegt de reddingsploeg voorbij. Mo opent de kraan.','Maak de formule en bereken de inhoud na 10 minuten. Bespreek of de antenne op tijd omhoog staat.']
 ];
 let index=0,passed=0;const state=slides.map(()=>({h:0,answers:[]}));
 function chart(a,b,d,e,y,x,type){
-const cols=type==='start'||type==='rate'?4:6,rows=Math.max(6,Math.ceil(Math.max(a,a+b*cols*d)/e)),X=j=>66+j*432/cols,Y=v=>312-270*v/(rows*e);
+const cols=type==='start'||type==='rate'?4:type==='final'?5:6,rows=Math.max(6,Math.ceil(Math.max(a,a+b*cols*d)/e)),X=j=>66+j*432/cols,Y=v=>312-270*v/(rows*e);
 let g='<svg viewBox="0 0 540 380" role="img" aria-label="'+y+' tegen t in '+x+'"><g font-size="23" fill="#302251"><text x="66" y="23" font-weight="700">'+y+'</text><text x="504" y="375" text-anchor="end">t ('+x+')</text>';
 for(let j=0;j<=rows;j++)g+='<path d="M66 '+Y(j*e)+'h432" stroke="#9984c0" stroke-width="1.5"/><text x="56" y="'+(Y(j*e)+8)+'" text-anchor="end">'+f(j*e)+'</text>';
 for(let j=0;j<=cols;j++)g+='<path d="M'+X(j)+' 42v270" stroke="#9984c0" stroke-width="1.5"/><text x="'+X(j)+'" y="340" text-anchor="middle">'+f(j*d)+'</text>';
 g+='<path d="M66 42V312H498" stroke="#392c5f" stroke-width="3" fill="none"/><path class="line" d="M66 '+Y(a)+' L498 '+Y(a+b*cols*d)+'" stroke="#a62960" stroke-width="5"/>';
-for(let j=0;j<=cols;j++)g+='<circle cx="'+X(j)+'" cy="'+Y(a+b*j*d)+'" r="7" fill="'+(j===0||j===(type==='rate'?2:1)?'#ffd166':'white')+'" stroke="#732448" stroke-width="3"/>';
+for(let j of [0,cols])g+='<circle cx="'+X(j)+'" cy="'+Y(a+b*j*d)+'" r="8" fill="#ffd166" stroke="#732448" stroke-width="3"/>';
 return g+'</g></svg>'}
 function render(){
-let [title,y,x,a,b,d,e,type]=slides[index],st=state[index],done=index<passed,letter=x==='lessen'||x==='kilometers'?'a':'t',unit=({lessen:'les',kilometers:'kilometer',uren:'uur',minuten:'minuut',weken:'week'})[x],calc=t=>a+b*t;
+let [title,y,x,a,b,d,e,type,story,question]=slides[index],st=state[index],done=index<passed,letter=['lessen','kilometers','pizza’s'].includes(x)?'a':'t',unit=({lessen:'les',kilometers:'kilometer',uren:'uur',minuten:'minuut',weken:'week'})[x],calc=t=>a+b*t;
 let xs=[0,1,2,3].map(j=>(j+(type==='offset'?1:0))*d);
 let visual=tab?'<table aria-label="'+title+'"><tr><th>'+letter+' ('+x+')</th>'+xs.map(t=>'<td>'+t+'</td>').join('')+'</tr><tr><th>'+y+'</th>'+xs.map((t,j)=>'<td>'+(type==='missing'&&j===2?'?':f(calc(t)))+'</td>').join('')+'</tr></table>':chart(a,b,d,e,y,x,type);
 let hints=[];
-let prompt='',fields='',expected=[];
+let prompt=question,fields='',expected=[];
 function box(label,value){let j=expected.push(value)-1;return '<input aria-label="'+label+'" id="v'+j+'" inputmode="decimal" autocomplete="off" required maxlength="12">'}
 if(type==='start'){
-prompt=tab?'Hoeveel euro kost het inschrijven? Hoeveel euro betaal je daarna per les?':'Hoeveel kilometer staat er bij vertrek op de teller? Hoeveel kilometer komt er in het eerste uur bij?';
-fields='<label class="row">Begingetal '+box('Begingetal',a)+'</label><label class="row">Toename per '+unit+' '+box('Toename',b)+'</label>';
-hints=tab?['Kijk bij nul lessen. Wat staat daaronder?','Vergelijk de kosten van nul lessen met die van één les. Welk bedrag komt erbij?']:['Begin bij 0 uur. Volg de verticale as tot de eerste gele stip.','Lees ook de tellerstand bij 1 uur af. Trek de beginstand daarvan af.'];
+fields='<label class="row">'+(tab?'Inschrijving (€)':'Bij vertrek (km)')+' '+box('Begingetal',a)+'</label>';
+if(!tab)fields+='<label class="row">Gereden in 4 uur (km) '+box('Rit',40)+'</label>';
+fields+='<label class="row">'+(tab?'Per les (€)':'Per uur (km)')+' '+box('Toename',b)+'</label>';
+hints=tab?['Kijk bij nul lessen. Wat staat daaronder?','Vergelijk de kosten van nul lessen met die van één les. Welk bedrag komt erbij?']:['Kijk naar de linker gele stip. Stond de teller bij vertrek op nul?','Trek de beginstand van de eindstand af.','Verdeel de gereden afstand over de vier uur.'];
 }else if(type==='rate'){
-let measure=y.match(/\((.*?)\)/)[1];prompt='Hoeveel '+measure+' '+(b<0?'gaat eraf':'komt erbij')+' in de eerste '+(d*2)+' '+x+'? En hoeveel per '+unit+'? Vul positieve getallen in.';
-fields='<label class="row">In '+d*2+' '+x+' '+box('Totale verandering',Math.abs(b*2*d))+'</label><label class="row">Per '+unit+' '+box('Verandering per eenheid',Math.abs(b))+'</label>';
-hints=['Lees de waarden af bij 0 en bij '+(2*d)+' '+x+'.','Trek de kleinste van deze twee waarden af van de grootste.','Deel dat verschil door het aantal '+x+' tussen de twee metingen.'];
+let span=tab?d:4,period=span+' '+(x==='uren'?'uur':x);
+fields='<label class="row">In '+period+' '+box('Totale verandering',Math.abs(b*span))+'</label><label class="row">Per '+unit+' '+box('Verandering per eenheid',Math.abs(b))+'</label>';
+hints=['Vergelijk de waarden bij de start en na '+period+'.','Trek de kleinste van deze twee waarden af van de grootste.','Deel het verschil door het aantal '+x+' tussen de twee metingen.'];
 }else{
-prompt=(type==='missing'?'Vul de ontbrekende waarde in en maak de formule. ':type==='offset'?'Bepaal eerst wat er bij nul minuten zou staan. Maak dan de formule. ':'Maak de formule. ')+(type==='final'?'Bereken ook de waarde bij '+letter+' = '+(d*5)+'.':'');
-hints=[tab?'Zoek de waarde onder de nul. Die hoort in het eerste vak van de formule.':'Volg de lijn naar de verticale as. Welke waarde hoort bij t = 0?',tab?'Vergelijk twee kolommen naast elkaar. Deel het verschil onderin door de stap bovenin.':'Kijk naar de twee gele stippen. Deel het hoogteverschil door het aantal '+x+' ertussen.','Wordt de waarde groter of kleiner? Kies het teken dat daarbij past. Controleer je formule met een andere waarde.'];
+hints=[tab?'Zoek de waarde onder de nul. Die hoort in het eerste vak van de formule.':'Volg de lijn naar de verticale as. Welke waarde hoort bij t = 0?',tab?'Vergelijk twee kolommen naast elkaar. Deel het verschil onderin door de stap bovenin.':'Kijk naar de twee gele stippen. Deel het verschil op de verticale as door het aantal '+x+' ertussen.','Wordt de waarde groter of kleiner? Kies het teken dat daarbij past. Controleer je formule met een andere waarde.'];
 if(type==='missing'){fields='<label class="row">Bij '+letter+' = '+2*d+' '+box('Ontbrekende waarde',calc(2*d))+'</label>';hints.unshift('De onbekende waarde ligt precies tussen de waarden ernaast.')}
 if(type==='offset')hints.splice(0,1,'Vergelijk de eerste twee kolommen. Hoeveel meter komt er per kolom bij?','Ga vanaf de eerste kolom één stap terug. Trek de toename per kolom af.');
 let begin=box('Begingetal',a),sign=expected.push(b<0?'-':'+')-1;
 fields+='<div class="row"><b>'+y+' =</b> '+begin+'<select required aria-label="Plus of min" id="v'+sign+'"><option value="">±</option><option value="+">+</option><option value="-">−</option></select>'+box('Verandering per eenheid',Math.abs(b))+'<b>'+letter+'</b></div>';
 if(type==='final'){fields+='<label class="row">Bij '+letter+' = '+d*5+' '+box('Uitkomst',calc(d*5))+'</label>';hints.push('Vervang de letter door het gevraagde getal. Vermenigvuldig vóór je optelt of aftrekt.')}
 }
-$('main').innerHTML='<progress value="'+passed+'" max="8"></progress><br><small>'+(index===0?'KLASSIKALE START':index===7?'AFSLUITVRAAG':'BORDVRAAG')+'　·　'+(index+1)+' / 8</small><h1>'+title+'</h1><section><article>'+visual+'<div style="margin-top:.7em">'+letter+' = '+(letter==='t'?'tijd in ':x==='lessen'?'aantal ':'afstand in ')+x+'</div></article><form><p>'+prompt+'</p>'+fields+'<div class="row"><button class="primary" '+(done?'disabled':'')+'>Controleer</button><button type="button" class="gold" id="hint">Hint</button></div><div role="status" id="msg"></div><div id="note" aria-live="polite"></div></form></section><footer><button id="back" '+(!index?'disabled':'')+'>← Vorige</button><button class="primary" id="next" disabled>'+(index===7?'Afronden':'Volgende')+' →</button></footer>';
+$('main').innerHTML='<progress value="'+passed+'" max="8"></progress><br><small>'+(tab?'HET SCHOOLFESTIVAL':'ONTSNAP VAN VUURTORENEILAND')+'　·　'+(index+1)+' / 8</small><h1>'+title+'</h1><section><article>'+visual+'<div style="margin-top:.7em">'+letter+' = '+(letter==='t'?'tijd in ':x==='kilometers'?'afstand in ':'aantal ')+x+'</div></article><form><p class="story">'+story+'</p><p><b>'+prompt+'</b></p>'+fields+'<div class="row"><button class="primary" '+(done?'disabled':'')+'>Controleer</button><button type="button" class="gold" id="hint">Hint</button></div><div role="status" id="msg"></div><div id="note" aria-live="polite"></div></form></section><footer><button id="back" '+(!index?'disabled':'')+'>← Vorige</button><button class="primary" id="next" disabled>'+(index===7?'Afronden':'Volgende')+' →</button></footer>';
 $('#next').disabled=!done;let inputs=expected.map((_,j)=>$('#v'+j));
 inputs.forEach((el,j)=>{el.value=st.answers[j]||'';el.oninput=()=>{st.answers[j]=el.value;$('#msg').textContent=''}});
 function hint(){$('#note').textContent=hints[st.h-1]||'';$('#hint').disabled=st.h>=hints.length;$('#hint').textContent=st.h===0?'Hint':st.h<hints.length?'Volgende hint':'Alle hints bekeken'}
 hint();$('#hint').onclick=()=>{st.h++;hint()};
-function unlock(){inputs.forEach(el=>el.disabled=true);$('form button').disabled=true;$('#next').disabled=false;$('#msg').className='ok';$('#msg').textContent='✓ Goed! Leg uit hoe je dat hebt gevonden.'}
+function unlock(){inputs.forEach(el=>el.disabled=true);$('form button').disabled=true;$('#next').disabled=false;$('#msg').className='ok';$('#msg').textContent='✓ '+(tab?['Liv pakt de microfoon. Nu de speakers nog!','Sam zet de speakers neer. Wat plakt er aan zijn schoenen?','Kraantje dicht! Wie zingt het eerste nummer?','De conciërge zet in. De hele zaal zingt mee!','De pizza’s zijn binnen. Tijd voor de schuimparty!','Schuimmachine uit… maar waarom valt de muziek ook uit?','De kabel zit erin. Waar is de slotmix?','De taxi komt het plein op. Liv kondigt de finale aan!']:['De buggy stopt. Er ligt iets onder de stoel…','Het bericht is binnen. Wat zou het betekenen?','Mo veegt de plas weg en voelt een metalen rand.','De deur schuift open. In de verte flakkert een lichtje.','Op de kaart staat een pootafdruk. Hoor je dat gepiep?','Klik! Het kokertje springt open.','De radio kraakt. “Zien jullie onze antenne?”','Boven de golven klinkt een motor. De pup begint te blaffen!'])[index]}
 if(done)unlock();
 $('form').onsubmit=event=>{event.preventDefault();if(index!==passed)return;
 let good=expected.every((v,j)=>{let x=inputs[j].value.trim().replace(',','.');return typeof v==='string'?x===v:/^\d+(\.\d+)?$/.test(x)&&Number(x)===v});
 if(!good){$('#msg').textContent='Nog niet helemaal. Kijk nog eens of gebruik een hint.';return}
 passed++;$('progress').value=passed;unlock()};
 $('#back').onclick=()=>{if(index>0){index--;render()}};
-$('#next').onclick=()=>{if(index>=passed)return;if(index<7){index++;render()}else $('main').innerHTML='<article id="finish"><small>8 VAN 8 GOED</small><h1>Les afgerond!</h1><p>Wat heb je nodig om een formule te maken? Leg het in je eigen woorden uit.</p><div class="row"><a class="button primary" href="choose-topic.html?klas=mavo2">Terug naar MAVO 2</a><button onclick="location.reload()">Opnieuw</button></div></article>'};
+$('#next').onclick=()=>{if(index>=passed)return;if(index<7){index++;render()}else $('main').innerHTML='<article id="finish"><small>8 VAN 8 GOED</small><h1>'+(tab?'De slotmix klinkt over het plein!':'Gered! De pup mag ook mee.')+'</h1><p>Wat heb je nodig om een formule te maken? Leg het in je eigen woorden uit.</p><div class="row"><a class="button primary" href="choose-topic.html?klas=mavo2">Terug naar MAVO 2</a><button onclick="location.reload()">Opnieuw</button></div></article>'};
 scrollTo(0,0)}
 document.onkeydown=e=>{if(e.target.matches('input,select')||!$('#next'))return;if(e.key==='ArrowRight')$('#next').click();if(e.key==='ArrowLeft')$('#back').click()};
 render()
