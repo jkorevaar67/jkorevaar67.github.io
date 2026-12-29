@@ -1,0 +1,72 @@
+<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Oplossen en formules | Wiznova</title>
+<style>
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;color:#25355a;background:#f4f6fd;font:17px/1.55 system-ui}main,nav{max-width:980px;margin:auto;padding:16px}nav,footer,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}nav{justify-content:space-between}a{color:#394e98;font-weight:700;text-decoration:none}header{text-align:center;background:linear-gradient(115deg,#e1e5ff,#f4efff,#dcf6ef);padding:24px 12px}h1{font-size:clamp(23px,4vw,36px);margin:6px 0 16px;line-height:1.2}h2{font-size:23px;margin:6px 0}small{font-size:14px;font-weight:750;color:#506296}button,.btn,input,select{font:inherit;border:1px solid #cbd4ed;border-radius:12px;padding:10px 14px;background:white;color:inherit;max-width:100%}button,.btn{font-weight:700;cursor:pointer;display:inline-block}button:hover,.btn:hover{box-shadow:0 0 0 3px #a5b5f7}.on{background:#4052a3;color:white;border-color:#4052a3}article,aside{padding:clamp(15px,3vw,30px);border:1px solid #dfe4f4;border-radius:22px;background:white;box-shadow:0 8px 26px #35467808;min-width:0}section{display:grid;grid-template-columns:1fr 1fr;gap:16px}aside{background:#e8f7f3;align-self:start}b{color:#145c63}p{margin:12px 0}.note,details{padding:14px;border-radius:12px;background:#fff2cf;margin:14px 0}summary{cursor:pointer;font-weight:700}svg{width:100%;display:block}table{width:100%;border-collapse:collapse;font-size:clamp(13px,3vw,16px);background:white}th,td{border:1px solid #c5dcd9;padding:6px 3px;text-align:center}th{background:#d7efe9}label{display:block;margin:12px 0;font-weight:600}input{width:100%;margin-top:5px}footer{margin-top:18px}progress{width:100%;accent-color:#178479}article+article{margin-top:12px}li{margin:10px 0}#msg{white-space:pre-line}header a{font-size:15px} @media(max-width:720px){section{grid-template-columns:100%}header .btn{padding:9px}nav select{width:100%}}
+</style>
+<nav><a href="choose-topic.html?klas=mavo2">← MAVO 2</a><select aria-label="Onderdeel" id="part"></select></nav><header><small>HOOFDSTUK 2　 /　 OPLOSSEN EN FORMULES</small><h1></h1><div id="tabs"></div></header><main></main>
+<script>
+const titles=["Voorkennis · Formules invullen","2.1 A · Oplossen met grafieken","2.2 B · Oplossen met inklemmen","2.3 C · De balansmethode","2.4 D · Formule bij een grafiek","2.4 E · Stijggetal en daalgetal","2.5 F · Formule bij een tabel","2.6 · Gemengde opgaven"],$=s=>document.querySelector(s),main=$('main'),params=new URLSearchParams(location.search),s=Number(params.get('p'))||0,m=Number(params.get('m'))||0,test=m===2;
+const url=(p,m)=>'?p='+p+'&m='+m,link=(p,n,label,on=false)=>'<a class="btn '+(on?'on':'')+'" href="'+url(p,n)+'">'+label+'</a>';
+titles.forEach((v,i)=>$('#part').add(new Option(v,i)));$('#part').value=s;$('#part').onchange=e=>location.href=url(e.target.value,m);
+$('h1').textContent=s===7&&test?'D-toets · Hoofdstuk 2':titles[s];$('#tabs').innerHTML=['Theorie','Oefenen','Test'].map((v,i)=>link(s,i,v,i===m)).join(' ');
+const f=x=>Number(x.toFixed(5)).toString().replace('.',','),form=(a,b)=>f(a)+(b<0?' − ':' + ')+f(Math.abs(b))+'t',table=(rows)=>'<table>'+rows.map(r=>'<tr><th>'+r[0]+'</th>'+r.slice(1).map(x=>'<td>'+f(x)+'</td>').join('')+'</tr>').join('')+'</table>';
+function graph(lines,dx,dy,label,axis,point){
+let g='<svg viewBox="0 0 350 260" role="img" aria-label="'+label+' tegen '+axis+'"><text x="46" y="16">'+label+'</text><text x="330" y="253" text-anchor="end">'+axis+'</text>',X=x=>48+x*46/dx,Y=y=>212-y*30/dy;
+for(let i=0;i<=6;i++)g+='<path d="M48 '+Y(i*dy)+'h276 M'+X(i*dx)+' 32v180" stroke="#abd3d7"/><g text-anchor="middle" font-size="12"><text x="'+X(i*dx)+'" y="230">'+f(i*dx)+'</text><text x="23" y="'+(Y(i*dy)+4)+'">'+f(i*dy)+'</text></g>';
+lines.forEach(([a,b],i)=>g+='<path d="M48 '+Y(a)+' L324 '+Y(a+b*6*dx)+'" stroke="'+(i?'#c23963':'#374dbc')+'" stroke-width="3"/>');
+if(point){let [x,y]=point;g+='<path d="M48 '+Y(y)+'H'+X(x)+'V212" fill="none" stroke="#25355a" stroke-dasharray="4 3"/><circle cx="'+X(x)+'" cy="'+Y(y)+'" r="5" fill="#192d48"/>'}
+return g+'</svg>'}
+const tips=['Vervang de letter door het gegeven getal. Vermenigvuldig eerst en tel daarna op of trek af.','Maak voor elke lijn een tabel. Zet de punten in hetzelfde assenstelsel en verbind ze. Lees bij het snijpunt eerst naar beneden en dan naar links.','Vervang de uitkomst door het doelbedrag of de doelwaarde. Probeer twee waarden die eromheen liggen. Kies daarna een waarde ertussen. Noteer minstens drie berekeningen.','Houd de vergelijking in evenwicht. Werk eerst het losse getal weg aan beide kanten. Deel daarna beide kanten door het getal vóór de letter.','Lees bij t = 0 het begingetal af. Kijk hoeveel er in één tijdseenheid bij komt of af gaat. Schrijf de grootheid van de verticale as vóór het = teken.','Kies twee goed afleesbare punten. Deel het verschil in hoogte door het aantal tijdseenheden. Bij dalen gebruik je het positieve daalgetal met een minteken in de formule.','Controleer of bij gelijke stappen steeds hetzelfde verschil hoort. Onder de nul staat het begingetal. Deel de verandering onderin door de stap bovenin.'];
+function task(k,i){
+let a,b,t,u,v,visual='',title,ask,fields,solution,tool='';
+if(k===0){
+a=12+i;b=i%2?-4:3;t=2+i%4+(i%3===0?.5:0);
+title='De temperatuur';ask='Temperatuur (°C) = '+form(a,b)+'. Hierin is t de tijd in uren.';visual=table([['t (uur)',0,1,2],['°C',a,a+b,a+2*b]]);fields=[['Hoeveel °C na '+f(t)+' uur?',a+b*t]];solution=form(a,b).replace('t',' × '+f(t))+' = '+f(a+b*t)+' °C.';
+}else if(k===1){
+t=[3,2,4,2.5,5,3.5,1.5,4.5,3,2,4,5][i%12];a=2*(1+i%3);b=4+2*(i%2);u=a+2*t;v=a+b*t;
+title=['Twee fietsverhuurders','Twee kanoverhuurders','Twee padelbanen'][i%3];ask='Huurprijs in euro’s voor t uur.<p style="color:#374dbc">Blauw · '+form(a,b)+'</p><p style="color:#bd3058">Roze · '+form(u,b-2)+'</p>';visual=graph([[a,b],[u,b-2]],1,b+1,'Huurprijs (€)','t (uren)',i===0?[t,v]:null);fields=[['Wat kost blauw na 2 uur (€)?',a+2*b],['Na hoeveel uur betaal je evenveel?',t],['Hoeveel euro betaal je dan per aanbieder?',v],['Hoeveel euro is roze na 6 uur goedkoper?',12-2*t]];solution='Blauw na 2 uur kost € '+(a+2*b)+'. Het snijpunt is ('+f(t)+'; '+v+'). Beide formules geven bij '+f(t)+' uur € '+v+'. Na 6 uur is het verschil '+(a+6*b)+' − '+(u+6*(b-2))+' = € '+(12-2*t)+'.';
+if(!i)visual+=table([['Uren',0,2,6],['Blauw',a,a+2*b,a+6*b],['Roze',u,u+2*(b-2),u+6*(b-2)]]);
+}else if(k===2){
+a=i%2?100+i:6+i;b=i%2?-2.5:3.5;t=7+i+(i%3===2?.5:0);v=a+b*t;
+title=i%2?'Water in een vat':'Je bijbaan';let unit=i%2?'liter':'euro';ask=(i%2?'Inhoud (L)':'Loon (€)')+' = '+form(a,b)+'. Na t uur is dit '+f(v)+' '+unit+'. Schrijf de vergelijking op en klem in.';visual='<h2>'+form(a,b)+' = '+f(v)+'</h2>';fields=[['Hoeveel uur is t?',t]];
+solution=[t-2,t+2,t].map(x=>'t = '+f(x)+' → '+f(a+b*x)+' ('+(x===t?'precies goed':a+b*x<v?'te weinig':'te veel')+')').join('<br>');tool='<label>Probeer een aantal uren<input id="trial" inputmode="decimal"></label><button type="button" id="try">Vul in</button><div id="log" aria-live="polite"></div>';
+}else if(k===3&&i>0&&i%5===0){
+a=i+1;t=2+i;b=8+i;v=a*t+b;title='Posters voor het schoolfeest';ask='Je betaalt € '+b+' opstartkosten en € '+a+' per poster. De rekening is € '+v+'. Gebruik de balansmethode.';visual='<h2>'+a+'p + '+b+' = '+v+'</h2>';fields=[['Welke waarde blijft rechts over na het weghalen van de opstartkosten?',a*t],['Hoeveel posters zijn er gedrukt?',t]];solution='Trek aan beide kanten '+b+' af. Dan blijft '+a+'p = '+a*t+' over. Deel door '+a+' en je vindt p = '+t+'.';
+}else if(k===3){
+a=i===4||i===8?1:3+i%6;b=(i%2?-1:1)*(4+i);t=5+i;v=a*t+b;title='Wat is x waard?';let eq=(a===1?'':a)+'x'+(b<0?' − ':' + ')+Math.abs(b)+' = '+v;
+visual='<svg viewBox="0 0 320 140"><path d="M160 16L137 126H183Z" fill="#e9b65b"/><path d="M67 24H253 M67 24L12 95H122L67 24 M253 24L198 95H308L253 24" fill="none" stroke="#40527a" stroke-width="3"/><path d="M12 95q55 62 110 0M198 95q55 62 110 0" fill="#47aa99"/><circle cx="160" cy="24" r="8" fill="#e9b65b"/><g text-anchor="middle" font-weight="bold"><text x="67" y="86">'+eq.split(' =')[0]+'</text><text x="253" y="86">'+v+'</text></g></svg><h2>'+eq+'</h2>';
+ask='Los op met de balansmethode.';fields=[['Eerste stap aan beide kanten (met + of −)',-b],[(a===1?'':a)+'x =',a*t],['x =',t]];solution=(b>0?'Trek '+b+' af':'Tel '+(-b)+' op')+' aan beide kanten. Dan krijg je '+a+'x = '+a*t+'. Deel beide kanten door '+a+'. Dus x = '+t+'. Controleer door '+t+' in te vullen.';
+}else{
+let dx=k===4?1:2+i%4,dy=k===4?5*(1+i%5):dx*(2+i%3),down=i%2===1;
+a=down?6*dy:k===4?(i%4===0?dy:0):dy;b=(down?-1:1)*dy/dx*(k===4?(a===dy?0.5:1):0.75);let label=down?'Inhoud (L)':'Afstand (km)';
+title=down?'De regenton':'De kilometerteller';ask='Hierin is t de tijd in uren. Maak de formule af. Gebruik een minteken als de waarde afneemt.';
+visual=k===6?table([['t (uur)',0,dx,2*dx,3*dx],[label,a,a+b*dx,a+b*2*dx,a+b*3*dx]]):graph([[a,b]],dx,dy,label,'t (uren)');
+fields=[[down?'Wat is het daalgetal per uur?':'Wat is het stijggetal per uur?',Math.abs(b)],[label+' = … (vul de formule met t in)',form(a,b)],['Welke waarde hoort bij t = 5?',a+5*b]];
+let h=k===6?2*dx:k===4?1:4*dx;solution='Bij t = 0 lees je '+a+' af. In '+h+' uur gaat de waarde van '+a+' naar '+f(a+b*h)+'. Per uur is dat '+f(Math.abs(b*h))+' ÷ '+h+' = '+f(Math.abs(b))+(down?' eraf. ':' erbij. ')+label+' = '+form(a,b)+'. Bij t = 5 krijg je '+f(a+5*b)+'.';
+}
+return {title,ask,visual,fields,solution,tool,a,b,v,k}}
+const num=x=>Number(x.trim().replace('−','-').replace(',','.')),norm=x=>x.toLowerCase().replace(/\s/g,'').replace(/−/g,'-').replace(',','.').replace(/[×*·]/g,'').replace(/^(afstand|inhoud)(\(km\)|\(l\))?=/,'');
+function correct(x,y){
+if(typeof y==='number')return x.trim()!==''&&num(x)===y;
+let match=norm(x).match(/^([+-]?\d+(?:\.\d+)?)?([+-]\d+(?:\.\d+)?)t$/),z=norm(y).match(/^(\d+)([+-]\d+(?:\.\d+)?)t$/);
+return !!match&&Number(match[1]||0)===+z[1]&&+match[2]===+z[2]||+z[1]===0&&num(norm(x).replace(/t$/,''))===+z[2]&&norm(x).endsWith('t')}
+let n=0,results=[],total=s===7?(test?10:6):5;
+function draw(){
+let k=s===7?[1,2,3,4,5,6,3,2,1,6][n]:s;
+if(!m&&s===7){main.innerHTML=tips.slice(1).map((tip,i)=>'<article><h2>'+titles[i+1]+'</h2><p>'+tip+'</p>'+link(i+1,0,'Bekijk voorbeeld')+'</article>').join('')+'<footer>'+link(7,1,'Gemengd oefenen',true)+link(7,2,'D-toets')+'</footer>';return}
+let q=task(k,m?n+(test?6:1)+(s===7?2:0):0);
+main.innerHTML=(m?'<small>OPGAVE '+(n+1)+' VAN '+total+(test?' · Je krijgt je score na afloop.':'')+'</small><progress value="'+n+'" max="'+total+'"></progress>':'')+'<section><aside><small>'+(!m?'VOORBEELD':'GEGEVENS')+'</small><h2>'+q.title+'</h2><p>'+q.ask+'</p>'+q.visual+(!test?q.tool:'')+'</aside><article>'+(!m?'<small>ZO PAK JE HET AAN</small><p>'+tips[k]+'</p><b>'+q.fields.map(x=>x[0]).join('<br>')+'</b><div class="note">'+q.solution+'</div>'+link(s,1,'Zelf oefenen →',true):
+'<form><h2>'+ (test?'Jouw antwoord':'Aan de slag')+'</h2>'+q.fields.map(([label,y],j)=>'<label>'+label+'<input autocomplete="off" required '+(typeof y==='number'&&y>=0&&k!==0&&k!==3?'inputmode="decimal"':'')+' id="a'+j+'"></label>').join('')+'<button class="on">'+(test?n===total-1?'Lever in':'Bewaar en ga verder':'Controleer')+'</button></form><div id="msg" role="status"></div>'+(!test?'<details><summary>Geef me een hint</summary>'+tips[k]+'</details><details hidden id="answer"><summary>Bekijk de uitwerking</summary>'+q.solution+'</details><button hidden id="next">Volgende →</button>':''))+'</article></section>';
+if($('#try')){$('#try').onclick=()=>{let x=num($('#trial').value);if(!$('#trial').value.trim()||!Number.isFinite(x)||x<0)return;let y=q.a+q.b*x;$('#log').insertAdjacentHTML('afterbegin','<p>'+f(x)+' uur → '+f(y)+' · '+(Math.abs(y-q.v)<1e-8?'precies goed':y<q.v?'te weinig':'te veel')+'</p>')};$('#trial').onkeydown=e=>{if(e.key==='Enter')$('#try').click()}}
+if(!m)return;
+let first=true;
+$('form').onsubmit=e=>{e.preventDefault();let xs=q.fields.map((_,j)=>$('#a'+j).value),ok=q.fields.map((x,j)=>correct(xs[j],x[1])),all=ok.every(Boolean);
+if(first)results.push({q,all,xs});first=false;
+if(test)return advance();
+$('#msg').textContent=all?'✓ Goed gedaan!':ok.map((v,j)=>'Vraag '+(j+1)+(v?' ✓':' · Probeer opnieuw')).join('\n');
+$('#answer').hidden=false;$('#next').hidden=false;$('#next').onclick=advance;if(n===total-1)$('#next').textContent='Bekijk resultaat';if(!all)$('details').open=true};
+}
+function advance(){scrollTo(0,0);if(++n<total)return draw();
+main.innerHTML='<article><small>RESULTAAT</small><h2>'+results.filter(r=>r.all).length+' van de '+total+' opgaven helemaal goed</h2><p>Je eerste antwoord telt. Een opgave is goed als alle deelvragen kloppen.</p>'+link(s,1,'Oefenen')+' '+link(s,2,'Test starten',true)+'</article>'+results.map(({q,all,xs},i)=>'<article><b>'+(all?'✓ Goed':'Nog oefenen')+' · '+titles[q.k]+'</b><p>'+q.ask+'</p>'+q.visual+q.fields.map(([l,y],j)=>'<p>'+l+'<br>Jij gaf <strong id="r'+i+'x'+j+'"></strong> · Goed antwoord <b>'+(typeof y==='number'?f(y):y)+'</b></p>').join('')+'<div class="note">'+q.solution+'</div>'+link(q.k,0,'Terug naar de theorie')+'</article>').join('');
+results.forEach(({xs},i)=>xs.forEach((x,j)=>$('#r'+i+'x'+j).textContent=x))}
+draw();
+</script><script defer src="/visitor-counter.js?v=entry-1"></script></html>
