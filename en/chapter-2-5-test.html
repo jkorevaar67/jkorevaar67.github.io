@@ -37,75 +37,20 @@ a.bijles-link{background:#e9eafa;color:#303d6b!important;border-color:#c5cbed}
 a.bijles-link:hover{background:#dce0f8}
 .bijles-access{background:#f3f5fc}
 .bijles-home{background:#e8eafa;border:1px solid #dcdff2;border-radius:20px;padding:25px}
-</style><link rel="stylesheet" href="/assets/site-layout.css"></head><body class="site-unified"><nav class="site-nav" aria-label="Main navigation"><div class="site-nav-inner"><a class="site-brand" href="/en/"><svg aria-hidden="true" viewBox="0 0 36 36" width="34" height="34"><rect x="1" y="1" width="34" height="34" rx="10" fill="#e8eafa"/><path d="M7 24H29M18 7V29" stroke="#a3add5" stroke-width="1.5"/><path d="M8 10Q18 39 28 10" fill="none" stroke="#586ca1" stroke-width="2.8" stroke-linecap="round"/></svg><span>Mathfinity</span></a><div class="site-links"><a href="/" data-mnav="home">Wiznova Home</a><a href="/en/choose-topic.html" data-mnav="choose" aria-current="page">Choose a Chapter</a><a href="/en/book-answers/" data-mnav="answers">Book Answers</a><a href="/en/student-of-the-week.html" data-mnav="week">Student of the Week</a><a href="/bijles.html" data-mnav="bijles">Request Tutoring</a></div></div></nav>
+</style><link rel="stylesheet" href="/assets/site-layout.css"></head><body class="site-unified"><nav class="site-nav" aria-label="Main navigation"><div class="site-nav-inner"><a class="site-brand" href="/en/"><svg aria-hidden="true" viewBox="0 0 36 36" width="34" height="34"><rect x="1" y="1" width="34" height="34" rx="10" fill="#e8eafa"/><path d="M7 24H29M18 7V29" stroke="#a3add5" stroke-width="1.5"/><path d="M8 10Q18 39 28 10" fill="none" stroke="#586ca1" stroke-width="2.8" stroke-linecap="round"/></svg><span>Mathfinity</span></a><div class="site-links"><a href="/" data-mnav="home">Wiznova Home</a><a href="/en/choose-topic.html" data-mnav="choose" aria-current="page">Choose a Chapter</a><a href="/en/book-answers/" data-mnav="answers">Book Answers</a><a href="/bijles.html" data-mnav="bijles">Request Tutoring</a></div></div></nav>
 
 <header><h1>∞ Mathfinity</h1><p>Chapter 2 · Test 2.5 · Multiplying and dividing negative numbers</p></header>
-<main><section class="hero"><span class="chip">🏆 Test · Earn points</span><h2>Ready for a sign challenge? ✨</h2><p>10 questions · No hints · Only a correct first answer earns 1 point for Student of the Week.</p></section>
-<section class="card" id="setup"><h2>Let's get started</h2><p class="muted">Your name and class are used to save your test points.</p><div class="row"><div><label for="name">Your name</label><input id="name" type="text" autocomplete="name" placeholder="First and last name"></div><div><label for="cls">Your class</label><select id="cls"><option value="">Choose class</option><option value="TVWO 1A">TVWO 1A</option><option value="TVWO 1B">TVWO 1B</option></select></div></div><label for="level">Level</label><select id="level"><option value="basic">Basic</option><option value="intermediate">Intermediate</option><option value="challenge">Challenge</option></select><div class="actions"><button id="start">Start test →</button></div><div id="setupError" class="notice warn hidden" role="alert"></div></section>
+<main><section class="hero"><span class="chip">🏆 Test</span><h2>Ready for a sign challenge? ✨</h2><p>10 questions · No hints · Only a correct first answer earns 1 point.</p></section>
+<section class="card" id="setup"><h2>Let's get started</h2><p class="muted">Your score is shown at the end of this round.</p><label for="level">Level</label><select id="level"><option value="basic">Basic</option><option value="intermediate">Intermediate</option><option value="challenge">Challenge</option></select><div class="actions"><button id="start">Start test →</button></div><div id="setupError" class="notice warn hidden" role="alert"></div></section>
 <section class="card hidden" id="quiz"><span class="chip" id="counter">Question 1 of 10</span><div class="problem" id="problem"></div><label for="answer">Your answer (use a dot for decimals)</label><input id="answer" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. -12 or -2.5"><div class="actions"><button id="submit">Check answer</button><button id="hint" class="secondary" type="button">💡 Give me a hint</button><button id="solution" class="secondary" type="button">📖 Answer with explanation</button><button id="nextQuestion" class="secondary hidden" type="button">Next question →</button></div><p id="feedback" class="notice hidden" role="status"></p><div id="explanation" class="notice hidden"></div></section>
-<section class="card hidden" id="finished"><h2>Well done! 🎉</h2><p id="summary" class="notice"></p><p class="muted">Points for correct answers are sent to Student of the Week. Check the save message at the bottom of the page.</p><div class="actions"><button id="again">Try another test</button><a href="student-of-the-week.html">View Student of the Week →</a></div></section></main><footer>Mathfinity · Small steps. Big discoveries.</footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script id="mathfinity-direct-test-points">
-(function(){
-'use strict';
-const PROFILE='jkoMathLabStudentV3';
-const URL='https://wgocbnhtmzxalvwlpvyo.supabase.co';
-const KEY='sb_publishable_0yRUp4LVsYdBcdmwLYfqxg_soc0fpQB';
-const QUEUE='mathfinityTestPendingV1';
-const CREDIT='mathfinityTestCreditedV1';
-let busy=false;
-function read(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}}
-function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
-function person(){const p=read(PROFILE,{}),name=String(p.name||'').trim(),className=String(p.className||'').trim().toUpperCase().replace(/\s+/g,' ');return name&&['TVWO 1A','TVWO 1B'].includes(className)?{name,className}:null}
-function day(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Amsterdam',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
-function client(){return window.supabase?.createClient(URL,KEY)}
-function status(message,failed=false){let e=document.getElementById('testSyncStatus');if(!e){e=document.createElement('div');e.id='testSyncStatus';e.setAttribute('role','status');e.style.cssText='position:fixed;right:12px;bottom:12px;z-index:9999;max-width:300px;padding:9px 13px;border-radius:12px;font:600 13px system-ui;box-shadow:0 3px 14px #0002';document.body.append(e)}e.style.background=failed?'#fff0e8':'#e5f5eb';e.style.color='#225443';e.textContent=message}
-async function sync(){
- if(busy)return;
-  if(!person()){status('Point not saved: enter your name and select TVWO 1A or TVWO 1B.',true);return;}
- const db=client();if(!db){status('Points waiting for internet connection',true);return}
- busy=true;
- let capped=false;
- try{
-  let {data,error}=await db.auth.getUser();if(error&&!data?.user)console.warn('Mathfinity auth:',error);
-  let user=data?.user;
-  if(!user){const login=await db.auth.signInAnonymously();if(login.error)throw login.error;user=login.data.user}
-  let savedCount=0;
-  for(const event of read(QUEUE,[])){
-   const response=await db.from('mathfinity_point_events').insert({
-     event_id:event.id,user_id:user.id,student_name:event.name,class_name:event.className,topic:event.topic,points:event.points
-   }).select('event_id');
-   if(response.error&&response.error.code!=='23505')throw response.error;
-   savedCount++;
-   save(QUEUE,read(QUEUE,[]).filter(e=>e.id!==event.id));
-   if(response.data && response.data.length===0){capped=true;}
-  }
-  if(savedCount)status(savedCount+' test point(s) saved to Student of the Week ✓');
- }catch(error){console.error('Mathfinity test database save failed:',error);status('Point not yet saved: '+String(error.message||error),true)}
- finally{busy=false}
-}
-function award(points,topic,token){
- const p=person();if(!p){status('Point not saved: student name or class missing.',true);return;}
-  if(!Number.isSafeInteger(points)||points<=0)return;
- const credit=[day(),p.className,p.name.toLowerCase(),topic,token].join('|');
- const credited=read(CREDIT,[]);
- if(credited.includes(credit))return;
- credited.push(credit);save(CREDIT,credited);
- const pending=read(QUEUE,[]);
- pending.push({id:crypto.randomUUID(),name:p.name,className:p.className,topic,points});
- save(QUEUE,pending);
- status('Saving test point…');void sync();
-}
-window.MathfinityRewards={award,refresh:sync,today:day};
-window.addEventListener('online',()=>void sync());
-void sync();
-})();
-</script>
+<section class="card hidden" id="finished"><h2>Well done! 🎉</h2><p id="summary" class="notice"></p><div class="actions"><button id="again">Try another test</button></div></section></main><footer>Mathfinity · Small steps. Big discoveries.</footer>
+
 <script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id),rand=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const PROFILE='jkoMathLabStudentV3';let questions=[],index=0,score=0,round='',first=true,helped=false,finishedQuestion=false;
 function getProfile(){try{return JSON.parse(localStorage.getItem(PROFILE)||'{}')}catch{return {}}}
-const p=getProfile();$('name').value=p.name||'';$('cls').value=p.className||'';
+
 function make(level){let a=rand(2,12),b=rand(2,12),kind=level==='basic'?rand(0,1):level==='intermediate'?rand(0,3):rand(0,5);let x,y,op,ans;
  switch(kind){
  case 0:x=-a;y=b;op='×';ans=x*y;break;
@@ -116,15 +61,14 @@ function make(level){let a=rand(2,12),b=rand(2,12),kind=level==='basic'?rand(0,1
  default:x=-a*b;y=-a;op='÷';ans=b;
  }return {display:`${x} ${op} ${y}`,answer:ans};}
 function show(){let q=questions[index];$('counter').textContent=`Question ${index+1} of ${questions.length}`;$('problem').textContent=q.display+' = ?';$('answer').value='';$('feedback').classList.add('hidden');$('explanation').classList.add('hidden');$('nextQuestion').classList.add('hidden');$('hint').disabled=false;$('solution').disabled=false;$('submit').disabled=false;$('answer').disabled=false;first=true;helped=false;finishedQuestion=false;$('answer').focus();}
-$('start').onclick=()=>{const name=$('name').value.trim().replace(/\s+/g,' '),className=$('cls').value;if(!name||!className){$('setupError').textContent='Please enter your name and choose your class.';$('setupError').classList.remove('hidden');return;}
- localStorage.setItem(PROFILE,JSON.stringify({...getProfile(),name,className}));questions=Array.from({length:10},()=>make($('level').value));index=0;score=0;round=crypto.randomUUID();$('setup').classList.add('hidden');$('finished').classList.add('hidden');$('quiz').classList.remove('hidden');show();};
+$('start').onclick=()=>{questions=Array.from({length:10},()=>make($('level').value));index=0;score=0;round=crypto.randomUUID();$('setup').classList.add('hidden');$('finished').classList.add('hidden');$('quiz').classList.remove('hidden');show();};
 function message(text,warning=false){const f=$('feedback');f.textContent=text;f.classList.remove('hidden');f.classList.toggle('warn',warning)}
 function finishQuestion(){finishedQuestion=true;$('submit').disabled=true;$('answer').disabled=true;$('nextQuestion').classList.remove('hidden')}
 function submit(){if(finishedQuestion)return;const raw=$('answer').value.trim().replace(/[−–]/g,'-').replace(',','.');if(!/^[+-]?\d+(?:\.\d+)?$/.test(raw)){message('Enter a number, for example −12.',true);return}
- const q=questions[index];if(Number(raw)===q.answer){if(first&&!helped){score++;window.MathfinityRewards.award(1,'2.5 Multiplying and Dividing Negative Numbers',round+'-'+index)}message('✓ Correct! Well done.');finishQuestion()}else{first=false;message('Not quite. Try again, or use a hint.',true)}}
+ const q=questions[index];if(Number(raw)===q.answer){if(first&&!helped){score++;}message('✓ Correct! Well done.');finishQuestion()}else{first=false;message('Not quite. Try again, or use a hint.',true)}}
 function hint(){if(finishedQuestion)return;helped=true;first=false;const q=questions[index];message(q.display.includes('÷')?'Division: equal signs give a positive answer; different signs give a negative answer.':'Multiplication: equal signs give a positive answer; different signs give a negative answer.');}
 function solution(){helped=true;first=false;const q=questions[index];$('explanation').textContent='Answer: '+q.answer+'. '+(q.display.includes('÷')?'Divide the absolute values first, then use the sign rule.':'Multiply the absolute values first, then use the sign rule.');$('explanation').classList.remove('hidden');message('Read the worked answer, then continue.');finishQuestion()}
-function nextQuestion(){if(!finishedQuestion)return;index++;if(index>=questions.length){$('quiz').classList.add('hidden');$('finished').classList.remove('hidden');$('summary').textContent=`You answered ${score} of ${questions.length} correctly on the first try without help and earned ${score} test point${score===1?'':'s'}.`;void window.MathfinityRewards.refresh();}else show()}
+function nextQuestion(){if(!finishedQuestion)return;index++;if(index>=questions.length){$('quiz').classList.add('hidden');$('finished').classList.remove('hidden');$('summary').textContent=`You answered ${score} of ${questions.length} correctly on the first try without help and earned ${score} test point${score===1?'':'s'}.`;;}else show()}
 $('submit').onclick=submit;$('answer').addEventListener('keydown',e=>{if(e.key==='Enter')submit()});$('hint').onclick=hint;$('solution').onclick=solution;$('nextQuestion').onclick=nextQuestion;
 $('again').onclick=()=>{$('setup').classList.remove('hidden');$('finished').classList.add('hidden');};
 })();
