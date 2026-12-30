@@ -1,0 +1,163 @@
+<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Murdoku · De sterrendief van Orion</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(1240px,96%);font:16px/1.45 system-ui;color:#22263c;background:radial-gradient(#e9d8b8 1px,transparent 1px) 0 0/19px 19px,#fff6e3}html{scroll-padding-top:65px}h1,h2,h3,p{margin:0}h2,h3{line-height:1.15;letter-spacing:-.025em}h2{font-size:clamp(21px,2vw,29px)}p{margin:9px 0}a{color:inherit;text-decoration:none;font-weight:750}button,input,select{font:inherit;border:2px solid #25283e;border-radius:10px;padding:7px 10px;background:white;color:#21263b;max-width:100%}button,select,summary{font-weight:750;cursor:pointer}button:enabled:hover,a:hover{filter:brightness(.91)}button:active{transform:translateY(2px)}:focus-visible{outline:3px solid #ed7244;outline-offset:2px}button:disabled{opacity:.55}.row,nav{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap;font-size:14px}.top{padding:10px 0}.top button,.sub{font-size:13px;padding:5px 9px}
+header,section,dialog{background:#fffcf6;border:2px solid #22263c;border-radius:20px;box-shadow:4px 5px #22263c;overflow:hidden}header{background:linear-gradient(90deg,#121e38 40%,transparent 80%),url(sterren.webp) right 46%/58% auto no-repeat,#121e38;color:white;padding:25px 28px}header>div{max-width:57%}small{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:850}header small,header summary,h1{color:#ffd26e}h1{font:900 clamp(34px,4.7vw,68px)/1 Impact,'Arial Black',system-ui;letter-spacing:.025em;margin:8px 0;text-shadow:0 3px #8f4724}h1 span{display:block;color:white;text-shadow:none;font:850 clamp(20px,2.2vw,32px)/1.16 system-ui;letter-spacing:-.035em;margin:4px 0 12px}
+nav{justify-content:center;position:sticky;top:0;z-index:5;padding:11px 0;background:#fff6e3f5;margin:6px auto 2px}nav a{border:1px solid #cbbfa8;padding:7px 14px;border-radius:24px;background:white}nav a:last-child,.gold{background:#ffcb60}
+main{display:grid;grid-template-columns: minmax(0,.88fr) minmax(0,1fr);gap:20px;align-items:start;padding-bottom:50px}section{padding:16px;margin:0 5px 19px 0}aside{min-width:0}section>p{font-size:14px}#count{background:#ffebbe;color:#634200;font-weight:850;padding:4px 10px;border-radius:20px}progress{width:100%;accent-color:#147461;margin:10px 0}#team{width:100%;margin-top:5px;border-color:#c4b8aa}label{font-weight:650}
+.task{border:1.5px solid #c7bfae;border-radius:14px;background:white;margin:10px 0;overflow:hidden}.task>summary{padding:12px;display:flex;align-items:center;gap:10px;list-style:none}.task>summary:after{content:'＋';margin-left:auto}.task[open]>summary:after{content:'−'}.task summary::-webkit-details-marker{display:none}.badge{width:34px;height:34px;display:grid;place-items:center;flex:none;border-radius:10px;background:#ffca58;font-size:18px;border:1.5px solid}.task small{color:#685644;font-size:10px}.task[open]>summary{background:#fff1cf}form{padding:12px}.hint{background:#f4f0ff;border-radius:10px;padding:9px;margin:10px 0;font-size:14px;color:#433478}form label{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:9px 0;font-size:15px}form input{min-width:0;width:102px;text-align:center;padding:6px;border-color:#9c978e}form [aria-invalid=true]{border-color:#bf4733;background:#fff0ef}.check{width:100%;margin:7px 0;background:#ffcb60;box-shadow:0 2px #22263c}.feedback{color:#a5362b;font-weight:700;font-size:14px}.clue{background:#dbf4ea;padding:12px;color:#104e43;font-weight:650;border-radius:12px;margin:9px 0;border:1px solid #73b5a5}.clue button{padding:4px 9px;margin-top:6px;font-size:13px;border:1px solid #59978b}.formula{font-size:17px;font-weight:800;padding:9px;background:#fff6df;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0;border-radius:9px}.formula input{width:75px}.plot{display:block;max-height:230px;width:100%;margin:10px auto}table{border-collapse:collapse;width:100%;font-size:14px;text-align:center;margin:10px 0}td,th{border:1px solid #b2c7c9;padding:5px 2px}th{background:#e2f5ef}td input{width:100%!important;padding:4px!important}td{max-width:65px}
+#board{display:grid;grid-template-columns:.51fr repeat(8,1fr);grid-template-rows:.51fr repeat(8,1fr);aspect-ratio:1;gap:2px;max-width:min(100%,57vh);margin:10px auto 6px;container-type:inline-size}
+#board button,.furn{display:grid;place-items:center;border:1.4px solid #34354680;border-radius:15%;padding:0;min-width:0;min-height:0;position:relative;background:var(--c);font-size:clamp(15px,4.6cqw,31px);line-height:1}.furn{border-color:transparent;background:linear-gradient(#0001,#0001),var(--c)}#board .mark{border:0;background:transparent;font-size:18px;color:#4b4761}#board .mark.on{background:#27304e;color:white}.marked:after{content:'';position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(45deg,#39314736 0 3px,transparent 3px 8px)}.splitX{margin-right:4px}.splitY{margin-bottom:4px}#board .possible{border:3px dashed #006356;background:#c4ffe2}#board .taken{color:white;background:#2c3457}#board .taken b{font-size:12px;position:absolute;bottom:0;right:0;background:#191e32;border-radius:5px;padding:2px}#board .taken svg{width:95%;height:95%}.legend{display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:13px;font-weight:750}.legend span{background:var(--c);padding:4px 10px;border-radius:8px}.obj{text-align:center;font-size:13px}.people{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}.people button{padding:5px 1px;border-color:#dad5cc;font-size:14px;position:relative}.people svg{display:block;width:48px;margin:auto}.people button.on,#erase.on{border-color:#252742;background:#ffe19b}.placed:after{content:'✓';position:absolute;right:3px;top:2px;color:#126856}.status{font-weight:650;font-size:14px;margin:8px 0}#final{background:#172847;color:white}#accuse{display:grid;grid-template-columns:1fr 1fr;gap:8px}dialog{padding:20px;width:min(94%,510px);text-align:center;max-height:94dvh;color:#22263c;overflow:auto}dialog::backdrop{background:#101833cf}#reveal{position:relative;border-radius:14px;background:#14233b url(sterren.webp) center/cover;height:250px;overflow:hidden;touch-action:none}#key{position:absolute;left:67%;top:52%;font-size:36px;border:0;background:transparent;padding:4px;filter:drop-shadow(0 0 8px gold);z-index:1}#dark{position:absolute;inset:0;background:radial-gradient(circle 66px at var(--x,22%) var(--y,24%),transparent 15%,#070e1b 100%);pointer-events:none;z-index:2}#reveal:has(#key:focus-visible) #dark{display:none}dialog svg{width:85px}dialog button{margin:4px}
+@media(min-width:901px){#questions,aside{max-height:calc(100dvh - 76px);overflow:auto;scrollbar-width:thin;position:sticky;top:65px}aside{padding-right:3px}}
+@media(max-width:900px){main{grid-template-columns:1fr;gap:6px;max-width:660px}header{padding:18px;background-size:cover,cover;background-image:linear-gradient(90deg,#11213cf5,#11213cad),url(sterren.webp)}header>div{max-width:100%}nav a{font-size:13px;padding:7px 9px}section{padding:12px}#board{max-width:100%}}
+@media(max-width:560px){header{background:linear-gradient(transparent 65px,#142345 155px),url(sterren.webp) center -45px/100% auto no-repeat,#142345;padding:119px 14px 14px}header p{font-size:14px}nav a{font-size:12px;padding:7px 5px}nav{gap:3px}.top{font-size:12px;gap:4px}body{font-size:15px}form label{font-size:14px}.people svg{width:40px}}
+@media(prefers-reduced-motion:no-preference){.clue,dialog[open]{animation:appear .38s ease-out}@keyframes appear{from{transform:translateY(12px);opacity:0}}.possible{animation:pulse 1.3s infinite alternate}@keyframes pulse{to{box-shadow:inset 0 0 0 3px #15857882}}}
+</style>
+<body><div class="top row"><a href="/">⌂ Wiznova Home</a><a href="/wiznova/choose-topic.html?klas=mavohavo2">MAVO/HAVO 2</a><a href="/spellen/">Spellen</a><button id="restart">Opnieuw</button></div>
+<header><div><small>MAVO/HAVO 2　 /　 Hoofdstuk 2　 •　 Dossier 08</small><h1>MURDOKU<span>De sterrendief van Orion</span></h1>
+<p>23.58 uur. Boven sterrenwacht Orion schiet een groene streep langs de hemel. Het licht valt uit. Als bewaker Victor weer iets ziet, is de meteoriet weg. De dief was met hem alleen in de kamer. Wie was het?</p>
+<details><summary>Spelregels</summary><p>Los acht opdrachten op. Elk goed antwoord opent een verklaring. Kies een persoon en tik op een leeg vak. In elke rij en kolom mag maar één persoon staan. Voorwerpen blijven op hun plek. Naast betekent links, rechts, boven of onder, binnen dezelfde kamer. Ontmasker de dader en zoek de meteoriet.</p></details></div></header>
+<nav><a href="#questions">Opgaven</a><a href="#map">Plattegrond</a><a href="#people">Personen</a><a href="#final">Dader kiezen</a></nav>
+<main><section id="questions"><div class="row"><h2>Acht aanwijzingen</h2><span id="count"></span></div><progress max="8"></progress>
+<label>Voornaam of teamnaam <input id="team" maxlength="24" placeholder="Kies een speurdersnaam" autocomplete="off"></label>
+<p>Reken op papier. Je mag een komma of punt gebruiken. Je voortgang wordt lokaal bewaard.</p><div id="tasks"></div></section>
+<aside><section id="map"><div class="row"><h2>Plattegrond</h2><button class="sub" id="clear">Wis arceringen</button></div><p>Eén persoon per rij en kolom. Tik op een pijl om te arceren. Direct naast = boven, onder, links of rechts in dezelfde kamer. </p><div class="legend"></div><div id="board"></div><p class="obj">🔭 telescoop · 📚 kast · 🚀 raket · 💻 laptop · 🕰️ klok</p><div class="status" id="notice" role="status"></div></section>
+<section id="people"><div class="row"><h2>Wie was er?</h2><button id="erase" class="sub">Wissen</button></div><p>Kies een kaartje en daarna een leeg vak. Via de aanwijzingen kun je mogelijke plekken laten oplichten.</p><div class="people"></div><button id="verify" class="check">Controleer de plattegrond</button><div class="status" id="verdict" role="status"></div></section>
+<section id="final"><h2>Wie stal de meteoriet?</h2><p id="last"></p><div id="accuse"></div></section></aside></main>
+<dialog id="dialog"></dialog><script>
+const $=q=>document.querySelector(q),names=['Nova','Ravi','Tess','Sem','Aya','Bo','Jules','Victor'],rooms=['Koepel','Lichtlab','Archief','Sterrenzaal'],colors=['#ffdab1','#ace2ce','#cfc4fa','#b7ddf6'],icons=['🔭','📚','🚀','💻','🕰️'],items=['telescoop','kast','raket','laptop','klok'],obj={19:0,16:1,10:2,26:3,27:4,21:0,6:1,7:2,30:3,23:4,50:0,32:1,41:2,49:3,58:4,46:0,52:1,53:2,62:3,60:4};
+const hints=['Op de luchtfoto staat Nova direct boven of onder een raket in dezelfde kamer.','Ravi stelde in het archief de telescoop scherp. Hij stond er direct naast.','Tess zag een lichtflits. Ze stond direct naast de telescoop in het lichtlab.','Sem poetste de raket. Hij stond er direct naast.','Aya stond direct links of rechts van een telescoop in dezelfde kamer.','Bo zag het scherm knipperen en stond direct links of rechts van een laptop in dezelfde kamer.','Jules zocht een sterrenatlas in het archief en stond direct naast de kast.','Op de laatste foto staat Victor direct naast een telescoop.'];
+const rules=[[2,1,-1],[0,0,2],[0,0,1],[2,0,-1],[0,2,-1],[3,2,-1],[1,0,2],[0,0,-1]];
+const room=i=>Math.floor(i/32)*2+Math.floor(i%8/4),row=i=>Math.floor(i/8),col=i=>i%8;
+function fits(p,i){if(i<0||i in obj)return false;let [what,horizontal,r]=rules[p];return (r<0||r===room(i))&&Object.keys(obj).map(Number).some(j=>room(i)===room(j)&&obj[j]===what&&Math.abs(row(i)-row(j))+Math.abs(col(i)-col(j))===1&&(!horizontal||(horizontal===1?col(i)===col(j):row(i)===row(j))))}
+const key='orion-mh2-v1';let state={name:'',open:[],pos:Array(8).fill(-1),notes:{},marks:[],ready:false,culprit:false,win:false};
+try{Object.assign(state,JSON.parse(localStorage.getItem(key)||'{}'))}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{}}
+let chosen=-1,highlight=false;
+function face(i){
+let skin=['#fdc19b','#a55f3a','#ffdab1','#db9168','#ae6448','#efad85','#79412f','#f3c096'][i],hair=['#733c2a','#261e29','#db8736','#613b27','#3f4259','#171c30','#282232','#aaa1a0'][i],coat=['#b4514b','#277879','#593e85','#4387a9','#c56024','#c04777','#128171','#34394e'][i];
+return '<svg aria-hidden="true" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#ffe8b7"/><path d="M12 60Q13 43 32 43T52 60" fill="'+coat+'"/><path d="M26 45L32 54L38 45" fill="white"/><g fill="'+hair+'"><rect x="12" y="6" width="40" height="'+([0,2,4].includes(i)?43:30)+'" rx="17"/>'+(i===0?'<circle cx="39" cy="9" r="9"/>':i===6?'<circle cx="18" cy="12" r="10"/><circle cx="32" cy="10" r="10"/><circle cx="46" cy="12" r="10"/>':'')+'</g><ellipse cx="32" cy="29" rx="17" ry="18" fill="'+skin+'"/><path fill="'+hair+'" d="'+(i%2?'M14 24Q22 26 36 15L50 24Q47 5 31 7Q15 6 14 24':'M13 28Q21 27 24 16Q32 24 51 24Q52 7 32 6Q14 5 13 28')+'"/><g fill="#221d28"><circle cx="25" cy="29" r="2"/><circle cx="39" cy="29" r="2"/></g><path d="M28 38Q32 41 36 38" stroke="#542833" stroke-width="1.8" fill="none"/>'+([1,5,7].includes(i)?'<g fill="none" stroke="#252540" stroke-width="1.7"><circle cx="25" cy="29" r="6"/><circle cx="39" cy="29" r="6"/><path d="M31 29H33"/></g>':'')+(i===7?'<path d="M23 39Q32 30 41 39Q32 38 23 39" fill="#58433e"/>':'')+'</svg>'
+}
+// Figuren voor de digitale D-toets. De maten in de figuren zijn leidend.
+const examData=[
+['Rooster I en II','Eén hokje is 1 bij 1 cm. Bereken beide oppervlakten.',['I (cm²)','II (cm²)'],[4.5,2],'Tel de vakjes langs een zijde en meet de loodrechte hoogte in hokjes.','I = ½ × 3 × 3 = 4,5 cm². II = ½ × 2 × 2 = 2 cm².'],
+['Rooster III en IV','Elk hokje is 1 cm². Kies bij IV een verticale basis.',['III (cm²)','IV (cm²)'],[3,2],'De hoogte mag buiten de driehoek vallen. Bij een verticale basis meet je de hoogte horizontaal.','III = ½ × 2 × 3 = 3 cm². IV = ½ × 1 × 4 = 2 cm².'],
+['Het konijnenhok','De bodem is van hout. De twee driehoekige uiteinden en de twee schuine zijvlakken zijn van gaas. Bereken de oppervlakten in m².',['Bodem (m²)','Gaas (m²)'],[.66,1.34],'Werk eerst in cm². Het gaas bestaat uit twee driehoeken en twee rechthoeken. Deel cm² door 10 000 om m² te krijgen.','Bodem = 60 × 110 = 6600 cm² = 0,66 m². Gaas = 2 × ½ × 60 × 40 + 2 × 50 × 110 = 13 400 cm² = 1,34 m².'],
+['Twee parallellogrammen','Zoek voor elke figuur de hoogte die bij de gegeven zijde hoort. Alle maten zijn in mm.',['Links (mm²)','Rechts (mm²)'],[928,975],'Volg de rechtehoektekens. De hoogten van 30 en 24 mm horen bij andere zijden.','Links hoort 29 bij de zijde van 32 mm, dus 32 × 29 = 928 mm². Rechts hoort 39 bij 25 mm, dus 25 × 39 = 975 mm².'],
+['Het eerste trapezium','Bereken de oppervlakte in mm². Let op de twee stukken van de onderkant.',['Oppervlakte (mm²)'],[768],'Tel de twee stukken van de onderste zijde op. Gebruik de loodrechte hoogte.','Onderkant = 36 + 10 = 46. Oppervlakte = ½ × (46 + 18) × 24 = 768 mm².'],
+['Het gedraaide trapezium','De evenwijdige zijden staan nu rechtop. Alle maten zijn in mm.',['Oppervlakte (mm²)'],[750],'Zoek de afstand loodrecht tussen de twee verticale zijden.','De hoogte loopt horizontaal. ½ × (40 + 10) × 30 = 750 mm².'],
+['De vijfhoek','Bereken de oppervlakte van ABCDE in mm². Gebruik de stippellijn om de figuur te splitsen.',['Oppervlakte (mm²)'],[540],'Het linkerdeel is een trapezium. Gebruik voor de driehoek rechts de verticale zijde als basis.','Trapezium = ½ × (20 + 24) × 18 = 396. Driehoek = ½ × 18 × 16 = 144. Samen 540 mm².'],
+['De ruit','Ruit PQRS heeft diagonalen PR van 24 cm en QS van 8 cm. Bereken de oppervlakte.',['Oppervlakte (cm²)'],[96],'De diagonalen staan loodrecht op elkaar en halveren elkaar. Splits langs PR.','Twee driehoeken van ½ × 24 × 4 cm² geven samen 96 cm².']
+];
+function examFig(i){
+let a='<svg class="plot" viewBox="0 0 490 230" role="img" aria-label="'+examData[i][0]+'"><g font-family="system-ui" font-size="17" font-weight="700" fill="#262b4e">';
+const path=(d,fill='none',dash=false)=>{a+='<path d="'+d+'" stroke="'+(dash?'#a02a53':'#293253')+'" stroke-width="2.3" fill="'+fill+'" '+(dash?'stroke-dasharray="6 4"':'')+'/>'},poly=d=>path(d,'#ffe19a'),dash=d=>path(d,'none',true),txt=(x,y,t)=>a+='<text x="'+x+'" y="'+y+'" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">'+t+'</text>';
+if(i<2){
+let s=48;for(let j=0;j<=9;j++)a+='<path stroke="#64b1cc" d="M'+(29+j*s)+' 40v144"/>';for(let j=0;j<=3;j++)a+='<path stroke="#64b1cc" d="M29 '+(40+j*s)+'h432"/>';
+if(!i){path('M77 40H221L125 184Z','#ffbd7599');path('M269 88H365L269 184Z','#84d58f99');txt(142,90,'I');txt(299,121,'II')}
+else{path('M29 40H125L173 184Z','#7abde699');path('M221 40L413 136V184Z','#ff968999');txt(109,83,'III');txt(387,149,'IV')}
+txt(245,216,'1 hokje = 1 cm²')
+}else if(i===2){
+path('M35 187L285 137H425L175 187Z','#dda76a');path('M105 64L355 14L425 137L175 187Z','#aad9d8b0');path('M35 187L105 64L175 187Z','#d4f0e2b0');dash('M105 64V187');path('M105 175h12v12');txt(105,213,'60 cm');txt(302,185,'110 cm');txt(55,118,'50 cm');txt(167,117,'50 cm');txt(107,151,'40 cm')
+}else if(i===3){
+poly('M16 184L75 34H230L171 184Z');dash('M171 184V34 M171 184L37 131');path('M159 34v12h12 M41 120l11 4 -4 11');txt(208,113,32);txt(153,89,30);txt(92,168,29);
+poly('M278 81L465 38V159L278 202Z');dash('M465 159H278 M278 81L304 196');path('M455 159v-10h10 M302 185l11 -2 2 10');txt(445,102,25);txt(366,151,39);txt(307,120,24)
+}else if(i===4){
+poly('M80 184L188 40H296L356 184Z');dash('M296 40V184');path('M284 184v-12h12');txt(242,29,18);txt(185,205,36);txt(326,205,10);txt(276,112,24);txt(118,99,30)
+}else if(i===5){
+poly('M153 18L303 58V108L153 218Z');dash('M153 58H303M153 18L248 148');path('M153 70h12V58 M240 137l10 -7 8 11');txt(131,126,40);txt(325,89,10);txt(227,77,30);txt(231,126,33);txt(229,24,31);txt(259,170,37);txt(138,48,8)
+}else if(i===6){
+poly('M57 190H273L417 136L273 28H93Z');dash('M273 28V190M273 28H417V136');path('M261 28v12h12 M405 28v12h12');txt(39,202,'A');txt(279,211,'B');txt(434,144,'C');txt(274,20,'D');txt(82,25,'E');txt(433,30,'F');txt(183,22,20);txt(165,212,24);txt(254,112,18);txt(345,22,16);txt(441,85,12)
+}else{
+poly('M41 113L245 45L449 113L245 181Z');dash('M41 113H449 M245 45V181');path('M245 101h12v12');txt(26,118,'P');txt(245,31,'Q');txt(465,118,'R');txt(245,204,'S');txt(159,112,'PR = 24 cm');txt(275,146,'QS = 8 cm')
+}
+return a+'</g></svg>'
+}
+const tasks=examData.map(([title,text,labels,answers,hint],i)=>[title,'D-toets · '+['9a','9b','10','11','12a','12b','13','14'][i],text,hint,answers]);
+function exercise(i){return '<div style="background:white;color:#142345">'+examFig(i)+'</div>'+examData[i][2].map((l,j)=>'<label>'+l+' <input required autocomplete="off" inputmode="decimal" maxlength="12" data-j="'+j+'"></label>').join('')}
+function jump(id){let e=$(id);if(!e)return;e.scrollIntoView({block:'start'});if(innerWidth>900&&id==='#questions')e.scrollTop=0}
+$('nav').onclick=e=>{let a=e.target.closest('a');if(a){e.preventDefault();jump(a.hash)}};
+$('#team').value=state.name;$('#team').oninput=e=>{state.name=e.target.value;save()};
+function correct(x,y){x=x.trim().replace(',','.');return typeof y==='string'?x===y:/^\d+(?:\.\d+)?$/.test(x)&&Number(x)===y}
+function showTask(i){
+const [title,para,text,hint,answers]=tasks[i],node=$('#t'+i);
+if(state.open.includes(i)){
+node.innerHTML='<div class="clue"><small>✓ '+(i+1)+' · '+title+'</small><p>'+hints[i]+'</p><button>Kies '+names[i]+'</button> <button>Toon mogelijke plekken</button></div>';
+node.querySelectorAll('button').forEach((el,j)=>el.onclick=()=>{chosen=i;highlight=!!j;draw();jump('#map')});return}
+node.innerHTML='<details class="task"><summary><span class="badge">'+(i+1)+'</span><div><small>'+para+'</small><h3>'+title+'</h3></div></summary><form><p>'+text+'</p>'+exercise(i)+'<details class="hint"><summary>Rekenhint</summary><p>'+hint+'</p></details><button class="check">Controleer</button><div class="feedback" role="status"></div></form></details>';
+let fields=[...node.querySelectorAll('[data-j]')];
+fields.forEach((f,j)=>{let id=i+'-'+j;f.value=state.notes[id]||'';f.oninput=()=>{state.notes[id]=f.value;save();f.removeAttribute('aria-invalid')}});
+node.querySelector('form').onsubmit=e=>{
+e.preventDefault();let ok=fields.map((f,j)=>{let valid=correct(f.value,answers[j]);f.setAttribute('aria-invalid',!valid);return valid});
+if(!ok.every(Boolean)){node.querySelector('.feedback').textContent='Kijk nog eens naar de rood omlijnde velden. De rekenhint kan je helpen.';fields[ok.indexOf(false)].focus();return}
+state.open.push(i);save();showTask(i);draw();node.scrollIntoView({block:'nearest'});
+}
+}
+$('#tasks').innerHTML=names.map((n,i)=>'<div id="t'+i+'"></div>').join('');tasks.forEach((t,i)=>showTask(i));if($('.task'))$('.task').open=true;
+$('.legend').innerHTML=rooms.map((r,i)=>'<span style="--c:'+colors[i]+'">'+r+'</span>').join('');
+function mark(n){return '<button class="mark '+(state.marks.includes(n)?'on':'')+'" data-mark="'+n+'" aria-label="Arceer '+(n<8?'kolom ':'rij ')+(n%8+1)+'" aria-pressed="'+state.marks.includes(n)+'">'+(n<8?'↓':'→')+'</button>'}
+function draw(){
+let n=state.open.length;
+$('#count').textContent=n+' / 8';$('progress').value=n;
+$('.people').innerHTML=names.map((name,i)=>'<button data-p="'+i+'" class="'+(chosen===i?'on ':'')+(state.pos[i]>=0?'placed':'')+'" aria-pressed="'+(chosen===i)+'">'+face(i)+name+'</button>').join('');
+$('#erase').className='sub '+(chosen===8?'on':'');
+let html='<span></span>'+names.map((_,j)=>mark(j)).join('');
+for(let i=0;i<64;i++){
+let r=row(i),c=col(i),p=state.pos.indexOf(i),isObj=i in obj;if(!c)html+=mark(8+r);
+let desc=rooms[room(i)]+', rij '+(r+1)+', kolom '+(c+1)+', '+(isObj?items[obj[i]]:p<0?'vrij':names[p]);
+let cls=[c===3?'splitX':'',r===3?'splitY':'',state.marks.includes(c)||state.marks.includes(8+r)?'marked':'',isObj?'furn':p>=0?'taken':highlight&&chosen>=0&&chosen<8&&fits(chosen,i)?'possible':''].join(' ');
+let attrs=' title="'+desc+'" aria-label="'+desc+'" class="'+cls+'" style="--c:'+colors[room(i)]+'"';
+html+=isObj?'<span '+attrs+'>'+icons[obj[i]]+'</span>':'<button data-cell="'+i+'" '+attrs+'>'+(p<0?'':face(p)+'<b>'+names[p][0]+'</b>')+'</button>';
+}
+$('#board').innerHTML=html;
+$('#notice').textContent=chosen===8?'Tik op de persoon die je wilt wissen.':chosen<0?'Kies een persoon of open een aanwijzing.':names[chosen]+' · '+(highlight?'De groene randen passen bij deze aanwijzing. Controleer ook de rij en kolom.':'Tik op een leeg vak.');
+$('#verdict').textContent=state.ready?'✓ Alle acht staan goed. Kies de dader.':state.pos.filter(x=>x>=0).length+' van 8 geplaatst';
+$('#verify').disabled=state.ready;
+$('#last').textContent=state.win?'Zaak gesloten.':state.culprit?'De dader is gevonden. Waar is de groene meteoriet?':state.ready?'Wie stond in dezelfde kamer als Victor?':'Open alle acht aanwijzingen en controleer je plattegrond om de verdachten vrij te spelen.';
+$('#accuse').innerHTML=state.culprit?'<button class="gold" id="search">'+(state.win?'Bekijk diploma':'Zoek de meteoriet')+'</button>':state.ready?names.slice(0,7).map((name,i)=>'<button data-accuse="'+i+'">'+name+'</button>').join(''):'';
+}
+$('.people').onclick=e=>{let b=e.target.closest('[data-p]');if(!b)return;chosen=chosen===+b.dataset.p?-1:+b.dataset.p;highlight=false;draw();if(chosen>=0)jump('#map')};
+$('#erase').onclick=()=>{chosen=chosen===8?-1:8;highlight=false;draw();jump('#map')};
+$('#clear').onclick=()=>{state.marks=[];save();draw()};
+$('#board').onclick=e=>{
+let btn=e.target.closest('button');if(!btn)return;
+if(btn.dataset.mark!==undefined){let m=+btn.dataset.mark;state.marks=state.marks.includes(m)?state.marks.filter(x=>x!==m):state.marks.concat(m);save();draw();return}
+let i=+btn.dataset.cell,p=state.pos.indexOf(i),say=t=>$('#notice').textContent=t;
+if(state.ready){jump('#final');return}
+if(chosen===8){if(p>=0)state.pos[p]=-1;chosen=-1}
+else if(chosen<0){if(p<0){jump('#people');return}chosen=p}
+else if(p===chosen){chosen=-1}
+else{
+if(p>=0)return say('Dit vak is al bezet. Verplaats of wis eerst '+names[p]+'.');
+let clash=state.pos.findIndex((v,j)=>j!==chosen&&v>=0&&(row(v)===row(i)||col(v)===col(i)));
+if(clash>=0)return say(names[clash]+' staat al in deze '+(row(state.pos[clash])===row(i)?'rij':'kolom')+'. Probeer een ander vak of verplaats die persoon.');
+state.pos[chosen]=i;chosen=-1}
+highlight=false;save();draw();
+if(state.pos.every(x=>x>=0)&&chosen<0)jump('#people');
+};
+function valid(pos){return new Set(pos.map(row)).size===8&&new Set(pos.map(col)).size===8&&pos.every((v,p)=>fits(p,v))}
+$('#verify').onclick=()=>{
+let v=$('#verdict');if(state.open.length<8){v.textContent='Verzamel eerst nog '+(8-state.open.length)+' aanwijzing(en).';return}
+if(state.pos.includes(-1)){v.textContent='Plaats eerst iedereen, ook Victor.';return}
+if(!valid(state.pos)){let wrong=state.pos.findIndex((x,p)=>!fits(p,x));v.textContent='Herlees de verklaring over '+names[wrong]+'. Past de plek bij de aanwijzing?';return}
+state.ready=true;chosen=-1;save();draw();jump('#final')
+};
+const dialog=$('#dialog');
+function modal(html){dialog.innerHTML=html;if(!dialog.open)dialog.showModal()}
+function diploma(){modal('<small>Sterrenwacht Orion · MAVO/HAVO 2</small><h2 class="win">Zaak opgelost!</h2><p id="signed"></p>'+face(5)+'<p>Bo stond als enige bij Victor in de sterrenzaal. De meteoriet lag verstopt in de tas van Bo. Precies op tijd voor de opening van de tentoonstelling ligt hij weer in de vitrine!</p><b>8 aanwijzingen · 8 juiste plekken · 1 dader</b><p><button id="close" class="gold">Terug naar het dossier</button></p>');$('#signed').textContent='Speurdiploma voor '+(state.name.trim()||'de speurders van MAVO/HAVO 2');$('#close').onclick=()=>dialog.close()}
+function search(){
+if(state.win)return diploma();
+modal('<small>Laatste spoor</small><h2>De steen van Orion</h2><p>De stroom valt weer uit. Beweeg over de foto en tik op de groene meteoriet.</p><button class="sub" id="later">Terug</button><div id="reveal"><button id="key" aria-label="Pak de groene meteoriet">💎</button><div id="dark"></div></div>');
+$('#later').onclick=()=>dialog.close();
+let photo=$('#reveal'),light=e=>{let r=photo.getBoundingClientRect();photo.style.setProperty('--x',e.clientX-r.left+'px');photo.style.setProperty('--y',e.clientY-r.top+'px')};photo.onpointermove=photo.onpointerdown=light;
+$('#key').onclick=()=>{state.win=true;save();draw();diploma()}
+}
+$('#accuse').onclick=e=>{
+if(!state.ready||!e.target.closest('button'))return;
+if(state.culprit)return search();
+let p=+e.target.dataset.accuse;
+if(room(state.pos[p])!==room(state.pos[7])){$('#last').textContent=names[p]+' stond in een andere kamer. Kijk naar de kleur van Victors vak.';return}
+state.culprit=true;save();draw();search()
+};
+$('#restart').onclick=()=>{modal('<h2>Een nieuw dossier?</h2><p>Dit wist de voortgang van dit spel op dit apparaat.</p><button id="no">Annuleren</button><button class="gold" id="yes">Opnieuw beginnen</button>');$('#no').onclick=()=>dialog.close();$('#yes').onclick=()=>{try{localStorage.removeItem(key)}catch{}location.reload()}};
+draw();
+</script><script defer src="/visitor-counter.js?v=entry-1"></script></body></html>

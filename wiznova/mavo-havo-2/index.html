@@ -1,0 +1,211 @@
+<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MAVO/HAVO 2 · Afstand en oppervlakte</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#242744;background:radial-gradient(#d8dced 1px,transparent 1px) 0 0/24px 24px,#f6f7fc;font:clamp(17px,1.48vw,25px)/1.45 system-ui}body.board{font-size:clamp(18px,1.7vw,32px)}
+nav,footer,.row{display:flex;align-items:center;gap:.55em;flex-wrap:wrap}nav,footer{justify-content:space-between}nav{background:#28204b;color:white;padding:.55em 3vw;font-size:.81em}a{font-weight:725;color:inherit;text-decoration:none}
+button,select,input,.btn{background:white;border:1px solid #c1c6df;border-radius:12px;padding:.52em .82em;font:inherit;color:#2c2756;max-width:100%;font-weight:670}input{width:7em}button,.btn,select{cursor:pointer}button:enabled:hover,.btn:hover{box-shadow:0 0 0 3px #ab93df}button:disabled{opacity:.42;cursor:default}.primary{background:#543799;color:white;border-color:#543799}.gold{background:#ffdf87;border-color:#edc154}.row{margin:.65em 0}main{max-width:1620px;width:94%;margin:auto;padding:.65em 0 1.5em}h1,h2,p{margin:0 0 .45em}h1{font-size:clamp(25px,2.4vw,47px);letter-spacing:-.035em;line-height:1.13}h2{font-size:1.2em;line-height:1.22}.label{color:#69449d;letter-spacing:.07em;font-size:.74em;font-weight:800;text-transform:uppercase}progress{width:100%;height:10px;accent-color:#6a40ab;display:block;margin:0 0 .7em}
+section{display:grid;grid-template-columns:1.04fr 1fr;gap:1em;align-items:start}article,aside{border-radius:22px;border:1px solid #dcdff0;background:white;min-width:0;padding:1em;box-shadow:0 9px 22px #32254e0b}aside{background:var(--bg);padding:.7em}aside svg{width:100%;display:block;max-height:47vh}.caption{text-align:center;font-size:.73em;font-weight:600}.strip{height:clamp(76px,10vh,125px);overflow:hidden;border-radius:14px;margin-bottom:.75em}.strip svg{width:100%;height:100%;display:block}.note,details{padding:.75em .85em;border-radius:8px 18px 10px 12px;background:#fff0bc;margin:.75em 0;box-shadow:0 3px #c7842519}details{background:#e8f7f1}summary{cursor:pointer;font-weight:700}li{margin:.3em 0}footer{margin-top:.75em}#message{font-weight:700;color:#923331}#message.good{color:#12654c}label{font-weight:680;display:block;margin-top:.7em}#answer{border:2px solid #7872ac}.strip+div{font-size:.96em}.question{font-weight:760;margin:.7em 0}.tabs{font-size:.88em}.result{margin-top:1em}.result aside svg{height:220px}.result p{margin:.36em 0}.result b{color:#12654c}.bad{color:#ac4427}#next:enabled{background:#136455;border-color:#136455}body:not(.board) main{max-width:1250px}#hintbox{white-space:pre-line}[hidden]{display:none!important}
+@media(max-width:800px){section{grid-template-columns:100%}.strip{height:80px}nav{font-size:14px}nav select{width:100%}aside svg{max-height:34vh}.row{gap:.4em}.tabs a{padding:.4em .5em}article{padding:.8em}footer{font-size:.85em}}
+@media(prefers-reduced-motion:no-preference){.float{animation:drift 4s ease-in-out infinite alternate}.clap{animation:clap 3s ease-in-out infinite alternate}@keyframes drift{to{transform:translate(12px,-7px)}}@keyframes clap{0%,55%,100%{transform:rotate(-24deg)}65%,82%{transform:rotate(0)}}.note,aside{animation:land .4s ease-out}@keyframes land{from{transform:translateY(-13px);opacity:0}}.stroke{stroke-dasharray:6 5;animation:draw 3s linear infinite}@keyframes draw{to{stroke-dashoffset:-44}}}
+</style><nav><a href="/">⌂ Home</a><a href="/wiznova/choose-topic.html?klas=mavohavo2">← MAVO/HAVO 2</a><select id="topic" aria-label="Kies een theorieblok"></select><button id="full">Volledig scherm</button></nav><main></main><script>
+const lessons=[["2.5 A","Oppervlakte van een driehoek","De race om de gouden boei"],["2.5 B","Stomphoekige driehoeken","Het geheim van de rode vlieger"],["2.6 A","Oppervlakte van een parallellogram","Skatepark na zonsondergang"],["2.6 B","Oppervlakte van een trapezium","De verzonken tempel"],["2.6 C","Vlakke figuren splitsen en aanvullen","De verdwenen filmset"]];
+function scene(i){
+const [sky,base,accent]=[['#8cddf4','#11789a','#ed5240'],['#ffcc9b','#3e8563','#cd374f'],['#8f82d4','#332d6a','#53f4db'],['#ffd69b','#235967','#f7a43a'],['#ffafad','#483570','#ffd356']][i];
+let decor=['<path d="M75 130q90 -10 176 1t245 -4V170H0V130" fill="#33bdd1"/><path d="M35 149h60m205 2h60m-213 -15h46" stroke="white" stroke-width="3"/><g class="float"><path fill="#24385b" d="M135 111h142l-22 20h-98Z"/><path d="M205 18v95" stroke="#283255" stroke-width="4"/><path fill="#fff6cb" d="M211 30v74h59Z"/><path fill="#f35a40" d="M199 20v84h-61Z"/><path d="M198 58l-28 32h28" fill="#fcbd46"/></g><path d="M378 120l7-21h9l7 21z" fill="#ffb932"/>',
+'<path d="M0 113Q150 66 302 125T500 100V165H0" fill="#548368"/><path d="M0 98Q90 127 182 114T500 135V165H0" fill="#24566a"/><g class="float"><path d="M54 144Q112 59 210 76" fill="none" stroke="#694442" stroke-width="2"/><path d="M185 54l86 -32 -20 81z" fill="#cb3751" stroke="#852c4b" stroke-width="2"/><path d="M185 54l51 8 35-40" fill="#fff2b0"/><path d="M251 103q55 34 80 -19t80 14" stroke="#ca3960" stroke-width="3" fill="none"/><path d="M285 108l26 14-4-25-22 25M344 70l26 14-4-25-22 25" fill="#ff775a"/></g>',
+'<path d="M0 102h45V58h35v35h30V40h41v70h186V49h40v29h20V32h39v66h64V165H0" fill="#43366f"/><path d="M0 154L100 91H440L370 154Z" fill="#282d55" stroke="#6cedff" stroke-width="4"/><path d="M50 150L120 102H404L348 150Z" fill="none" stroke="#ff88bf" stroke-width="3"/><g class="float"><g transform="rotate(-13 245 68)"><path d="M158 54q15 20 34 20h109q16 0 30-20" stroke="#53f4db" stroke-width="13" fill="none"/><circle cx="201" cy="93" r="11" fill="#ffbd61"/><circle cx="290" cy="93" r="11" fill="#ffbd61"/></g></g>',
+'<path d="M0 110L120 30l74 88L410 40l90 63v60H0" fill="#509784"/><path d="M152 135L200 29h100l48 106" fill="#ee9842" stroke="#945531" stroke-width="4"/><path d="M194 134L228 30h44l34 104" fill="#ffd974"/><path d="M229 134V79h42v55" fill="#623550"/><path d="M186 29h128V15H186z" fill="#aa6235"/><path d="M0 121Q89 100 199 126T500 110V166H0" fill="#227e89"/><g class="float"><path d="M60 140h70m240 3h54m-130-5h34" stroke="#abf8d3" stroke-width="4"/></g>',
+'<path d="M89 151V55l69-33 86 43v86M253 151V45h42v23l76-40v123" fill="#6d447a" stroke="#3a3057" stroke-width="4"/><path d="M141 151V91h38v60M310 85h34v30h-34" fill="#ffe59e"/><g transform="translate(210 63) rotate(-8)"><rect width="106" height="75" rx="6" fill="#252641"/><path d="M12 32h82M12 48h82M12 61h49" stroke="#fff9ee" stroke-width="3"/><path d="M0 8h106" stroke="white" stroke-width="14" stroke-dasharray="14"/><g class="clap"><path d="M0 0h110" stroke="#24233c" stroke-width="17"/><path d="M0 0h110" stroke="white" stroke-width="14" stroke-dasharray="14"/></g></g>'][i];
+return '<svg viewBox="0 0 500 162" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="500" height="162" fill="'+sky+'"/><circle cx="363" cy="54" r="38" fill="#fff1b1"/><path d="M0 95L70 68l70 35 44-31 93 26 65-19 65 21 93-42v105H0Z" fill="'+base+'" opacity=".42"/><path d="M0 106q74-16 150 0t350 0v58H0Z" fill="'+base+'"/><path d="M55 33q8-5 15 3q5-7 14-5M98 21q7-4 12 3q6-7 13-6" fill="none" stroke="#39335a" stroke-width="2"/>'+decor+'</svg>'
+}
+const $=s=>document.querySelector(s),main=$('main'),query=new URLSearchParams(location.search),mode=query.get('modus')||'theorie',board=mode==='bord',test=mode==='test',theory=mode==='theorie',sectionMax=board?4:5,part=Math.min(sectionMax,Math.max(0,parseInt(query.get('les'))||0)),mix=part===5,fmt=x=>String(+x.toFixed(5)).replace('.',','),url=(i,m)=>'?les='+i+'&modus='+m;
+const topics=lessons.map(([n,t])=>n+' · '+t).concat('2.5 en 2.6 samen');
+topics.slice(0,sectionMax+1).forEach((t,i)=>$('#topic').add(new Option(t,i)));$('#topic').value=part;$('#topic').onchange=e=>location.href=url(e.target.value,mode);
+document.title=(board?'Bordles · ':'')+topics[part]+' | Wiznova';document.body.classList.toggle('board',board);
+$('#full').hidden=!document.fullscreenEnabled;$('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();document.onfullscreenchange=()=>$('#full').textContent=document.fullscreenElement?'Kleiner scherm':'Volledig scherm';
+const tips=[
+['De oppervlakte van een driehoek','Kies een zijde als basis. Trek vanuit de tegenoverliggende hoek een lijn loodrecht op die basis. De rechte hoek herken je aan het vierkantje.','Twee gelijke driehoeken passen samen in een parallellogram. Neem dus de helft van basis × hoogte.','½ × basis × hoogte'],
+['De hoogte buiten de driehoek','Een stompe hoek is groter dan 90°. Verleng de gekozen basis als de loodlijn buiten de driehoek valt.','Gebruik alleen de oorspronkelijke basis. De verlenging helpt bij het tekenen en telt niet mee.','½ × basis × bijbehorende hoogte'],
+['Een scheve rechthoek?','De overstaande zijden van een parallellogram zijn evenwijdig. De hoogte is de loodrechte afstand tussen die zijden.','Knip links in gedachten een driehoekje af en schuif het naar rechts. De rechthoek die ontstaat heeft dezelfde oppervlakte.','basis × bijbehorende hoogte'],
+['Twee evenwijdige zijden','Zoek de twee evenwijdige zijden. De hoogte is de loodrechte afstand ertussen.','Neem de gemiddelde lengte van de evenwijdige zijden en vermenigvuldig die met de hoogte.','½ × (onderkant + bovenkant) × hoogte'],
+['Splitsen of aanvullen','Verdeel de figuur in bekende vormen. Tel de oppervlakten bij elkaar op. Je kunt ook een grote rechthoek tekenen en het ontbrekende deel aftrekken.','Gebruik de stippellijn. Kijk welke stukken wel en welke niet bij de gekleurde figuur horen.','splitsen → optellen · aanvullen → aftrekken']
+];
+const tints=['#dff4ff','#fff0da','#ece6ff','#d6f4ea','#ffe7ef'];
+function figure(k,b,h,x,unit,hide=''){
+const notch=k===5,shape=k===4||notch,ext=k===1?x:0,top=shape?h+x:h,span=b+ext+(k===2?Math.floor(b/4):0),z=Math.min(358/span,204/top),X=v=>64+(365-span*z)/2+v*z,Y=v=>259-(204-top*z)/2-v*z,point=(a,c)=>X(a)+','+Y(c),num=(v,id)=>hide===id?'?':fmt(v);
+let out='<svg viewBox="0 0 500 322" role="img" aria-label="Meetkundige tekening, maten in '+unit+'"><defs><pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="1.25" fill="#627ba0" opacity=".22"/></pattern></defs><rect width="500" height="322" rx="14" fill="url(#dots)"/>';
+function line(a,c,u,v,stroke='#af3258',dashed=true){out+='<path d="M'+point(a,c)+'L'+point(u,v)+'" fill="none" stroke="'+stroke+'" stroke-width="2.6" '+(dashed?'class="stroke"':'')+'/>'}
+function label(a,c,t,dx=0,dy=0,color='#28244c'){out+='<text x="'+(X(a)+dx)+'" y="'+(Y(c)+dy+7)+'" text-anchor="middle" font-size="21" font-weight="750" stroke="#fff" paint-order="stroke" stroke-width="5" fill="'+color+'">'+t+'</text>'}
+function corner(a,c,dir){out+='<path d="M'+X(a)+' '+(Y(c)-13)+'h'+13*dir+'v13" stroke="#992748" stroke-width="2.4" fill="none"/>'}
+let s=k===2?Math.floor(b/4):k===3?(b-x)/2:k===1?b+x:k===0?b*.38:b/2;
+let poly=k<=1?[[0,0],[b,0],[s,h]]:k<=3?[[0,0],[b,0],[s+(k===2?b:x),h],[s,h]]:notch?[[0,0],[b,0],[b,h],[0,h+x]]:[[0,0],[b,0],[b,h],[b/2,h+x],[0,h]];
+out+='<polygon points="'+poly.map(a=>point(...a)).join(' ')+'" fill="'+['#fdbd6d','#f69b8a','#b8a4fa','#7edcc1','#ffaabb','#ffaabb'][k]+'" stroke="#2b3656" stroke-width="3" stroke-linejoin="round"/>';
+label(b/2,0,num(b,'b')+' '+unit,0,29);
+if(!shape){
+ if(k===1)line(b,0,s,0,'#444a69');
+ line(s,0,s,h);corner(s,0,k===1?-1:1);label(s,h/2,num(h,'h')+' '+unit,k===1?34:38,0,'#94294d');
+ if(k===3)label(b/2,h,num(x,'x')+' '+unit,0,-25);
+ 
+ if(k===1)label(b+x/2,0,num(x,'x')+' '+unit,0,29);
+}else{
+ if(notch){line(0,h+x,b,h+x);line(b,h,b,h+x);corner(b,h,-1)}
+ else{line(0,h,b,h);line(b/2,h,b/2,h+x);corner(b/2,h,1)}
+ label(0,notch?(h+x)/2:h/2,num(notch?h+x:h,'h')+' '+unit,-32,0);
+ label(notch?b:b/2,h+x/2,num(x,'x')+' '+unit,34,0,'#94294d')
+}
+return out+'</svg>'
+}
+// Figuren voor de digitale D-toets. De maten in de figuren zijn leidend.
+const examData=[
+['Rooster I en II','Eén hokje is 1 bij 1 cm. Bereken beide oppervlakten.',['I (cm²)','II (cm²)'],[4.5,2],'Tel de vakjes langs een zijde en meet de loodrechte hoogte in hokjes.','I = ½ × 3 × 3 = 4,5 cm². II = ½ × 2 × 2 = 2 cm².'],
+['Rooster III en IV','Elk hokje is 1 cm². Kies bij IV een verticale basis.',['III (cm²)','IV (cm²)'],[3,2],'De hoogte mag buiten de driehoek vallen. Bij een verticale basis meet je de hoogte horizontaal.','III = ½ × 2 × 3 = 3 cm². IV = ½ × 1 × 4 = 2 cm².'],
+['Het konijnenhok','De bodem is van hout. De twee driehoekige uiteinden en de twee schuine zijvlakken zijn van gaas. Bereken de oppervlakten in m².',['Bodem (m²)','Gaas (m²)'],[.66,1.34],'Werk eerst in cm². Het gaas bestaat uit twee driehoeken en twee rechthoeken. Deel cm² door 10 000 om m² te krijgen.','Bodem = 60 × 110 = 6600 cm² = 0,66 m². Gaas = 2 × ½ × 60 × 40 + 2 × 50 × 110 = 13 400 cm² = 1,34 m².'],
+['Twee parallellogrammen','Zoek voor elke figuur de hoogte die bij de gegeven zijde hoort. Alle maten zijn in mm.',['Links (mm²)','Rechts (mm²)'],[928,975],'Volg de rechtehoektekens. De hoogten van 30 en 24 mm horen bij andere zijden.','Links hoort 29 bij de zijde van 32 mm, dus 32 × 29 = 928 mm². Rechts hoort 39 bij 25 mm, dus 25 × 39 = 975 mm².'],
+['Het eerste trapezium','Bereken de oppervlakte in mm². Let op de twee stukken van de onderkant.',['Oppervlakte (mm²)'],[768],'Tel de twee stukken van de onderste zijde op. Gebruik de loodrechte hoogte.','Onderkant = 36 + 10 = 46. Oppervlakte = ½ × (46 + 18) × 24 = 768 mm².'],
+['Het gedraaide trapezium','De evenwijdige zijden staan nu rechtop. Alle maten zijn in mm.',['Oppervlakte (mm²)'],[750],'Zoek de afstand loodrecht tussen de twee verticale zijden.','De hoogte loopt horizontaal. ½ × (40 + 10) × 30 = 750 mm².'],
+['De vijfhoek','Bereken de oppervlakte van ABCDE in mm². Gebruik de stippellijn om de figuur te splitsen.',['Oppervlakte (mm²)'],[540],'Het linkerdeel is een trapezium. Gebruik voor de driehoek rechts de verticale zijde als basis.','Trapezium = ½ × (20 + 24) × 18 = 396. Driehoek = ½ × 18 × 16 = 144. Samen 540 mm².'],
+['De ruit','Ruit PQRS heeft diagonalen PR van 24 cm en QS van 8 cm. Bereken de oppervlakte.',['Oppervlakte (cm²)'],[96],'De diagonalen staan loodrecht op elkaar en halveren elkaar. Splits langs PR.','Twee driehoeken van ½ × 24 × 4 cm² geven samen 96 cm².']
+];
+function examFig(i){
+let a='<svg class="plot" viewBox="0 0 490 230" role="img" aria-label="'+examData[i][0]+'"><g font-family="system-ui" font-size="17" font-weight="700" fill="#262b4e">';
+const path=(d,fill='none',dash=false)=>{a+='<path d="'+d+'" stroke="'+(dash?'#a02a53':'#293253')+'" stroke-width="2.3" fill="'+fill+'" '+(dash?'stroke-dasharray="6 4"':'')+'/>'},poly=d=>path(d,'#ffe19a'),dash=d=>path(d,'none',true),txt=(x,y,t)=>a+='<text x="'+x+'" y="'+y+'" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">'+t+'</text>';
+if(i<2){
+let s=48;for(let j=0;j<=9;j++)a+='<path stroke="#64b1cc" d="M'+(29+j*s)+' 40v144"/>';for(let j=0;j<=3;j++)a+='<path stroke="#64b1cc" d="M29 '+(40+j*s)+'h432"/>';
+if(!i){path('M77 40H221L125 184Z','#ffbd7599');path('M269 88H365L269 184Z','#84d58f99');txt(142,90,'I');txt(299,121,'II')}
+else{path('M29 40H125L173 184Z','#7abde699');path('M221 40L413 136V184Z','#ff968999');txt(109,83,'III');txt(387,149,'IV')}
+txt(245,216,'1 hokje = 1 cm²')
+}else if(i===2){
+path('M35 187L285 137H425L175 187Z','#dda76a');path('M105 64L355 14L425 137L175 187Z','#aad9d8b0');path('M35 187L105 64L175 187Z','#d4f0e2b0');dash('M105 64V187');path('M105 175h12v12');txt(105,213,'60 cm');txt(302,185,'110 cm');txt(55,118,'50 cm');txt(167,117,'50 cm');txt(107,151,'40 cm')
+}else if(i===3){
+poly('M16 184L75 34H230L171 184Z');dash('M171 184V34 M171 184L37 131');path('M159 34v12h12 M41 120l11 4 -4 11');txt(208,113,32);txt(153,89,30);txt(92,168,29);
+poly('M278 81L465 38V159L278 202Z');dash('M465 159H278 M278 81L304 196');path('M455 159v-10h10 M302 185l11 -2 2 10');txt(445,102,25);txt(366,151,39);txt(307,120,24)
+}else if(i===4){
+poly('M80 184L188 40H296L356 184Z');dash('M296 40V184');path('M284 184v-12h12');txt(242,29,18);txt(185,205,36);txt(326,205,10);txt(276,112,24);txt(118,99,30)
+}else if(i===5){
+poly('M153 18L303 58V108L153 218Z');dash('M153 58H303M153 18L248 148');path('M153 70h12V58 M240 137l10 -7 8 11');txt(131,126,40);txt(325,89,10);txt(227,77,30);txt(231,126,33);txt(229,24,31);txt(259,170,37);txt(138,48,8)
+}else if(i===6){
+poly('M57 190H273L417 136L273 28H93Z');dash('M273 28V190M273 28H417V136');path('M261 28v12h12 M405 28v12h12');txt(39,202,'A');txt(279,211,'B');txt(434,144,'C');txt(274,20,'D');txt(82,25,'E');txt(433,30,'F');txt(183,22,20);txt(165,212,24);txt(254,112,18);txt(345,22,16);txt(441,85,12)
+}else{
+poly('M41 113L245 45L449 113L245 181Z');dash('M41 113H449 M245 45V181');path('M245 101h12v12');txt(26,118,'P');txt(245,31,'Q');txt(465,118,'R');txt(245,204,'S');txt(159,112,'PR = 24 cm');txt(275,146,'QS = 8 cm')
+}
+return a+'</g></svg>'
+}const stories=[
+[
+['De laatste boot','Op de kade van Veere wachten twaalf boten. Juist het zeil van de kleinste boot, De Vonk, is gescheurd. Noor vindt een tekening van het oude zeil.','Welke maat is de hoogte vanaf de onderkant?','h',6,4,0],
+['Een lap uit de loods','De zeilmaker rolt een rechthoekige lap uit. Die is precies zo breed en hoog als het zeil op de tekening. Hij wil weten hoeveel doek hij uit het rek haalt.','Hoe groot is de hele rechthoekige lap?','rect',6,4,0],
+['Knip langs de lijnen','Noor tekent de twee schuine lijnen op de lap. De zeilmaker knipt de hoeken eraf en legt de restjes apart.','Hoeveel vierkante meter doek zit er in het driehoekige zeil?','area',6,4,0],
+['Het teken van de vos','Het team wil een oranje vos op de kleine vlag boven in de mast. De drukker heeft de oppervlakte van de vlag nodig.','Wat is de oppervlakte van dit vlaggetje?','area',15,8,0,'cm'],
+['Alarm bij de start','De wind trekt aan. De jury laat alleen boten toe met een stormzeil van maximaal 10 m². De Vonk heeft een reservezeil.','Hoe groot is dat zeil? Bespreek of de boot mag starten.','area',5,4,0],
+['Zes boten achter ons','Halverwege laat het stiksel los. Noor plakt twee identieke driehoekige reparatiestukken op het gat, aan elke kant één.','Hoeveel cm² reparatiedoek gebruikt ze samen?','double',9,7,0,'cm'],
+['Een blik op de concurrent','De boot naast De Vonk heeft een zeil van 18 m². De bemanning houdt de onderkant achter de reling verborgen.','Hoeveel meter is de basis van hun zeil?','base',6,6,0],
+['De gouden boei','De Vonk vaart als eerste langs de boei. Aan de finish hangt een driehoekig spandoek van 20 m². Noor wil weten hoe hoog ze de mast moet uitschuiven.','Wat is de loodrechte hoogte van het doek?','height',10,4,0]
+],
+[
+['Een briefje in het zand','Op het strand ligt een rode vlieger. Op de staart staat: “Vind de basis en volg mijn spoor.” De stippellijn loopt door tot buiten het doek.','Hoe lang is alleen de onderkant van het gekleurde doek?','b',6,4,3],
+['Recht naar beneden','Mika houdt een touwtje met een schelp aan de bovenste punt. De schelp komt naast de vlieger terecht. Zijn zus denkt dat dit niet kan.','Hoe lang is de loodlijn van de punt naar de verlengde basis?','h',6,4,3],
+['Het eerste cijferslot','Aan de vlieger hangt een kokertje. Op het slot staat een klein vierkantje met de letters cm². De afmetingen op het papier horen bij dit stukje vliegerdoek.','Welke oppervlakte opent het slot?','area',18,12,6,'cm'],
+['De schaduw op het strand','In het kokertje zit een kaart van de strandtent. De rode luifel werpt precies de driehoekige schaduw op de tekening.','Hoeveel vierkante meter zand ligt in de schaduw?','area',7,4,2],
+['De verkeerde streep','Op een paal heeft iemand gerekend met de hele lijn over de grond, inclusief het gestippelde stukje. In de uitkomst zit dus een driehoek te veel.','Hoe groot is alleen de extra, ongekleurde driehoek rechts?','extra',8,6,3],
+['De tweelingvliegers','Twee vliegers met elk zo’n rode punt vliegen naast elkaar naar de duinen. Samen tonen ze de volgende code.','Hoeveel cm² rood doek hebben de twee punten samen?','double',15,9,5,'cm'],
+['Een gescheurd patroon','In de duinen vindt Mika het oorspronkelijke patroon. De basis is afgescheurd. De maker noteerde een oppervlakte van 72 cm².','Hoe lang was de basis, zonder de verlenging?','base',16,9,5,'cm'],
+['De eigenaar','Een klein meisje wacht bij de strandwacht. Ze herkent de vlieger aan het rode vlak van precies 90 cm². Eén maat ontbreekt.','Welke hoogte hoort bij haar vlieger?','height',18,10,6,'cm']
+],
+[
+['De donkere bocht','Vanavond opent het skatepark. De bocht ligt in het donker en de schilder moet er een lichtgevend parallellogram op aanbrengen.','Hoe breed is de gekleurde strook loodrecht op de basis?','h',8,3,0],
+['De eerste verfpot','Yara wil de verf bestellen. De winkel rekent per vierkante meter. Een collega wil de oppervlakte halveren omdat de zijkant schuin loopt.','Hoeveel m² moet Yara werkelijk verven?','area',8,3,0],
+['Knip en schuif','Een skater schuift het linker driehoekje van een papieren model naar rechts. Zo ontstaat een rechthoek.','Wat is de oppervlakte van die rechthoek?','area',12,5,0,'cm'],
+['Een streep neon','Twee identieke lichtvlakken markeren het begin en het einde van de baan. De leverancier wil één getal voor de bestelling.','Hoeveel m² folie is samen nodig?','double',6,3,0],
+['De stickerwedstrijd','De winnaar mag een sticker op de ramp plakken. Het drukvel kost € 2 per 100 cm². Bereken eerst de maat van de sticker.','Hoeveel cm² is één sticker?','area',25,8,0,'cm'],
+['Het laatste restje','Er ligt nog 40 m² rubber. De ploeg snijdt de afgebeelde landingsmat eruit.','Hoeveel m² rubber blijft over?','remain',9,4,0],
+['Het scorebord','Het scorebord beslaat 42 m². De ploeg moet een lichtstrip langs de onderkant plakken.','Hoeveel meter lichtstrip is nodig?','base',7,6,0],
+['Licht aan!','Het laatste bord van 36 m² past onder de brug als het hooguit 4 meter hoog is. Het publiek telt al af.','Hoe hoog is het bord? Bespreek of het past.','height',12,3,0]
+],
+[
+['Het water zakt','Bij eb duikt een tempel op. Een trapezium op de deur heeft twee evenwijdige randen. Op de deur staat: “Voeg de randen samen.”','Hoe lang zijn de evenwijdige zijden bij elkaar?','sum',10,4,6],
+['De brug van basalt','Een tweede inscriptie vraagt om het gemiddelde van de twee evenwijdige randen. Dan schuift de brug uit.','Wat is de gemiddelde lengte?','mean',10,4,6],
+['De eerste tegel','Aan het einde van de brug ligt een gouden tegel. Alleen de oppervlakte in cm² past in het slot van de poort.','Hoe groot is de tegel?','area',10,4,6,'cm'],
+['De spiegelzaal','Een spiegel maakt van de wand twee gelijke trapezia. Samen lijken ze één groot parallellogram.','Wat is de totale oppervlakte van de wand en het spiegelbeeld?','double',12,5,8],
+['De zandloper','De vloer vult zich met zand. Er is genoeg zeil voor 35 m². De leerlingen willen de hele vloer bedekken.','Hoeveel m² is de vloer? Bespreek of het zeil groot genoeg is.','area',11,4,6],
+['De stenen boot','Een trapeziumvormig vlot van 24 m² drijft naar de volgende kamer. De hoogte staat onder een laag algen.','Welke loodrechte hoogte hoort bij het vlot?','height',8,4,4],
+['De laatste poort','Het onderste deel van de deur zit onder water. Op de muur staat dat de deur 30 m² groot is.','Hoe lang is de onderste evenwijdige rand?','base',9,4,6],
+['De schatkamer','Het laatste slot heeft de vorm van een trapezium. De smalle bovenrand is weggesleten. De oppervlakte is 54 cm².','Hoe lang is de bovenrand?','upper',12,6,6,'cm']
+],
+[
+['Een lege studio','De regisseur komt binnen en ziet alleen een lege vloer. De gevel voor de openingsscène is verdwenen. Op een foto staat de bouwtekening.','Hoeveel m² is de rechthoek onder het dak?','wall',8,4,3],
+['De dakploeg','In de opslag ligt een driehoekig doek. Het moet het hele dak boven de stippellijn bedekken.','Hoeveel m² doek is voor het dak nodig?','roof',8,4,3],
+['De nieuwe gevel','De timmerman zet het dak op de muur. De schilder wil weten hoeveel hout hij in totaal moet schilderen.','Wat is de oppervlakte van de hele gevel?','area',8,4,3],
+['Een scheve schaduw','Het volgende decor heeft één schuine bovenkant. De ploeg koopt een rechthoekige plaat en zaagt rechtsboven een stuk weg.','Hoe groot is de complete plaat vóór het zagen?','full',10,4,3],
+['Het afgezaagde stuk','De decorbouwer wil van het reststuk een wegwijzer maken. Ze meet de driehoek die buiten de gekleurde vorm ligt.','Hoeveel m² is alleen die driehoek?','cut',10,4,3],
+['Het spookhuis','De camera draait naar de gekleurde gevel met het schuine dak. Alleen dat deel krijgt een laag donkere verf.','Hoeveel m² moet worden geverfd?','areaCut',10,4,3],
+['Twee straten verder','De regisseur wil een straat met twee identieke huisjes. De achterkanten komen niet in beeld.','Hoeveel m² zijn beide voorgevels samen?','double',6,3,2],
+['De première','Het laatste decor is een reusachtig schuin scherm. De projector kan precies 60 m² belichten. Iedereen wacht op het sein van de regisseur.','Bereken het gekleurde oppervlak. Kan de film beginnen?','areaCut',12,3,4]
+]];
+function make(k,b,h,x,u,type){
+let cut=['full','cut','areaCut'].includes(type),r=cut?5:k,
+area=[b*h/2,b*h/2,b*h,(b+x)*h/2,b*h+b*x/2,b*(h+x)-b*x/2][r],
+sq=u+'²',unit=['h','b','height','base','sum','mean','upper'].includes(type)?u:sq,
+answer=({b,h,rect:b*h,area,areaCut:area,double:2*area,base:b,height:h,extra:x*h/2,remain:40-area,sum:b+x,mean:(b+x)/2,upper:x,wall:b*h,roof:b*x/2,full:b*(h+x),cut:b*x/2})[type],
+hide=({base:'b',height:'h',upper:'x'})[type],
+eq=['½ × '+b+' × '+h,'½ × '+b+' × '+h,b+' × '+h,'½ × ('+b+' + '+x+') × '+h,b+' × '+h+' + ½ × '+b+' × '+x,b+' × '+(h+x)+' − ½ × '+b+' × '+x][r];
+let reverse=({base:k===3?'2 × '+fmt(area)+' : '+h+' − '+x:(k===2?'':'2 × ')+fmt(area)+' : '+h,height:k===3?'2 × '+fmt(area)+' : ('+b+' + '+x+')':(k===2?'':'2 × ')+fmt(area)+' : '+b,upper:'2 × '+fmt(area)+' : '+h+' − '+b})[type];
+const explain=reverse||({double:'2 × ('+eq+')',extra:'½ × '+x+' × '+h,roof:'½ × '+b+' × '+x,wall:b+' × '+h,full:b+' × '+(h+x),cut:'½ × '+b+' × '+x,rect:b+' × '+h,mean:'('+b+' + '+x+') : 2',sum:b+' + '+x,remain:'40 − ('+eq+')'})[type]||eq;
+let hint=({b:'Zoek de gekleurde rand. Laat de stippellijn buiten de driehoek weg.',h:'Zoek het rechtehoektekentje. Welke lijn staat loodrecht op de basis?',rect:'Gebruik de breedte en de hoogte van de hele lap. Je hebt nog niets weggeknipt.',extra:'Neem alleen het gestippelde stukje grond als basis en gebruik de hoogte van de punt.',wall:'Laat het dak weg en vermenigvuldig de breedte met de hoogte van de muur.',roof:'De basis van het dak is net zo breed als de muur.',cut:'Het witte stuk is een driehoek met dezelfde breedte als de hele plaat.',full:'Neem de grootste hoogte en de volledige breedte.',sum:'Welke twee zijden lopen evenwijdig?',mean:'Tel de twee lengtes op en verdeel de som eerlijk over twee zijden.',areaCut:'Begin met de volledige rechthoek. Trek de witte driehoek eraf.'})[type]||tips[k][1];
+let extra=({b:'De basis eindigt bij de hoek van het gekleurde vlak.',h:'Meet geen schuine rand. Kijk welke maat bij de gestippelde loodlijn staat.',rect:'Vermenigvuldig de twee maten.',double:'Bereken eerst één vlak en verdubbel de uitkomst.',remain:'Trek de oppervlakte van de mat af van de voorraad.',height:'Deel de oppervlakte door de basis of de gemiddelde breedte. Bij een driehoek moet je eerst de oppervlakte verdubbelen.',base:k===3?'Bereken de som van de evenwijdige zijden en trek de bekende zijde eraf.':'Deel door de hoogte. Bij een driehoek verdubbel je eerst de oppervlakte.',upper:'Vind eerst de gemiddelde breedte. Verdubbel die en trek de onderkant eraf.',sum:'Gebruik de bovenkant en de onderkant.',mean:'Deel de som door twee.',wall:'Gebruik de hoogte tot aan de stippellijn.',roof:'Neem de helft van breedte × dakhoogte.',full:'Denk de missende hoek erbij.',cut:'Neem de helft van breedte × hoogte van het ontbrekende stuk.',extra:'Gebruik de helft van basis × hoogte.',areaCut:'De hoogte van de witte driehoek staat rechts.'})[type]||tips[k][2];
+return {k,answer:[answer],labels:[unit],art:figure(r,b,h,x,u,hide),hint:[hint,extra],solution:explain+' = '+fmt(answer)+' '+unit,area,sq}
+}
+function practice(k,j){
+const n=j+1,b=6+2*n,h=3+n,x=k===3?b-4:2+n%3,u=n%2?'cm':'m';
+const kind=k===4?['area','areaCut','roof','areaCut','double'][j]:['area','area','height','base',k===3?'upper':'double'][j];
+const q=make(k,b,h,x,u,kind);
+q.title=['Vlaggenatelier','Driehoekig schaduwdoek','Vloer van de sporthal','Trapeziumvormig raam','Decorbouw'][k];
+q.ask=({height:'De oppervlakte is '+fmt(q.area)+' '+q.sq+'. Bereken de hoogte.',base:'De oppervlakte is '+fmt(q.area)+' '+q.sq+'. Bereken de lengte van de onderkant.',upper:'De oppervlakte is '+fmt(q.area)+' '+q.sq+'. Bereken de bovenkant.',double:'Bereken de totale oppervlakte van twee van deze figuren.',roof:'Bereken alleen de oppervlakte van het dak boven de stippellijn.'})[kind]||'Bereken de oppervlakte van de gekleurde figuur.';
+return q}
+const total=board||mix&&test?8:5;
+let pos=0,passed=0,results=[];
+function question(i){
+if(board){let [title,story,ask,type,b,h,x,u='m']=stories[part][i];return {...make(part,b,h,x,u,type),title,story,ask}}
+if(mix&&test){let [title,ask,labels,answer,,solution]=examData[i];return {k:[0,1,0,2,3,3,4,4][i],title,ask,labels,answer,solution,art:examFig(i)}}
+let k=mix?i:part;
+if(!test)return practice(k,mix?[0,1,2,0,1][i]:i);
+let b=10+2*i,h=4+i,x=k===3?b-6:3+i%2,kind=k===4?['area','areaCut','roof','cut','double'][i]:['area','double','base','height',k===3?'upper':'area'][i],q=make(k,b,h,x,i%2?'mm':'cm',kind);
+q.title=topics[k];q.ask=({base:'De oppervlakte is '+fmt(q.area)+' '+q.sq+'. Bereken de basis aan de onderkant.',height:'De oppervlakte is '+fmt(q.area)+' '+q.sq+'. Bereken de hoogte.',upper:'De oppervlakte is '+fmt(q.area)+' '+q.sq+'. Bereken de bovenzijde.',double:'Wat is de oppervlakte van twee van deze figuren samen?',cut:'Hoe groot is de ontbrekende driehoek?',roof:'Hoe groot is alleen het dak?'})[kind]||'Hoe groot is de gekleurde oppervlakte?';return q
+}
+const btn=(i,m,l)=>'<a class="btn '+(m===mode?'primary':'')+'" href="'+url(i,m)+'">'+l+'</a>';
+function head(){
+return '<div class="label">'+(board?topics[part]+' · Bordles':mix&&test?'Diagnostische toets · Opgaven 9 t/m 14':'MAVO/HAVO 2 · Hoofdstuk 2')+'</div><h1>'+(board?lessons[part][2]:topics[part])+'</h1>'+(board?'':'<div class="row tabs">'+btn(part,'theorie','Theorie')+btn(part,'oefenen','Oefenen')+btn(part,'test','Test')+'</div>')}
+function learn(k){
+let q=make(k,8,4,k===3?6:3,'cm','area'),t=tips[k];
+return '<section class="result"><aside>'+q.art+'</aside><article><div class="label">'+lessons[k][0]+'</div><h2>'+t[0]+'</h2><p>'+t[1]+'</p><p>'+t[2]+'</p><div class="note"><b>'+t[3]+'</b></div><b>Voorbeeld</b><p>'+q.solution+'</p>'+(k===4?'<details><summary>Zo werkt aanvullen</summary>'+figure(5,8,4,3,'cm')+'Vul aan tot een rechthoek en haal de witte driehoek weg. 8 × 7 − ½ × 8 × 3 = 44 cm².</details>':'')+'<div class="row">'+btn(k,'oefenen','Oefenen →')+btn(k,'bord','Open bordles')+'</div></article></section>'
+}
+function num(v){return /^\d+(?:[,.]\d+)?$/.test(v.trim())?Number(v.trim().replace(',','.')):NaN}
+function render(){
+if(theory){main.innerHTML=head()+(mix?[0,1,2,3,4]:[part]).map(learn).join('');return}
+const q=question(pos),done=pos<passed,entry=results[pos];
+document.body.style.setProperty('--bg',tints[q.k]);
+main.innerHTML=head()+'<progress max="'+total+'" value="'+passed+'"></progress><section><aside>'+q.art+'<div class="caption">'+(mix&&test?['9 · I en II','9 · III en IV','10','11','12 · links','12 · rechts','13','14'][pos]+' · D-toets':'Maten in de tekening · Reken met de gegeven getallen')+'</div></aside><article>'+(board?'<div class="strip">'+scene(part)+'</div>':'')+'<div class="label">'+(board?(pos===0?'Klassikale start':pos===7?'Finale':'Opdracht'):test?'Test':'Oefening')+' '+(pos+1)+' / '+total+'</div><h2>'+q.title+'</h2><p>'+(q.story||'')+'</p><div class="question">'+q.ask+'</div><form>'+q.labels.map((label,j)=>'<label><input id="a'+j+'" aria-label="'+label+'" inputmode="decimal" autocomplete="off" required maxlength="12"> '+label+'</label>').join('')+'<div class="row"><button id="submit" class="primary">'+(test?pos===total-1?'Lever in':'Volgende →':'Controleer')+'</button>'+(test?'':'<button type="button" class="gold" id="hint">Hint</button>')+'</div></form><div role="status" id="message"></div><div class="note" hidden id="hintbox"></div><div id="work"></div></article></section><footer><button id="back" '+(pos===0?'disabled':'')+'>← Vorige</button>'+(test?'<small>Je krijgt je score na afloop.</small>':'<button class="primary" id="next" disabled>'+(pos===total-1?'Afronden':'Volgende →')+'</button>')+'</footer>';
+const fields=q.labels.map((_,j)=>$('#a'+j));if(entry)fields.forEach((f,j)=>f.value=entry.vals[j]);
+const msg=$('#message');
+function unlock(){fields.forEach(f=>f.disabled=true);$('#submit').disabled=true;$('#hint').hidden=true;$('#hintbox').hidden=true;$('#next').disabled=false;msg.className='good';msg.textContent='✓ Goed! '+(board?'Leg uit hoe je dat hebt gevonden.':'Ga door naar de volgende opgave.');if(!board)$('#work').innerHTML='<details><summary>Uitwerking</summary>'+q.solution+'</details>'}
+if(done&&!test)unlock();
+let hints=0;
+if(!test)$('#hint').onclick=()=>{ $('#hintbox').hidden=false;$('#hintbox').textContent=q.hint.slice(0,++hints).join('\n');$('#hint').textContent=hints===1?'Extra hint':'Hints bekeken';$('#hint').disabled=hints>=2};
+$('#back').onclick=()=>{if(pos>0){pos--;render()}};
+function next(){if(!test&&pos>=passed)return;pos++;scrollTo(0,0);if(pos===total)finish();else render()}
+if(!test)$('#next').onclick=next;
+$('form').onsubmit=e=>{
+e.preventDefault();if(!test&&pos<passed)return;
+let vals=fields.map(f=>f.value.trim());
+if(vals.some(s=>!Number.isFinite(num(s)))){msg.textContent='Vul alleen getallen in, met eventueel een komma.';return}
+let ok=vals.every((s,j)=>num(s)===q.answer[j]);
+if(test||!entry&&!results[pos])results[pos]={vals,ok,q};
+if(test){passed=Math.max(passed,pos+1);next();return}
+if(ok){results[pos].vals=vals;passed=pos+1;$('progress').value=passed;unlock()}
+else{msg.textContent='Nog niet goed. Kijk nog eens naar de maten of open een hint.';if(!board&&hints===2)$('#work').innerHTML='<details><summary>Bekijk de berekening</summary>'+q.solution+'</details>'}
+};
+}
+function finish(){
+let endings=['De Vonk wint de gouden boei. Noor knipt uit de laatste restjes zeil een vlag voor de winnaars.','De vlieger is weer thuis. Mika en de eigenaar schrijven hun namen op de staart en laten hem samen op.','De neonletters springen aan. Yara neemt de eerste bocht onder luid applaus.','De deur draait open. In de kist ligt een kaart van een tweede tempel…','De projector gaat aan. In de aftiteling staat jullie klas bij decorbouw!'];
+main.innerHTML=head()+'<article><div class="label">'+(board?'Missie voltooid':'Resultaat')+'</div><h2>'+results.filter(r=>r.ok).length+' van '+total+' in één keer goed</h2><p>'+(board?endings[part]:'Kijk hieronder je berekeningen na.')+'</p><div class="row">'+btn(part,'oefenen','Oefenen')+(board&&part<4?btn(part+1,'bord','Volgende bordles →'):'<a class="btn" href="/wiznova/choose-topic.html?klas=mavohavo2">Naar MAVO/HAVO 2</a>')+'</div></article>'+(board?'':results.map(({q,ok,vals},i)=>'<section class="result"><aside>'+q.art+'</aside><article><h2>'+(i+1)+' · '+q.title+'</h2><p>'+q.ask+'</p><p class="'+(ok?'':'bad')+'">'+(ok?'✓ Goed':test?'Nog oefenen':'Gelukt na een nieuwe poging')+' · Ingevuld: '+vals.join(' / ')+'</p><b>'+q.solution+'</b><p>'+btn(q.k,'theorie','Herhaal theorie')+'</p></article></section>').join(''))
+}
+document.onkeydown=e=>{if(e.target.matches('input,select')||!$('#back'))return;if(e.key==='ArrowRight'&&$('#next'))$('#next').click();if(e.key==='ArrowLeft')$('#back').click()};
+render();
+</script><script defer src="/visitor-counter.js?v=entry-1"></script></html>
