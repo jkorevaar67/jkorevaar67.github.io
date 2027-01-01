@@ -181,6 +181,21 @@ main .hero[data-sky] .launch h1:not(#kerstkop),main .hero[data-sky] .intro{max-w
 main .hero[data-sky] .intro{margin-bottom:170px}main .hero[data-sky]::before,main .hero[data-sky]::after{max-height:var(--scene-height,370px)}
 #polderweer{bottom:12px;font-size:11px;padding:4px 8px}
 }
+</style><style>
+#polderweer:not([hidden]),#polderweer b{display:flex;align-items:center;gap:4px;white-space:nowrap;font-weight:600}
+#polderweer:not([hidden]){gap:13px;border-radius:20px;padding:7px 12px}
+.windScene{display:none;pointer-events:none;position:absolute;inset:0 0 auto;overflow:hidden;height:var(--scene-height,100%)}
+main .hero[data-sky] .windScene:not([hidden]){display:block}
+main .hero[data-sky]:has(.windScene:not([hidden]))::before,main .hero[data-sky]:has(.windScene:not([hidden]))::after{display:none}
+.windScene>div,.windScene canvas{position:absolute}
+.windScene canvas{inset:0;width:100%;height:100%}
+.windScene>div{background:url('/wind-59.svg') center/cover;filter:var(--tone)}
+[data-night] .windScene>div{filter:var(--tone) brightness(.57) saturate(.72)}
+[data-ice] .windScene>div{background-image:url('/wind-7f.svg')}
+.rotor{transform:rotate(-18deg)}
+@media(prefers-reduced-motion:no-preference){.rotor{animation:windTurn var(--turn) linear infinite;animation-play-state:var(--spin)}}
+@keyframes windTurn{to{transform:rotate(-378deg)}}
+@media(max-width:760px){.windScene{max-height:var(--scene-height,370px)}}
 </style></head>
 <body>
 <a class="skip" href="#klassen">Naar de klaskeuze</a>
@@ -192,7 +207,7 @@ main .hero[data-sky] .intro{margin-bottom:170px}main .hero[data-sky]::before,mai
     <div>
       <h1>Wat wil je <em>vandaag doen?</em></h1>
       <p class="intro">Oefen voor je toets, kraak een wiskundemysterie of onderzoek een vraag met WON.</p>
-      <div style="position:relative;height:0;z-index:2"><div id="polderweer" hidden><span></span> · <a href="https://open-meteo.com/" rel="noreferrer">Open-Meteo</a></div></div>
+      <div style="position:relative;height:0;z-index:2"><div id="polderweer" hidden><b title="Temperatuur"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#b74529" stroke-linecap="round" stroke-width="2" role="img" aria-label="Temperatuur"><path d="M9 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0ZM12 10v8"/></svg><span></span></b><b title="Neerslag in de afgelopen 15 minuten"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#1266aa" stroke-linecap="round" stroke-width="2" role="img" aria-label="Neerslag in de afgelopen 15 minuten"><path d="M12 2C10 6 5 11 5 15a7 7 0 0 0 14 0C19 11 14 6 12 2ZM9 15q0 3 3 3"/></svg><span></span></b><b title="Windkracht"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#13736e" stroke-linecap="round" stroke-width="2" role="img" aria-label="Windkracht"><path d="M2 8h10a3 3 0 1 0-3-3M2 12h17a3 3 0 1 0-3-3M4 16h10a3 3 0 1 1-3 3"/></svg><span></span></b></div></div>
       <div class="launch-links">
         <a href="#klassen"><strong>Oefen voor je toets</strong><span>Vind je klas en hoofdstuk</span><b aria-hidden="true">↘</b></a>
         <a href="#spellen"><strong>Speel een wiskundespel</strong><span>Van Getallenlab tot Murdoku</span><b aria-hidden="true">↘</b></a>
@@ -380,7 +395,7 @@ const id=setInterval(()=>{tick();if(active===4)clearInterval(id)},1000);
 document.addEventListener('visibilitychange',tick);window.addEventListener('pageshow',tick)
 }
 })();</script>
-<footer class="site-foot"><div class="shell footer"><span>© Wiznova</span><a href="/privacy.html">Privacy</a>
+<footer class="site-foot"><div class="shell footer"><span>© Wiznova</span><a href="https://open-meteo.com/" rel="noreferrer">Weergegevens van Open-Meteo</a><a href="/privacy.html">Privacy</a>
 <a href="/en/" lang="en" style="font-size:.85em">Mathfinity</a><span>Bezoekers <strong id="visitor-total" aria-live="polite">laden…</strong></span></div></footer>
 <script>
 if (location.protocol !== 'file:' && location.hostname === 'wiznova.nl') {
@@ -496,17 +511,65 @@ if (location.protocol !== 'file:' && location.hostname === 'wiznova.nl') {
 
 <script>(()=>{
 const hero=document.querySelector('main .hero'),badge=document.querySelector('#polderweer');
-const interval=1800000,key='wiznova-boz-1';
+const interval=1800000,key='wiznova-boz-wind-v2';
 let busy=false,next=0;
-function show({temperature_2m:t,weather_code:c,is_day:d}){
- if(!Number.isFinite(t)||!Number.isInteger(c)||![0,1].includes(d))throw Error();
+const scene=document.createElement('div'),land=document.createElement('div'),canvas=document.createElement('canvas');
+scene.className='windScene';scene.setAttribute('aria-hidden','true');scene.append(land,canvas);hero.prepend(scene);
+const ctx=canvas.getContext('2d'),quiet=matchMedia('(prefers-reduced-motion: reduce)');
+let stop=()=>{};
+function paint(sky,bft,dir,gust){
+ stop();
+ const ice=hero.hasAttribute('data-ice'),wet=sky==='rain'||sky==='snow',rain=sky==='rain',sign=dir>0&&dir<180?-1:1;
+ const month=Number(new Intl.DateTimeFormat('nl',{month:'numeric',timeZone:'Europe/Amsterdam'}).format(new Date()));
+ const colors=month>=9&&month<=11?['#af4818','#ce7923','#843b13']:month<=2||month===12?['#886440','#946f42','#6f492c']:['#527331','#759132','#395e32'];
+ let frame,last=0,time=0,w,h,visible=true;
+ const points=Array.from({length:wet?150:bft<3?0:bft<5?4:bft<7?10:17},()=>[Math.random(),Math.random(),Math.random()]);
+ function size(){
+ w=scene.clientWidth;h=scene.clientHeight;
+ const scale=Math.max(w/1800,h/600),ratio=Math.min(2,devicePixelRatio||1);
+ canvas.width=w*ratio;canvas.height=h*ratio;ctx.setTransform(ratio,0,0,ratio,0,0);
+ Object.assign(land.style,{width:1800*scale+'px',height:600*scale+'px',left:(w-1800*scale)*(w<=760?(ice?.61:.82):.5)+'px',top:(h-600*scale)*.5+'px'});
+ draw();
+ }
+ function draw(){
+ ctx.clearRect(0,0,w,h);
+ if(quiet.matches||!w||!h)return;
+ const power=bft+Math.min(3,gust/35)*Math.sin(time*.85)**4;
+ const vx=sign*(bft?power**1.55*10:0);
+ if(!wet&&bft>=3){
+ for(let i=0;i<36;i++){
+ const x=w-3-i*2.7,y=h-1,k=14+26*Math.sin(i*53)**2;
+ ctx.strokeStyle=i%2?'#766024aa':'#b18d46b8';ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x,y-k*.7,x+sign*power*(1.3+Math.sin(time*2+i*.12)*.6),y-k);ctx.stroke()
+ }}
+ points.forEach(([a,b,z],i)=>{
+ const speed=.55+z*.75;
+ let x=((a*(w+40)+sign*(bft**1.55*10*time+Math.min(3,gust/35)*9*(time-Math.sin(time*1.7)/1.7))*speed)%(w+40)+w+40)%(w+40)-20;
+ let y=(b*(h+40)+time*(rain?330:wet?38:14)*speed)%(h+40)-20;
+ if(rain){ctx.strokeStyle='#e1f3ff88';ctx.lineWidth=.6+z;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+vx*.048,y+16);ctx.stroke()}
+ else if(wet){ctx.fillStyle='#fffd';ctx.beginPath();ctx.arc(x+7*Math.sin(time+a*30),y,.7+z*1.7,0,7);ctx.fill()}
+ else{ctx.save();ctx.translate(x,y+17*Math.sin(time*2+a*40));ctx.rotate(time*speed*(1+bft*.55)+b*20);ctx.scale(speed,.35+.65*Math.abs(Math.cos(time*3+i)));ctx.fillStyle=colors[i%3];ctx.beginPath();ctx.moveTo(-8,0);ctx.quadraticCurveTo(-1,-7,8,0);ctx.quadraticCurveTo(1,7,-8,0);ctx.fill();ctx.strokeStyle='#eaba7688';ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(-10,0);ctx.lineTo(5,0);ctx.stroke();ctx.restore()}
+ });
+ }
+ function run(now){frame=requestAnimationFrame(run);if(now-last<33)return;time+=Math.min(.08,(now-last)/1000);last=now;draw()}
+ function toggle(){cancelAnimationFrame(frame);draw();if(visible&&!quiet.matches&&points.length)frame=requestAnimationFrame(run)}
+ const ro=new ResizeObserver(size),io=new IntersectionObserver(([e])=>{visible=e.isIntersecting;toggle()});
+ ro.observe(scene);io.observe(scene);quiet.addEventListener('change',toggle);
+ land.innerHTML='<svg viewBox="0 0 1800 600" width="100%" height="100%"><g transform="translate('+(ice?'1066 183':'1365 207')+') scale('+(ice?'.77 .85':'.76 1')+')"><g class="rotor">'+[0,90,180,270].map(n=>'<g transform="rotate('+n+')"><path d="M-3 0L-2 -143H2L4 0Z" fill="#302d28"/><path d="M2 -142H21V-28H2Z" fill="#918572" fill-opacity=".29" stroke="#413931" stroke-width="1.5"/><path d="M9 -142V-28M15 -142V-28'+Array.from({length:18},(_,k)=>'M2 '+(-34-k*6)+'h19').join('')+'" stroke="#433d37" stroke-width="1"/></g>').join('')+'<circle r="6" fill="#543f2d" stroke="#cdb28f" stroke-width="2"/></g></g></svg>';
+ land.style.setProperty('--turn',Math.max(4,28/(bft||1))+'s');land.style.setProperty('--spin',bft?'running':'paused');
+ size();toggle();
+ stop=()=>{ro.disconnect();io.disconnect();cancelAnimationFrame(frame);quiet.removeEventListener('change',toggle)};
+}
+function show({temperature_2m:t,weather_code:c,is_day:d,precipitation:p,wind_speed_10m:v,wind_direction_10m:dir,wind_gusts_10m:gust}){
+ if(![t,p,v,dir,gust].every(Number.isFinite)||!Number.isInteger(c)||![0,1].includes(d))throw Error();
  const snow=[71,73,75,77,85,86].includes(c);
  const sky=snow?'snow':c>=51?'rain':c>=45?'fog':c>=2?'cloud':d?'sun':'clear';
- const label=snow?'Sneeuw':c>=95?'Onweer':c>=80?'Buien':c>=61?'Regen':c>=51?'Motregen':c>=45?'Mist':c===3?'Bewolkt':c===2?'Halfbewolkt':c===1?'Licht bewolkt':d?'Zonnig':'Helder';
+ const bft=[1,6,12,20,29,39,50,62,75,89,103,118].filter(n=>Math.round(v)>=n).length;
  hero.dataset.sky=sky;
  hero.toggleAttribute('data-night',!d);
  hero.toggleAttribute('data-ice',snow||t<=0&&sky!=='rain');
- badge.querySelector('span').textContent='Bergen op Zoom · '+Math.round(t)+' °C · '+label;
+ const values=[Math.round(t)+' °C',p.toLocaleString('nl-NL',{maximumFractionDigits:2})+' mm',bft+' Bft'];
+ badge.querySelectorAll('span').forEach((el,i)=>el.textContent=values[i]);
+ try{scene.hidden=false;paint(sky,bft,dir,gust)}catch{stop();scene.hidden=true}
  badge.hidden=false;
 }
 async function refresh(){
@@ -519,14 +582,14 @@ async function refresh(){
  if(saved&&saved.at<=now&&now-saved.at<interval){show(saved.data);next=saved.at+interval;return}
  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),9000);
  try{
- const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=51.495&longitude=4.287&current=temperature_2m,weather_code,is_day',{signal:controller.signal,credentials:'omit'});
+ const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=51.495&longitude=4.287&current=temperature_2m,weather_code,is_day,precipitation,wind_speed_10m,wind_direction_10m,wind_gusts_10m',{signal:controller.signal,credentials:'omit'});
  if(!r.ok)throw Error();
  const data=(await r.json()).current;
  show(data);next=now+interval;
  try{localStorage.setItem(key,JSON.stringify({at:now,data}))}catch{}
  }finally{clearTimeout(timeout)}
  }catch{
- next=now+300000;badge.hidden=true;
+ next=now+300000;badge.hidden=true;stop();
  for(const a of ['data-sky','data-ice','data-night'])hero.removeAttribute(a);
  }finally{busy=false}
 }
