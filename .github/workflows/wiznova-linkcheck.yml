@@ -1,0 +1,30 @@
+name: Wiznova - gratis linkcontrole
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wiznova-links-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  links:
+    # Standard runners are free in public repos. Never allocate one for a private repo.
+    if: ${{ github.event.repository.private == false }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Repository lezen
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Controle testen
+        run: python3 -m unittest discover -s .github/scripts -p 'test_check_links.py'
+      - name: Lokale links controleren
+        run: python3 .github/scripts/check_links.py --report-only
